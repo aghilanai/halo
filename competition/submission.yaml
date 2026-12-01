@@ -158,7 +158,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
 artifacts: []       # paths with logs, traces or profiles
 agents: [{name: "Codex", model: "GPT-6"}]
 notes: ""           # free form: anything else the judges should know
-limitations: "Exploratory ARM64 GB200 setup; official hardware/image and score unverified." # what you did not test
+limitations: "Exploratory ARM64 GB200 setup; official hardware/image and score unverified. Microbatch capacity screens change auxiliary-loss composition and are not matched systems speedups." # what you did not test
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

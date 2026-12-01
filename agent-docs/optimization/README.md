@@ -11,6 +11,7 @@ Memory reduction, throughput, and hardware utilization during training. The [GPU
 
 ## Memory
 
+- [GPT-OSS capacity screens](gptoss-capacity.md): pinned public-data preparation and two-GPU EP1 microbatch/checkpointing screens, with capacity and numerical-validation limits.
 - [PEFT (LoRA)](peft.md): train a few percent of parameters at about half the memory, across EP and CP (attention-only under ETP; rejected under TP, EP+TP and PP), with merge-back to a standalone checkpoint.
 - [BF16 optimizer](bf16-optimizer.md): AdamW with bf16 masters and stochastic rounding at 6 bytes per parameter. Auto-enabled with `bf16: true` on FSDP/EP/TP.
 - [FlashAdamW](flash-adamw.md): quantized 8-bit states and 24-bit masters (about 5 bytes per parameter) with AdamW-matching convergence. Set `optim: flash_adamw`.

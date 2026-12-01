@@ -15,7 +15,7 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-Enabled a local ARM64 single-node Docker build and added a two-GPU experimental timing and profiling launcher. Halo training code and dependency pins are unchanged. Experiments use the pinned GPT-OSS 20B checkpoint with live frozen attention sinks.
+Enabled a local ARM64 single-node Docker build and added two-GPU timing, profiling and EP1 capacity harnesses. Matched runs check row, label and loss-normalizer evidence; capacity screens check complete optimizer-step batches. Halo training code and dependency pins are unchanged. Experiments use the pinned GPT-OSS 20B checkpoint with live frozen attention sinks.
 
 ## Result
 
@@ -36,7 +36,7 @@ count, model, sequence length, batch size, seed, repeats. Then one line per meas
 
 ## Limits
 
-The GB200 measurements use an exploratory image and workload, not an official scored row. No contest performance result is claimed. Cross-node EFA is unvalidated. Raw measurements and profiles remain local.
+The GB200 measurements use an exploratory image and workload, not an official scored row. Microbatch changes alter the router auxiliary-loss composition and remain separate capacity experiments. No contest performance result is claimed. Cross-node EFA is unvalidated. Raw measurements and profiles remain local.
 
 ## Acknowledgment
 
