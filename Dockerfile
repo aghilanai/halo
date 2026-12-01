@@ -92,7 +92,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && git lfs install \
     && usermod --add-subuids 165536-231071 --add-subgids 165536-231071 root
 
-RUN curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o /tmp/awscliv2.zip \
+RUN curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-$(uname -m).zip" -o /tmp/awscliv2.zip \
     && unzip -q /tmp/awscliv2.zip -d /tmp \
     && /tmp/aws/install \
     && rm -rf /tmp/awscliv2.zip /tmp/aws
@@ -150,7 +150,7 @@ print(f'FA2 inherited from base: {flash_attn.__version__}')"; \
       && export MAX_JOBS=16 \
       && export NVCC_THREADS=4 \
       # CUDA 13 moved the CCCL headers; both FA builds still expect the old include path.
-      && export CPATH=/usr/local/cuda/targets/x86_64-linux/include/cccl:${CPATH} \
+      && export CPATH=/usr/local/cuda/include/cccl:${CPATH} \
       && echo "=== Building Flash Attention 2+3 from source for Hopper (TORCH_CUDA_ARCH_LIST=${TORCH_CUDA_ARCH_LIST}) ===" \
       && echo "Building FA3 from hopper/ (SM90)..." \
       # c46b814 is upstream's CUDA 13 path: it keeps system nvcc on CTK >= 13 and vendors CUTLASS 4.3.
@@ -237,7 +237,7 @@ RUN NCCL_V=$(python /tmp/nccl_pin.py /tmp/uv.lock) \
     && pip install "nvidia-nccl-cu13==${NCCL_V}" --no-deps \
     && rm /tmp/uv.lock /tmp/nccl_pin.py \
     && export TORCH_CUDA_ARCH_LIST="9.0+PTX" \
-    && export CPATH=/usr/local/cuda/targets/x86_64-linux/include/cccl:${CPATH} \
+    && export CPATH=/usr/local/cuda/include/cccl:${CPATH} \
     && git clone https://github.com/deepseek-ai/DeepEP.git /tmp/DeepEP \
     && cd /tmp/DeepEP \
     && git checkout af9a040 \
@@ -250,7 +250,7 @@ RUN if [ "$TARGET_GPU" = "blackwell" ]; then \
       echo "=== Installing DeepGEMM (native fp8/fp4 grouped MoE GEMM, SM100) ===" \
       && apt-get update && apt-get install -y --no-install-recommends libdw-dev && rm -rf /var/lib/apt/lists/* \
       && export TORCH_CUDA_ARCH_LIST="10.0+PTX" \
-      && export CPATH=/usr/local/cuda/targets/x86_64-linux/include/cccl:${CPATH} \
+      && export CPATH=/usr/local/cuda/include/cccl:${CPATH} \
       && git clone --recursive https://github.com/deepseek-ai/DeepGEMM.git /tmp/DeepGEMM \
       && cd /tmp/DeepGEMM \
       && git checkout 5081f85 \
@@ -266,9 +266,13 @@ RUN if [ "$TARGET_GPU" = "blackwell" ]; then \
 # NGC-bundled MOFED ones, plus a GIN-capable aws-ofi-nccl (DeepEP V2 cross-node EP over AWS EFA; the
 # NGC-bundled plugin exports no ncclGin symbol). GDRCopy >= 2.5 backs proxy GIN, whose host gdrdrv
 # module must be loaded at runtime.
+# Single-node ARM64 development may opt out of the x86-only EFA userspace.
+ARG INSTALL_EFA=1
 ARG GDRCOPY_COMMIT=fcec3ce0bb40a97a6cc45dd4afeec4bccb509712
 COPY docker/efa/install_efa_userspace.sh /tmp/install_efa_userspace.sh
-RUN /tmp/install_efa_userspace.sh \
+RUN if [ "$INSTALL_EFA" = "1" ]; then /tmp/install_efa_userspace.sh; \
+    elif [ "$INSTALL_EFA" = "0" ]; then echo "EFA userspace disabled: single-node development image"; \
+    else echo "INSTALL_EFA must be 0 or 1" >&2; exit 1; fi \
     && rm /tmp/install_efa_userspace.sh \
     && git clone https://github.com/NVIDIA/gdrcopy.git /tmp/gdrcopy \
     && git -C /tmp/gdrcopy checkout ${GDRCOPY_COMMIT} \

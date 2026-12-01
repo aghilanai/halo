@@ -5,17 +5,17 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## Track
 
-- Track: <!-- for example opt-gemma or ft-gpt-oss -->
-- Model: <!-- its Hub ID, for example openai/gpt-oss-20b: the same value as extra.model in submission.yaml -->
-- Category (optimization tracks): <!-- data-processing | tokenization | sft-step-time | async-rl | weight-sync | other -->
+- Track: opt-gpt-oss
+- Model: openai/gpt-oss-20b
+- Category (optimization tracks): sft-step-time
 - Reference row (optimization tracks): <!-- the row ID, the same value as extra.reference_row in submission.yaml -->
 - Best-use tracks: <!-- modal, baseten, nebius, openrouter, firecrawl, lovable, white-circle, or none -->
-- Team lead: <!-- @github-handle -->
+- Team lead: @aghilanai
 - Branch of the public fork that holds the final code: <!-- for example work -->
 
 ## What changed and why
 
-<!-- Three to six sentences: what you changed, where in Halo, and why it is better. -->
+Enabled a local ARM64 single-node Docker build and added a two-GPU experimental timing and profiling launcher. Halo training code and dependency pins are unchanged. Experiments use the pinned GPT-OSS 20B checkpoint with live frozen attention sinks.
 
 ## Result
 
@@ -36,10 +36,10 @@ count, model, sequence length, batch size, seed, repeats. Then one line per meas
 
 ## Limits
 
-<!-- Where it does not help, what it costs, what you did not test. -->
+The GB200 measurements use an exploratory image and workload, not an official scored row. No contest performance result is claimed. Cross-node EFA is unvalidated. Raw measurements and profiles remain local.
 
 ## Acknowledgment
 
 <!-- Filled once per participant, after reading the Competition Terms and the README of this branch. -->
 
-- Rules read and accepted by: <!-- @github-handle, YYYY-MM-DD -->
+- Rules read and accepted by: @aghilanai, 2026-12-01. Confirmed competition acceptance, Terms/README, deadline, public final code/writeup, App access on both repositories under Only select repositories, recording of private pushes, and team limits. Experimental commits remain local until separately approved.

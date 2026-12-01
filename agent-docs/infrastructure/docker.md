@@ -13,7 +13,11 @@ All five are published to Amazon ECR Public under `public.ecr.aws/whitecircle/ha
 (anonymous pulls, no AWS account; [Registry](#registry)), or build credential-free from source
 ([Building](#building)) under these local names. A published image holds its release's dependencies, so it runs
 the checkout of its own release tag, and a checkout of `main` needs an image built from it. The images are
-x86_64-only: Grace-based GB200/GB300 hosts (aarch64) need an arm64 build the Dockerfile does not provide.
+x86_64-only. Grace-based GB200/GB300 hosts (aarch64) require a local ARM64 build.
+For single-node development, build with `--platform linux/arm64`, `TARGET_GPU=blackwell` and
+`INSTALL_EFA=0`; the default `INSTALL_EFA=1` retains the x86-only pinned EFA installation.
+The ARM64 image is exploratory and has no validated cross-node EFA transport. Dependency pins and
+NCCL/cuBLAS verification remain the same. Use a distinct local tag, such as `halo:arm64-blackwell-dev`.
 
 The host needs an NVIDIA driver R580 or newer, the CUDA 13 floor the images' CUDA 13.2 runs on (the GPU
 tiers run on 580.159.03), and the NVIDIA Container Toolkit.
