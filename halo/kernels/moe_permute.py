@@ -189,6 +189,12 @@ class MoEWeightedUnpermute(torch.autograd.Function):
         return grad_expert, grad_weights.to(weights.dtype) if ctx.weight_grad else None, None, None
 
 
+def expert_bias_grad(grad_out: torch.Tensor, eids: torch.Tensor, num_experts: int) -> torch.Tensor:
+    """Sum sorted-token bias gradients with the original atomic-free one-hot GEMM."""
+    onehot = (torch.arange(num_experts, device=eids.device).unsqueeze(1) == eids).to(grad_out.dtype)
+    return onehot @ grad_out
+
+
 class MoEExpertBiasGather(torch.autograd.Function):
     """``bias[eids]`` to expert-sorted tokens. The default index_add_ backward is a bf16 atomic scatter that
     serializes, as all of an expert's tokens hit one bias row; here ``grad_bias`` is the one GEMM
@@ -204,8 +210,7 @@ class MoEExpertBiasGather(torch.autograd.Function):
     def backward(ctx, grad_out):
         (eids,) = ctx.saved_tensors
         # onehot[e, t] = 1 where token t routed to expert e; ([E, N] @ [N, I]) sums grad per expert.
-        onehot = (torch.arange(ctx.num_experts, device=eids.device).unsqueeze(1) == eids).to(grad_out.dtype)
-        return onehot @ grad_out, None
+        return expert_bias_grad(grad_out, eids, ctx.num_experts), None
 
 
 def warm_permute_kernels(num_tokens: int, hidden: int, top_k: int, device: torch.device, dtype: torch.dtype) -> None:

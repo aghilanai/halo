@@ -15,7 +15,7 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-Enabled a local ARM64 single-node Docker build and added two-GPU timing, profiling and EP1 capacity harnesses. Matched runs check row, label and loss-normalizer evidence; capacity screens check complete optimizer-step batches. Halo training code and dependency pins are unchanged. Experiments use the pinned GPT-OSS 20B checkpoint with live frozen attention sinks.
+Fused GPT-OSS gate/up expert-bias gathers and BF16 additions into the clamped GLU forward on the EP1/ETP1 BF16 grouped path. The addition still rounds to BF16 before activation; routing, projections and backward arithmetic remain unchanged. Added GPU parity tests and an ARM64 single-node build with timing, profiling and capacity harnesses. Matched runs check rows, labels and loss normalizers. Experiments use the pinned GPT-OSS 20B checkpoint with live frozen attention sinks.
 
 ## Result
 

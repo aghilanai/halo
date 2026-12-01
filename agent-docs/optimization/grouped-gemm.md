@@ -63,6 +63,15 @@ Never let a duplicate-valued gather fall back to the default `index_add_` backwa
 
 The bias gather, `MoEExpertBiasGather` in `EPGptOssMoELayer`'s grouped path, computes `grad_bias` as one GEMM, `onehot(eids)ᵀ @ grad_out`, accumulated in fp32 on the tensor cores for a bf16 bias. It takes no atomic and is more accurate than the bf16 atomic add.
 
+GPT-OSS's BF16 EP1/ETP1 grouped path fuses the gate/up bias gathers and additions into its clamped GLU
+forward (`halo/kernels/gptoss_bias_glu.py`). Each addition rounds to BF16 before the GLU arithmetic,
+and backward reuses the original GLU derivative and bias-gradient GEMMs. All three projections, the down
+bias, and routing stay unchanged. The raw projections are released before down projection; only rounded
+values are saved for backward, and no-grad forwards allocate no saved values. Both kernel variants warm
+before training. Active expert adapters, low-precision experts, fp32 experts, other parallel layouts, and
+unsupported tensor layouts use the original path. `HALO_FUSED_GLU=0` also disables this fusion.
+
+
 On that gpt-oss-20b EP step the atomic-free path runs about 5× faster than the default backward, and board power rises from about 34% to about 56% of the limit. Plain FSDP with grouped GEMM runs about 1.65× faster. The loss curve is identical.
 
 ### The atomic-free gather-reduce permute

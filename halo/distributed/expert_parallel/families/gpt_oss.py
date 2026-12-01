@@ -8,6 +8,7 @@ import torch.nn.functional as F
 
 from halo.distributed.expert_parallel.moe_layer.layer import EPMoELayerBase
 from halo.kernels.fused_glu import GluCombine, fused_glu_enabled
+from halo.kernels.gptoss_bias_glu import fused_gptoss_bias_glu
 from halo.kernels.moe_permute import MoEExpertBiasGather
 from halo.models.moe.balancing import BALANCING_BIASES_ATTR
 from halo.models.moe.expert_layout import split_interleaved_gate_up
@@ -145,10 +146,66 @@ class EPGptOssMoELayer(EPMoELayerBase):
     ) -> torch.Tensor:
         """Three grouped GEMM calls (gate, up, down) with de-interleaved weights, each plus its expert bias."""
         gate_attr, up_attr = self._deinterleaved_gate_up_attrs()
-        gate = self._grouped_proj_with_bias(sorted_tokens, gate_attr, offs, output_dtype, sorted_expert_ids)
-        up = self._grouped_proj_with_bias(sorted_tokens, up_attr, offs, output_dtype, sorted_expert_ids)
-        gated = self._gptoss_glu(gate, up)
+        if self._can_fuse_expert_bias(output_dtype):
+            gate = self._expert_proj(sorted_tokens, gate_attr, offs, output_dtype)
+            up = self._expert_proj(sorted_tokens, up_attr, offs, output_dtype)
+            gated = fused_gptoss_bias_glu(
+                gate,
+                up,
+                getattr(self, f"{gate_attr}_bias"),
+                getattr(self, f"{up_attr}_bias"),
+                sorted_expert_ids,
+                self._gptoss_glu,
+            )
+            # The grouped GEMMs save inputs, and the fused GLU saves rounded values, not these raw outputs.
+            del gate, up
+        else:
+            gate = self._grouped_proj_with_bias(sorted_tokens, gate_attr, offs, output_dtype, sorted_expert_ids)
+            up = self._grouped_proj_with_bias(sorted_tokens, up_attr, offs, output_dtype, sorted_expert_ids)
+            gated = self._gptoss_glu(gate, up)
         return self._grouped_proj_with_bias(gated.to(output_dtype), "down_proj", offs, output_dtype, sorted_expert_ids)
+
+    def _can_fuse_expert_bias(self, output_dtype: torch.dtype) -> bool:
+        gate_attr, up_attr = self._deinterleaved_gate_up_attrs()
+        return (
+            fused_glu_enabled()
+            and self.ep_size == self.expert_tp_size == 1
+            and self._use_grouped_mm
+            and not self.fp32_experts
+            and output_dtype == torch.bfloat16
+            and (self._lowp is None or not self._lowp.enabled)
+            and not (
+                self._expert_adapters_enabled
+                and any(attr in self._expert_lora_attrs for attr in (gate_attr, up_attr, "down_proj"))
+            )
+            and all(getattr(self, f"{attr}_bias", None) is not None for attr in (gate_attr, up_attr))
+        )
+
+    def _warm_expert_gemm(self, device: torch.device, dtype: torch.dtype, hidden: int) -> None:
+        super()._warm_expert_gemm(device, dtype, hidden)
+        if self._can_fuse_expert_bias(dtype):
+            # Inherited warmup enables adapters temporarily, which can bypass this fused boundary.
+            gate_attr, up_attr = self._deinterleaved_gate_up_attrs()
+            gate = torch.zeros(
+                (self.experts_per_rank, self._expert_intermediate_width()),
+                device=device,
+                dtype=dtype,
+                requires_grad=True,
+            )
+            up = torch.zeros_like(gate, requires_grad=True)
+            eids = torch.arange(self.experts_per_rank, device=device)
+            for grad_enabled in (True, False):
+                with torch.set_grad_enabled(grad_enabled):
+                    out = fused_gptoss_bias_glu(
+                        gate,
+                        up,
+                        getattr(self, f"{gate_attr}_bias"),
+                        getattr(self, f"{up_attr}_bias"),
+                        eids,
+                        self._gptoss_glu,
+                    )
+                    if grad_enabled:
+                        torch.autograd.grad(out.sum(), (gate, up))
 
     def _grouped_proj_with_bias(
         self, x: torch.Tensor, weight_attr: str, offs: torch.Tensor, out_dtype: torch.dtype, eids: torch.Tensor

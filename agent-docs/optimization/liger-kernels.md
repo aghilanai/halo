@@ -408,6 +408,8 @@ family the on-policy RL trainers score against a vLLM copy running the eager nor
 The EP MoE layer's own clamped SwiGLU is independent of Liger. The per-expert loop,
 [grouped GEMM](grouped-gemm.md) and ETP all run the same fused Triton kernel `GluCombine.gptoss`
 (`halo/kernels/fused_glu.py`), the loop path splitting the halves out of one interleaved `gate_up` projection.
+The BF16 EP1/ETP1 grouped path can additionally [fuse the gate/up expert biases](grouped-gemm.md)
+into that forward; it preserves the BF16 addition boundary and original backward.
 
 ## Benchmarks
 
