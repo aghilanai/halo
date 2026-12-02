@@ -601,6 +601,7 @@ Base shared by all training scripts, mixing in `TorchProfilerArguments` (`enable
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
+| `gptoss_expert_unpadding` | `bool` | `False` | Skip right-padding rows inside GPT-OSS BF16 experts during supported EP1/ETP1 SFT steps. Unsupported configurations retain the original path; see [Expert padding](../optimization/expert-padding.md). |
 | `token_sources` | `list[dict] \| None` | `None` | datatrove `DocumentTokenizer` folders to train on in place of `dataset`, each `{name, path, weight}` with `path` local or `s3://` and `weight` optional and relative (on every source or none), mixed into packed windows of `max_length`. What a token run needs and refuses: [Pre-training](../training-methods/pretraining.md#training-from-datatrove-token-folders). |
 | `eval_token_sources` | `list[dict] \| None` | `None` | Held-out folders of a `token_sources` run, each `{name, path}`, read whole as one eval split per name (`eval_<name>_loss`); how an evaluation's last, uneven round is scored: [Pre-training](../training-methods/pretraining.md#training-from-datatrove-token-folders). |
 | `conversation_field` | `str` | `"prompt"` | Dataset field with conversations; a null or blank value is refused. |

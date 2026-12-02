@@ -662,3 +662,7 @@ EP correctness gate (gpt-oss-20b, EP=2 against the undistributed forward) is
 `torchrun --nproc_per_node=2 tests/gpu/parallelism/ep/test_ep_modes_vs_reference.py --model gpt_oss_20b --mode ep`;
 a new family's EP=2-vs-stock row in `tests/gpu/parallelism/ep/test_ep_family_vs_reference.py` comes from its
 `TINY_MOE_FAMILIES` entry.
+
+## GPT-OSS padding at EP1
+
+The opt-in [SFT expert-padding path](../optimization/expert-padding.md) requires EP1 and ETP1. Its checkpoint decision uses the existing recompute scope; dispatch, combine and full native routing retain their original behavior.

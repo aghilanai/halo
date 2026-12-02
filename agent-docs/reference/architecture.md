@@ -52,6 +52,8 @@ Leaf modules keep those imports one-way, each holding a contract several layers 
 | `halo/models/segment_markers.py` | which families' conv / linear-attention mixers read per-document segment markers, the linear-attention kernel refusal, and the markers built from a row's `position_ids` |
 | `halo/models/attention/layout.py` | per-layer attention cost rules off `layer_types` and head geometry — the MFU attention term; `attention_call`, the per-module kernel-call geometry (heads, KV heads, width, window, softcap) both load-time warm-ups and the FlexAttention call check read |
 | `halo/models/attention/tree_plan.py` | the tree-attention plan of a tree-packed row: node recovery from the per-token columns, the index tensors each sequence mixer reads and their batch key |
+| `halo/models/moe/expert_padding.py` | transient attended-row selection and checkpoint-frame replay for SFT expert compaction |
+| `halo/trainers/parallelism/expert_padding.py` | supported SFT configuration checks and the step scope binding row selection to GPT-OSS layers |
 | `halo/models/moe/family_specs.py` | every MoE family's facts, one frozen `MoEFamilySpec` each (model types, balancing slot, export renames and config rewrites, expert-weight roots, capability flags), indexed by `model_type`, so no reader imports the EP package for a family fact |
 | `halo/models/mtp/spec.py` | each family's released MTP head, one `MtpHeadSpec`, or the reason it is refused, and the objective a run asks of it |
 | `halo/models/external_tables.py` | the external-table contract the loaders and the gathered writers share: a frozen table held outside the module state as views of its checkpoint parts, its part keys and the files it was last read from or written to |

@@ -12,6 +12,7 @@ from transformers import Trainer
 from trl import SFTTrainer
 from trl.trainer.utils import entropy_from_logits
 
+from halo.configs.sft import SFTScriptArguments
 from halo.distributed.context_parallel.sequence_chunks import cp_local_targets, cp_shift_against_full_labels
 from halo.kernels.logprobs import LABEL_IGNORE_INDEX
 from halo.model_loading.tokenizer_setup import resolve_tokenizer
@@ -25,6 +26,7 @@ from halo.trainers.construction.ctor_slots import get_ctor_arg, get_ctor_config,
 from halo.trainers.construction.trainer_rules import reject_cp_packed_collator, reject_multi_document_collator
 from halo.trainers.distributed_trainer import DistributedTrainerMixin
 from halo.trainers.metrics.world_metrics import WorldMetrics
+from halo.trainers.parallelism.expert_padding import sft_expert_padding_scope
 
 logger = logging.getLogger(__name__)
 
@@ -131,6 +133,9 @@ class DistributedSFTTrainer(DistributedTrainerMixin, SFTTrainer):
     RECORDS_LOSS_METRICS: ClassVar[bool] = True
 
     def __init__(self, *args, **kwargs):
+        self._gptoss_expert_unpadding = kwargs.pop(
+            "gptoss_expert_unpadding", SFTScriptArguments.gptoss_expert_unpadding
+        )
         _replace_chunked_nll_loss_type(get_ctor_config(args, kwargs, _CTOR_POSITIONS))
         kwargs = self._init_distributed_config(kwargs, ctor_args=args, ctor_positions=_CTOR_POSITIONS)
         collator = get_ctor_arg(args, kwargs, "data_collator", _CTOR_POSITIONS)
@@ -148,6 +153,10 @@ class DistributedSFTTrainer(DistributedTrainerMixin, SFTTrainer):
         self._configure_distributed_modes()
 
         self._loss_metrics = {"train": WorldMetrics(), "eval": WorldMetrics()}
+
+    def training_step(self, model, inputs, num_items_in_batch=None):
+        with sft_expert_padding_scope(self, model, inputs):
+            return super().training_step(model, inputs, num_items_in_batch)
 
     def compute_loss(self, model, inputs, return_outputs=False, num_items_in_batch=None):
         """Under CP, the wrapper's loss on this rank's chunk. Metrics are recorded for the once-per-log flush, where

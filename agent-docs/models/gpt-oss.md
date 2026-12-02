@@ -146,3 +146,7 @@ vLLM and SGLang load `router.bias` and route with it (top-k on bias-inclusive lo
 `router_aux_loss_coef` is forced to 0 for the run to avoid double-balancing (restored in the exported config). The bias lives in logit space, so the default γ is small for it; size `router_balancing_rate` per [BalancingBiasCallback](../training-methods/callbacks.md#balancingbiascallback).
 
 **Not for on-policy RL.** Online and environmental GRPO must use `moe_balancing: none`, and `configure_moe_balancing` downgrades a bias update to it. Adoption re-registers `router.bias` as a buffer, and the weight sync ships a buffer only where the family declares it in `engine_loaded_buffers`, so a synced engine would route on the pretrained bias. Bias-update needs the EP layers (`ep_size > 1`, or the default `use_grouped_gemm`); without them it raises at setup.
+
+## Expert padding during SFT
+
+[Expert padding](../optimization/expert-padding.md) can remove padded rows from BF16 expert computation in supported EP1/ETP1 SFT configurations while retaining the full native router and auxiliary loss.

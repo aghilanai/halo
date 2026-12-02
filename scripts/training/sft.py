@@ -520,6 +520,7 @@ def main():
     barrier()
 
     trainer = DistributedSFTTrainer(
+        gptoss_expert_unpadding=args.gptoss_expert_unpadding,
         model=model,
         args=sft_config,
         train_dataset=train_dataset,

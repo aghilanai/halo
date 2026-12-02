@@ -12,6 +12,7 @@ from halo.kernels.gptoss_bias_glu import fused_gptoss_bias_glu
 from halo.kernels.moe_permute import MoEExpertBiasGather
 from halo.models.moe.balancing import BALANCING_BIASES_ATTR
 from halo.models.moe.expert_layout import split_interleaved_gate_up
+from halo.models.moe.expert_padding import expert_padding_for
 from halo.models.moe.family_specs import GPT_OSS
 
 
@@ -118,6 +119,49 @@ class EPGptOssMoELayer(EPMoELayerBase):
 
         result = self._dispatch_compute_combine(flat, experts, weights, input_dtype)
         return result.view(B, S, H), logits.to(input_dtype)
+
+    def _expert_padding_indices(self, tokens, experts, weights, output_dtype, recv_counts):
+        rows = expert_padding_for(self)
+        if (
+            rows is None
+            or not self.training
+            or self.ep_size != 1
+            or self.expert_tp_size != 1
+            or not self._use_grouped_mm
+            or self.fp32_experts
+            or recv_counts is not None
+            or not tokens.is_cuda
+            or tokens.dtype != torch.bfloat16
+            or output_dtype != torch.bfloat16
+            or (self._lowp is not None and self._lowp.enabled)
+            or self._expert_lora_attrs
+            or self._capture_routing
+            or self._forced_topk_indices is not None
+            or getattr(self, BALANCING_BIASES_ATTR, None) is not None
+        ):
+            return None
+        if experts.ndim != 2 or experts.shape != weights.shape or experts.shape[0] != tokens.shape[0]:
+            return None
+        if experts.device != tokens.device or weights.device != tokens.device:
+            return None
+        return rows.indices_on(tokens)
+
+    def _compute_experts(self, tokens, experts, weights, output_dtype, *, recv_counts):
+        indices = self._expert_padding_indices(tokens, experts, weights, output_dtype, recv_counts)
+        if indices is None:
+            return super()._compute_experts(tokens, experts, weights, output_dtype, recv_counts=recv_counts)
+        return self._compute_experts_without_padding(tokens, experts, weights, output_dtype, indices)
+
+    def _compute_experts_without_padding(self, tokens, experts, weights, output_dtype, indices):
+        # EP1 dispatch/combine are identity operations; the outer dispatcher already recorded the full routing.
+        compact = super()._compute_experts(
+            tokens.index_select(0, indices),
+            experts.index_select(0, indices),
+            weights.index_select(0, indices),
+            output_dtype,
+            recv_counts=None,
+        )
+        return compact.new_zeros(tokens.shape).index_copy_(0, indices, compact)
 
     def _expert_forward(self, idx: int, x: torch.Tensor) -> torch.Tensor:
         """One local expert from this rank's layout: ETP keeps gate/up de-interleaved, every other mode interleaved."""

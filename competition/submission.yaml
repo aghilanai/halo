@@ -31,10 +31,10 @@ track: "opt-gpt-oss"
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: "Fuse GPT-OSS expert bias and clamped GLU forward"
+title: "Remove GPT-OSS expert padding work and fuse bias with clamped GLU"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Fuse gate/up bias gathers and BF16 additions into the clamped GLU forward for EP1/ETP1 grouped BF16 experts, preserving routing, projections and original backward arithmetic. Includes parity tests and exploratory ARM64 timing/capacity harnesses."
+description: "Fuse gate/up bias gathers and BF16 additions into clamped GLU; optionally skip right-padding expert rows in supported BF16 EP1/ETP1 SFT while retaining full native routing tensors, valid prompt tokens and the auxiliary-loss objective. Includes correctness tests and exploratory ARM64 timing/capacity harnesses."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it

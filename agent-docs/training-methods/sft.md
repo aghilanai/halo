@@ -159,3 +159,7 @@ torchrun --nproc_per_node=2 tests/gpu/trainers/sft/test_sft_gptoss_modes.py --mo
 
 - [Preference Optimization (SMPO, DPO)](preference/README.md) · [Pre-training](pretraining.md) · [Pipeline Parallelism](../parallelism/pipeline-parallelism.md)
 - [Collators](../data/collators.md) · [Padding-Free Collator](../optimization/padding-free-collator.md) · [Checkpoints & Resume](../reference/checkpoints.md)
+
+## GPT-OSS expert padding
+
+The opt-in [expert-padding path](../optimization/expert-padding.md) skips right-padding rows only inside GPT-OSS experts during supported SFT steps, preserving prompt rows and the native router.

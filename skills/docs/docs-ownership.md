@@ -47,6 +47,7 @@ changes.
 | `halo/distributed/{parallelism_config,parallelism_rules}.py` | `agent-docs/parallelism/*`, `agent-docs/reference/configuration-reference.md` |
 | `halo/distributed/expert_parallel/` | `agent-docs/parallelism/expert-parallelism.md`, `agent-docs/parallelism/expert-tensor-parallelism.md`, `agent-docs/optimization/grouped-gemm.md`, `agent-docs/infrastructure/deepep.md`, `agent-docs/models/adding-a-model.md`, `agent-docs/reference/architecture.md` |
 | `halo/distributed/expert_parallel/deepep/`, `halo/distributed/rank_uniform_env.py` | `agent-docs/infrastructure/deepep.md`, `agent-docs/reference/configuration-reference.md` |
+| `halo/models/moe/expert_padding.py`, `halo/trainers/parallelism/expert_padding.py` | `agent-docs/optimization/expert-padding.md`, `agent-docs/reference/trainer-architecture.md` |
 | `halo/models/moe/expert_lora_spec.py` | `agent-docs/optimization/peft.md`, `agent-docs/models/adding-a-model.md` |
 | `halo/models/moe/expert_layout.py` | `agent-docs/reference/checkpoints.md`, `agent-docs/parallelism/expert-parallelism.md`, `agent-docs/models/adding-a-model.md` |
 | `halo/distributed/context_parallel/`, `halo/model_loading/parallel/cp.py` | `agent-docs/parallelism/context-parallelism.md` |

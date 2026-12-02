@@ -2,6 +2,8 @@
 
 Memory reduction, throughput, and hardware utilization during training. The [GPU training theory](../reference/gpu-training-theory.md) page explains why each lever works; the pages below toggle them.
 
+- [GPT-OSS expert padding](expert-padding.md): skip right-padding rows inside experts during supported SFT steps.
+
 ## Foundations
 
 - [GPU training theory](../reference/gpu-training-theory.md): the roofline, the limits a training step hits on one GPU and across many, and why each kernel exists; each number is marked as measured on one B300, a specification or computed.

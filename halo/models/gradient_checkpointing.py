@@ -48,6 +48,10 @@ class RecomputeScope:
     def is_recompute(self) -> bool:
         return self._pass > 1
 
+    def has_slot(self, owner: object, name: str) -> bool:
+        """Whether this frame already captured this owner/name, without consuming its next call."""
+        return (id(owner), name) in self._slots
+
     def slot(self, owner: object, name: str) -> dict:
         key = (id(owner), name)
         index = self._cursors.get(key, 0)

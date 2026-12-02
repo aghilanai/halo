@@ -327,6 +327,13 @@ class SFTScriptArguments(
 ):
     PROJECT_NAME: ClassVar[str] = "sft-tuning"
 
+    gptoss_expert_unpadding: bool = field(
+        default=False,
+        metadata={
+            "help": "Skip attention-mask padding in GPT-OSS BF16 EP1/ETP1 expert compute during unpacked causal SFT. Unsupported inputs retain the original path."
+        },
+    )
+
     # SFT does not generate during eval by default (the preference/GRPO trainers do).
     generate_eval_examples: bool = field(default=False, metadata={"help": "Generate text examples during evaluation."})
     train_on_last_assistant_only: bool = field(

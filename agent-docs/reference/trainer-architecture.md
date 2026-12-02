@@ -674,3 +674,7 @@ the adapter into a full base checkpoint that the loader refuses like any other.
 - [Checkpoints & Resume](checkpoints.md) · [Pipeline Parallelism](../parallelism/pipeline-parallelism.md)
 - [Expert](../parallelism/expert-parallelism.md) · [Tensor](../parallelism/tensor-parallelism.md) · [Context](../parallelism/context-parallelism.md) Parallelism
 - [SMPO](../training-methods/preference/smpo.md) · [Offline GRPO](../training-methods/grpo/offline.md) · [RLVR Online GRPO](../training-methods/grpo/online.md) · [Async GRPO](../training-methods/async-grpo/README.md)
+
+## SFT expert-padding scope
+
+`DistributedSFTTrainer.training_step` owns the opt-in [expert-padding scope](../optimization/expert-padding.md) through the inherited forward and backward. Each checkpoint frame captures its original row selection; transient layer bindings clear on return or exception. Other trainer methods and evaluation retain their original behavior.

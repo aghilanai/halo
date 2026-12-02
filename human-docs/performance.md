@@ -136,3 +136,5 @@ slower than these numbers with no obvious cause, turn on the profiler
 ([Monitoring](monitoring.md)).
 [GPU Training Theory](../agent-docs/reference/gpu-training-theory.md) ↗ explains
 the limits a training step hits and how to find which one yours is hitting.
+
+For causal GPT-OSS SFT with BF16 experts, you can enable [expert padding](../agent-docs/optimization/expert-padding.md) to skip right-padding rows inside experts. Check the supported configuration and compare identical batches before measuring throughput.
