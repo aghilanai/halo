@@ -82,6 +82,18 @@ On sparse MoE expert work and the wait for the busiest rank take most of the ste
 
 EP/long-context throughput tables live in [Throughput Benchmarks](throughput-benchmarks.md), which already run the FA4 default.
 
+## GPT-OSS mask repadding
+
+Native GPT-OSS FA4 training can scatter unpadded attention outputs as 32-bit words after the original zero fill. The backward keeps Transformers' advanced-index gather. It preserves floating-point payloads, signed zeros, masks and attention arithmetic. `halo/models/attention/padding.py` scopes the private HF padding helper to a configured attention forward and preserves its lazily cached alias.
+
+The distributed model loader admits BF16 on SM100 with 64 query heads of width 64, native attention projections, no PEFT or low-precision compute, and EP, ETP, TP, CP and PP sizes all 1. FSDP and data parallelism remain supported. Evaluation, other loading paths and unsupported tensor metadata use the stock helper. The helper requires contiguous values and int64 mask indices, 16-byte pointer alignment and no lazy negative or conjugate views. It trusts only the unchanged indices from the owning mask-unpad operation.
+
+Load warms the fixed signature in both gradient modes, including on a single GPU and while a pretrained model is still in eval mode. Each recomputed attention forward binds its own scope. Readiness is transient and device-specific; late PEFT injection, a dtype/device change or disabling the load-time flag leaves the stock path active. An admitted warm-up failure raises before training. The [environment-variable catalogue](../reference/configuration-reference.md#environment-variables) documents `HALO_FA4_PADDING_SCATTER`.
+
+An isolated prototype measurement on GB200 at BF16 `[45500, 64, 64]` padded to `[64, 1010, 64, 64]` reduced forward time from 1.006 ms to 0.299 ms. Nsight Compute measured the scatter copy at 6.706 TB/s; the full zero fill remained 0.141 ms. Logical bytes were unchanged and measured DRAM traffic differed by about 1%, so the improvement comes from the copy implementation. The local experiment artifacts are `<run-artifacts>/four-gpu/prototypes/attention_padding` and `<run-artifacts>/four-gpu/roofline/padding-counter-report.txt`.
+
+Separate unprofiled native training on four GB200s, at microbatch 64 per GPU with full checkpointing, measured gains of 1.442%, 1.642% and 1.707% in three matched pairs after discarded warmups. Peak allocated memory stayed at 154.249 GiB. Existing bias fusion and expert unpadding stayed on in both arms. Exact kernel checks, deterministic tiny/resume checks and a six-step full-model scalar comparison passed; a fixed 256-example held-out sanity check after 25 steps passed its unchanged tolerances. Default FA4 trajectories were not bitwise identical, including stock replay. These local feature-toggle measurements are not an official base-commit competition score or proof of long-run quality equivalence. Reproduction commands and every measured point are in `<run-artifacts>/four-gpu/verified-native-padding-result.txt`.
+
 ## Model-specific handling
 
 `load_distributed_model` applies these automatically.

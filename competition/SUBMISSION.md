@@ -15,7 +15,7 @@ update this file in the same commit as the manifest, and state no number here th
 
 ## What changed and why
 
-Fused GPT-OSS gate/up expert-bias gathers and BF16 additions into the clamped GLU forward on the EP1/ETP1 BF16 grouped path, preserving the original BF16 rounding. Added opt-in expert computation on attention-mask-valid rows for supported SFT inputs, retaining full native routing tensors and the auxiliary-loss objective. Ignored prompt tokens remain; only right padding is skipped. Added correctness tests and an ARM64 single-node build with timing, profiling and capacity harnesses. Matched runs check rows, labels and loss normalizers, using the pinned GPT-OSS 20B checkpoint with live frozen attention sinks.
+Fused GPT-OSS gate/up expert-bias gathers and BF16 additions into the clamped GLU forward on the EP1/ETP1 BF16 grouped path, preserving the original BF16 rounding. Added opt-in expert computation on attention-mask-valid rows for supported SFT inputs, retaining full native routing tensors and the auxiliary-loss objective. Ignored prompt tokens remain; only right padding is skipped. Added exact-word scatter for mask-unpadded FA4 attention outputs, preserving the original zero fill and gather backward. Added correctness tests and an ARM64 single-node build with timing, profiling and capacity harnesses. Matched runs check rows, labels and loss normalizers, using the pinned GPT-OSS 20B checkpoint with live frozen attention sinks.
 
 ## Result
 
@@ -36,7 +36,7 @@ count, model, sequence length, batch size, seed, repeats. Then one line per meas
 
 ## Limits
 
-The GB200 measurements use an exploratory image and workload, not an official scored row. Expert unpadding is opt-in and limited to unpacked causal BF16 SFT with FA4, EP1/ETP1 and accumulation one; unsupported inputs retain the original path. Padding-inclusive telemetry can change, and changed GEMM dimensions can change floating-point reduction order. Microbatch changes remain separate capacity experiments. No contest performance result is claimed. Cross-node EFA is unvalidated. Raw measurements and profiles remain local.
+The GB200 measurements use an exploratory image and workload, not an official scored row. Expert unpadding is opt-in and limited to unpacked causal BF16 SFT with FA4, EP1/ETP1 and accumulation one; unsupported inputs retain the original path. Attention scatter is limited to warmed native BF16 SM100 training owners with supported head geometry and parallelism; evaluation and unsupported calls retain stock padding. Padding-inclusive telemetry can change, and changed GEMM dimensions can change floating-point reduction order. Microbatch changes remain separate capacity experiments. Default FA4 trajectories are not bitwise repeatable; deterministic diagnostics and held-out sanity checks are separate from timing. No contest performance result is claimed. Cross-node EFA is unvalidated. Raw measurements and profiles remain local.
 
 ## Acknowledgment
 

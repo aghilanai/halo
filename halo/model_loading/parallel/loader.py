@@ -48,6 +48,7 @@ from halo.model_loading.parallel.tp import (
 from halo.model_loading.parallel.whole_model import load_whole_model, warm_attention_kernels
 from halo.models.attention.backend_setup import patch_flex_attention_compile
 from halo.models.attention.gpt_oss_sinks import SinksPolicy, uses_gpt_oss_sinks
+from halo.models.attention.padding import configure_gptoss_padding_scatter
 from halo.models.attention.selection import (
     is_flash_attn_implementation,
     preferred_flash_impl,
@@ -58,6 +59,7 @@ from halo.models.attention.selection import (
 from halo.models.introspection.config_access import apply_config_overrides, text_config
 from halo.models.moe import family_specs
 from halo.models.mtp.spec import MtpHeadRequest
+from halo.runtime.consensus import barrier_on_exit
 from halo.runtime.ranks import get_local_rank, is_global_main_process
 
 logger = logging.getLogger(__name__)
@@ -460,4 +462,18 @@ def load_distributed_model(
             model, parallelism_config.lowp, expert_weight_cacheable=not parallelism_config.experts_fsdp_managed
         )
     warm_attention_kernels(model, dtype=dtype)
+    with barrier_on_exit("GPT-OSS FA4 padding warm-up"):
+        configure_gptoss_padding_scatter(
+            model,
+            dtype=dtype,
+            parallelism_supported=(
+                parallelism_config.ep_size
+                == parallelism_config.expert_tp_size
+                == parallelism_config.tp_size
+                == parallelism_config.cp_size
+                == parallelism_config.pp_size
+                == 1
+                and not parallelism_config.lowp.enabled
+            ),
+        )
     return model, tokenizer
