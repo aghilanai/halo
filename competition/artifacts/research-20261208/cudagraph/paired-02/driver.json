@@ -1,0 +1,72 @@
+{
+  "status": "interrupted_external_gpu_activity",
+  "order": [
+    [
+      "warmup-baseline",
+      "baseline"
+    ],
+    [
+      "warmup-candidate",
+      "candidate"
+    ],
+    [
+      "pair1-baseline",
+      "baseline"
+    ],
+    [
+      "pair1-candidate",
+      "candidate"
+    ],
+    [
+      "pair2-candidate",
+      "candidate"
+    ],
+    [
+      "pair2-baseline",
+      "baseline"
+    ],
+    [
+      "pair3-baseline",
+      "baseline"
+    ],
+    [
+      "pair3-candidate",
+      "candidate"
+    ]
+  ],
+  "wrapper_sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+  "records": [
+    {
+      "label": "warmup-baseline",
+      "role": "baseline",
+      "start_epoch": 1796742375.9085429,
+      "exit_code": 0,
+      "end_epoch": 1796742420.411585,
+      "rate": 24406.180054966768,
+      "peak_allocated": 41.09950017929077,
+      "startup": 23.302509784698486
+    },
+    {
+      "label": "warmup-candidate",
+      "role": "candidate",
+      "start_epoch": 1796742420.4183424,
+      "exit_code": 0,
+      "end_epoch": 1796742460.8669217,
+      "rate": 31485.642778335543,
+      "peak_allocated": 36.15022325515747,
+      "startup": 22.75739574432373
+    },
+    {
+      "label": "pair1-baseline",
+      "role": "baseline",
+      "start_epoch": 1796742460.8729193
+    }
+  ],
+  "scope": "LocalGB200 GPU3 originalbaseline37fee; CPU72-143 OMP4; warmups discarded, nootherGPUjobs; notofficialsubmission",
+  "failure": {
+    "time_utc": "2026-12-08T15:08:59.648795+00:00",
+    "cause": "New unrelated attention-sinks pytest PID772690 initialized CUDA contexts on all4GPUs duringwarmup; stopped ownqueue at firstrecordedpair beforetraining completed.",
+    "no_valid_paired_result": true,
+    "action": "Need sustained GPUavailability; keep bothinterruptedqueues. Never kill unrelatedjobs."
+  }
+}

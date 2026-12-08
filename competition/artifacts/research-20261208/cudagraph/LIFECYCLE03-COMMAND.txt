@@ -1,0 +1,6 @@
+Run only after parent releases GPU hold; GPU0 only.
+
+/root/halo-runs/research-20261208/model-selection/container.sh env FLASH_ATTENTION_DETERMINISTIC=1 timeout 180 python /runs/research-20261208/cudagraph/probe_layer_lifecycle03.py --output /runs/research-20261208/cudagraph/lifecycle03-01 > /root/halo-runs/research-20261208/cudagraph/lifecycle03-01.log 2>&1
+
+Script SHA256: f43f53b8940b9a8c8b140b20ebdd9caa62449bf657dc658de05d68380a2a9d26
+Exact gates; no tolerance relaxation. No GPU launched during preparation.

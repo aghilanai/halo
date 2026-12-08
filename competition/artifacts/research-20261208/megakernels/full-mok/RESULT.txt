@@ -1,0 +1,20 @@
+Full CuTeMoK BF16 expert-layer experiment — completed; no integration
+
+World1 GB200 expert sublayer only, fixed synthetic Qwen3-30B-A3B routes; no router projection/auxiliary objective/optimizer/attention/model claim. Other GPUs not reserved: characterization, not final E2E timing.
+
+Times are warmed median CUDA milliseconds, Halo / MoK native layout / MoK with all weight+gradient layout conversions.
+run01.json T=4096 balanced: 1.961920 / 2.101376 / 6.301088
+run01.json T=4096 skew: 1.903840 / 2.129760 / 6.371072
+run02-t16k-comm2.json T=16384 balanced: 3.999520 / 26.005377 / 30.184383
+run02-t16k-comm2.json T=16384 skew: 4.280544 / 27.871456 / 32.002815
+run03-v2-t16k-default.json T=16384 balanced: 3.970080 / 4.975904 / 8.915328
+run03-v2-t16k-default.json T=16384 skew: 4.246240 / 5.293120 / 9.259392
+
+v1 passed FP32 routing coefficients; v2 includes Halo BF16 rounding of coefficients and their gradients. V2 output differs at only3 of33554432 elements, but dX relativeL2~0.005207 and weight gradients~0.00362–0.00433. No tolerance relaxed.
+
+No native-layout or conversion-inclusive win; no DSL4.6.2 backport justified by these cases. Finite/repeatable is not correctness parity: gradients differ. No production edits.
+External DSL4.8cu13 and pinned cuDNN frontend overlay; official DSL4.6.2 incompatible unchanged.
+
+Separate skew trace proves actual persistent forward1.23681ms and backward3.15621ms, plus auxiliary kernels. Halo9grouped GEMMs total2.84046ms. Duration sums are not critical-path attribution.
+All raw JSON, logs, profiler traces, v1 and v2 scripts retained. PLAN.txt and CHECKPOINT.json describe the earlier deferred checkpoint; this completed RESULT supersedes that status.
+No full-model or official B200 score is claimed.

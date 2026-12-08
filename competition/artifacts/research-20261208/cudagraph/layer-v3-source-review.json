@@ -1,0 +1,35 @@
+{
+  "status": "source_review_no_fixed_scope_blocker",
+  "scope": "Version3 singleGPU fixedcanonical Qwen3 row; noGC/cache, accumulation1; noGPU work byreviewer. Pendingactual100step result and raw optimizer probes.",
+  "sources": {
+    "/root/halo-runs/research-20261208/cudagraph/layer_training.py": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+    "/root/halo-runs/research-20261208/critical-path/make_graphed_callables_source.txt": "f03c93531b89c64cc7bbb3824cf53d4623114df2a621c8b6c60f3c0a40a2ae9b"
+  },
+  "confirmed": [
+    "Registered LayerCall.layer makes module parameters part of captured autograd input surface.",
+    "Original class forward saved before patch avoids wrapper recursion.",
+    "All observed kwargs forwarded: cu_seq_lens_q/k, max_length_q/k, num_items_in_batch; cosine/sine and positions dynamicTensor inputs.",
+    "Refuses unexpected kwargs/non-None attentionmask/cache/checkpointing/eval; scalar maximum lengths constrained by fixedshape.",
+    "Input shapes/dtypes/strides/requiresgrad and parameter objectidentity/data pointers checked.",
+    "Each layer separate graphpool, so no sharedpool capture-order claim."
+  ],
+  "required_before_promotion": [
+    "Assert actual gradient_accumulation_steps==1 and dropout==0, fixed autocast state/dtype.",
+    "Raw preclip parameter and input gradients, clippingnorm/coefficient, first/final displacement and optimizer moments using actual Halo BF16SR across at least4 steps. Clone artifacts before another replay.",
+    "Check module buffer storage/object invariance and reject model.to/parameter replacement/checkpointload(assign=True), FSDP/TP or futurenewparameters.",
+    "One in-flight forward/backward per captured module; do not reuse graph for multipleforwards beforebackward.",
+    "Explicit negative admission cases for changedshape/stride/dtype/gradstate/mask/cache/kwargs.",
+    "Fresh input/cos/sin/cu-seqlens and in-place updated parameters must alter outputs as eagerdoes.",
+    "Actual causal future-token output+inputgradient isolation.",
+    "Record capturestartup cost and retainedpeakmemory; graph copies/graph privatepool can offset launchsavings.",
+    "Exact deterministic A/A control before exact A/B claim; ordinary nondeterministic FA4 requires unchanged frozen numericalgates rather than invented tolerance."
+  ],
+  "gradient_alias_risk": "Graphed.backward returns detached aliases of static captured gradient buffers. autograd.grad-only MLP probe doesnot validate parameter.grad ownership, in-place clipping or AccumulateGrad. Accumulation>1 could overwrite old parameter.grad if it aliases staticoutput; this is an unverified source-level concern, not an established defect. Test or reject it.",
+  "torch_contract_pointers": {
+    "module_parameter_surface": "make_graphed_callables_source.txt:121-131",
+    "static_input_copy": "make_graphed_callables_source.txt:237-248",
+    "static_gradient_alias": "make_graphed_callables_source.txt:253-275",
+    "closed_parameter_tuple": "make_graphed_callables_source.txt:277-283",
+    "training_mode_dispatch": "make_graphed_callables_source.txt:310-316"
+  }
+}

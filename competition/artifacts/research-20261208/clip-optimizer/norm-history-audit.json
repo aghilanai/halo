@@ -1,0 +1,1759 @@
+{
+  "baseline_trajectory_count": 8,
+  "comparability_checks": {
+    "model-selection/measure-4096/recording.json": true,
+    "mxfp8/head-screen-01/baseline/recording.json": true,
+    "mxfp8/head-paired-01/warmup-baseline/recording.json": true,
+    "mxfp8/head-paired-01/pair1-baseline/recording.json": true,
+    "mxfp8/head-paired-01/pair2-baseline/recording.json": true,
+    "mxfp8/head-paired-01/pair3-baseline/recording.json": true,
+    "cudagraph/screen04-baseline/recording.json": true,
+    "clip-optimizer/screen-01/baseline/recording.json": true
+  },
+  "source_sha256": {
+    "/root/halo-runs/research-20261208/model-selection/measure-4096/recording.json": "a8c33b08d683a8dda56dd22a8ba536b3a3d1b5ad2cf8b429eb00783e446610d7",
+    "/root/halo-runs/research-20261208/mxfp8/head-screen-01/baseline/recording.json": "2a08d45f2257c3b3a21a47dfb5e2358172e0cb276ce0d212694acce7dce26bcd",
+    "/root/halo-runs/research-20261208/mxfp8/head-paired-01/warmup-baseline/recording.json": "75717afb3beab095de83fc0f20b09e3fe78e3dee4dce4fc8c14288d979a9ec80",
+    "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair1-baseline/recording.json": "080fe04105197b7b84b128a0febfe2d0d65a168cc1c53e881a7ff179d356a005",
+    "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair2-baseline/recording.json": "97d3a5551cceeb2e4c647d4a705f6aa9e3caac9994839c4abf76b0edcfeb458b",
+    "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair3-baseline/recording.json": "17c93bbf31cd5b6c601f26d99a628cfb9ce8a5add135fdbe847d50e227896527",
+    "/root/halo-runs/research-20261208/cudagraph/screen04-baseline/recording.json": "2b7c97fe0221fb6d24ef8ca85e316ae512329ae967f65d15ec2a7df6010d395c",
+    "/root/halo-runs/research-20261208/clip-optimizer/screen-01/baseline/recording.json": "cdf79c381770ea04b625d2aa8dca0873d61349ad195797209b854e0a21000dd0"
+  },
+  "baseline_outliers_descriptive_only": [],
+  "perstep_spread": [
+    {
+      "step": 1,
+      "min": 25.375,
+      "max": 25.5,
+      "max_min_ratio": 1.0049261083743843,
+      "median": 25.4375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 25.5,
+        "mxfp8/head-screen-01/baseline/recording.json": 25.5,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 25.5,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 25.375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 25.5,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 25.375,
+        "cudagraph/screen04-baseline/recording.json": 25.375,
+        "clip-optimizer/screen-01/baseline/recording.json": 25.375
+      }
+    },
+    {
+      "step": 2,
+      "min": 4.90625,
+      "max": 4.96875,
+      "max_min_ratio": 1.0127388535031847,
+      "median": 4.9375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 4.90625,
+        "mxfp8/head-screen-01/baseline/recording.json": 4.96875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 4.9375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 4.96875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 4.90625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 4.9375,
+        "cudagraph/screen04-baseline/recording.json": 4.90625,
+        "clip-optimizer/screen-01/baseline/recording.json": 4.9375
+      }
+    },
+    {
+      "step": 3,
+      "min": 4.25,
+      "max": 4.375,
+      "max_min_ratio": 1.0294117647058822,
+      "median": 4.28125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 4.3125,
+        "mxfp8/head-screen-01/baseline/recording.json": 4.375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 4.28125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 4.25,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 4.28125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 4.25,
+        "cudagraph/screen04-baseline/recording.json": 4.28125,
+        "clip-optimizer/screen-01/baseline/recording.json": 4.3125
+      }
+    },
+    {
+      "step": 4,
+      "min": 4.34375,
+      "max": 4.375,
+      "max_min_ratio": 1.0071942446043165,
+      "median": 4.359375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 4.375,
+        "mxfp8/head-screen-01/baseline/recording.json": 4.375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 4.375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 4.34375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 4.34375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 4.34375,
+        "cudagraph/screen04-baseline/recording.json": 4.375,
+        "clip-optimizer/screen-01/baseline/recording.json": 4.34375
+      }
+    },
+    {
+      "step": 5,
+      "min": 4.28125,
+      "max": 4.3125,
+      "max_min_ratio": 1.0072992700729928,
+      "median": 4.296875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 4.28125,
+        "mxfp8/head-screen-01/baseline/recording.json": 4.28125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 4.3125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 4.3125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 4.28125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 4.3125,
+        "cudagraph/screen04-baseline/recording.json": 4.28125,
+        "clip-optimizer/screen-01/baseline/recording.json": 4.3125
+      }
+    },
+    {
+      "step": 6,
+      "min": 3.609375,
+      "max": 3.625,
+      "max_min_ratio": 1.0043290043290043,
+      "median": 3.609375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.609375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.609375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.609375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.609375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.609375,
+        "cudagraph/screen04-baseline/recording.json": 3.609375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.609375
+      }
+    },
+    {
+      "step": 7,
+      "min": 3.46875,
+      "max": 3.515625,
+      "max_min_ratio": 1.0135135135135136,
+      "median": 3.5,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.5,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.515625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.515625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.5,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.46875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.5,
+        "cudagraph/screen04-baseline/recording.json": 3.5,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.5
+      }
+    },
+    {
+      "step": 8,
+      "min": 3.34375,
+      "max": 3.359375,
+      "max_min_ratio": 1.0046728971962617,
+      "median": 3.34375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.359375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.34375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.359375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.34375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.34375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.34375,
+        "cudagraph/screen04-baseline/recording.json": 3.359375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.34375
+      }
+    },
+    {
+      "step": 9,
+      "min": 3.453125,
+      "max": 3.46875,
+      "max_min_ratio": 1.004524886877828,
+      "median": 3.46875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.46875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.46875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.46875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.46875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.453125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.46875,
+        "cudagraph/screen04-baseline/recording.json": 3.46875,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.46875
+      }
+    },
+    {
+      "step": 10,
+      "min": 3.3125,
+      "max": 3.359375,
+      "max_min_ratio": 1.0141509433962264,
+      "median": 3.328125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.34375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.328125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.359375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.328125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.328125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.3125,
+        "cudagraph/screen04-baseline/recording.json": 3.328125,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.328125
+      }
+    },
+    {
+      "step": 11,
+      "min": 3.6875,
+      "max": 3.75,
+      "max_min_ratio": 1.0169491525423728,
+      "median": 3.6875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.71875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.6875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.6875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.71875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.6875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.6875,
+        "cudagraph/screen04-baseline/recording.json": 3.6875,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.75
+      }
+    },
+    {
+      "step": 12,
+      "min": 3.5,
+      "max": 3.546875,
+      "max_min_ratio": 1.0133928571428572,
+      "median": 3.5,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.5,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.5,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.5,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.515625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.546875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.5,
+        "cudagraph/screen04-baseline/recording.json": 3.5,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.515625
+      }
+    },
+    {
+      "step": 13,
+      "min": 3.625,
+      "max": 3.625,
+      "max_min_ratio": 1.0,
+      "median": 3.625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.625,
+        "cudagraph/screen04-baseline/recording.json": 3.625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.625
+      }
+    },
+    {
+      "step": 14,
+      "min": 2.96875,
+      "max": 3.015625,
+      "max_min_ratio": 1.0157894736842106,
+      "median": 2.984375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.0,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.96875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.96875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.96875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.984375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.984375,
+        "cudagraph/screen04-baseline/recording.json": 2.984375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.015625
+      }
+    },
+    {
+      "step": 15,
+      "min": 3.75,
+      "max": 3.765625,
+      "max_min_ratio": 1.0041666666666667,
+      "median": 3.7578125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.765625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.765625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.75,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.75,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.75,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.765625,
+        "cudagraph/screen04-baseline/recording.json": 3.765625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.75
+      }
+    },
+    {
+      "step": 16,
+      "min": 3.625,
+      "max": 3.640625,
+      "max_min_ratio": 1.0043103448275863,
+      "median": 3.625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.640625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.640625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.625,
+        "cudagraph/screen04-baseline/recording.json": 3.625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.625
+      }
+    },
+    {
+      "step": 17,
+      "min": 3.75,
+      "max": 3.765625,
+      "max_min_ratio": 1.0041666666666667,
+      "median": 3.75,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.75,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.75,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.75,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.75,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.75,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.765625,
+        "cudagraph/screen04-baseline/recording.json": 3.75,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.75
+      }
+    },
+    {
+      "step": 18,
+      "min": 3.578125,
+      "max": 3.609375,
+      "max_min_ratio": 1.0087336244541485,
+      "median": 3.59375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.609375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.59375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.609375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.59375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.59375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.578125,
+        "cudagraph/screen04-baseline/recording.json": 3.59375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.59375
+      }
+    },
+    {
+      "step": 19,
+      "min": 4.0625,
+      "max": 4.125,
+      "max_min_ratio": 1.0153846153846153,
+      "median": 4.09375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 4.09375,
+        "mxfp8/head-screen-01/baseline/recording.json": 4.09375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 4.09375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 4.09375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 4.125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 4.09375,
+        "cudagraph/screen04-baseline/recording.json": 4.09375,
+        "clip-optimizer/screen-01/baseline/recording.json": 4.0625
+      }
+    },
+    {
+      "step": 20,
+      "min": 3.5625,
+      "max": 3.5625,
+      "max_min_ratio": 1.0,
+      "median": 3.5625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.5625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.5625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.5625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.5625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.5625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.5625,
+        "cudagraph/screen04-baseline/recording.json": 3.5625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.5625
+      }
+    },
+    {
+      "step": 21,
+      "min": 3.40625,
+      "max": 3.4375,
+      "max_min_ratio": 1.0091743119266054,
+      "median": 3.421875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.4375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.40625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.421875,
+        "cudagraph/screen04-baseline/recording.json": 3.421875,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.4375
+      }
+    },
+    {
+      "step": 22,
+      "min": 4.4375,
+      "max": 4.46875,
+      "max_min_ratio": 1.0070422535211268,
+      "median": 4.46875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 4.46875,
+        "mxfp8/head-screen-01/baseline/recording.json": 4.4375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 4.46875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 4.46875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 4.4375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 4.46875,
+        "cudagraph/screen04-baseline/recording.json": 4.46875,
+        "clip-optimizer/screen-01/baseline/recording.json": 4.4375
+      }
+    },
+    {
+      "step": 23,
+      "min": 3.140625,
+      "max": 3.1875,
+      "max_min_ratio": 1.0149253731343284,
+      "median": 3.1484375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.140625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.140625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.171875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.140625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.15625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.1875,
+        "cudagraph/screen04-baseline/recording.json": 3.140625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.15625
+      }
+    },
+    {
+      "step": 24,
+      "min": 2.578125,
+      "max": 2.859375,
+      "max_min_ratio": 1.1090909090909091,
+      "median": 2.578125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.578125,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.578125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.59375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.59375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.859375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.578125,
+        "cudagraph/screen04-baseline/recording.json": 2.578125,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.578125
+      }
+    },
+    {
+      "step": 25,
+      "min": 3.59375,
+      "max": 3.6875,
+      "max_min_ratio": 1.0260869565217392,
+      "median": 3.609375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.59375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.59375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.609375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.609375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.609375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.59375,
+        "cudagraph/screen04-baseline/recording.json": 3.609375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.6875
+      }
+    },
+    {
+      "step": 26,
+      "min": 3.796875,
+      "max": 3.828125,
+      "max_min_ratio": 1.008230452674897,
+      "median": 3.8125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.8125,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.796875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.8125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.8125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.828125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.8125,
+        "cudagraph/screen04-baseline/recording.json": 3.8125,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.796875
+      }
+    },
+    {
+      "step": 27,
+      "min": 3.265625,
+      "max": 3.296875,
+      "max_min_ratio": 1.0095693779904307,
+      "median": 3.28125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.28125,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.28125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.28125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.28125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.296875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.265625,
+        "cudagraph/screen04-baseline/recording.json": 3.28125,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.28125
+      }
+    },
+    {
+      "step": 28,
+      "min": 3.09375,
+      "max": 3.15625,
+      "max_min_ratio": 1.02020202020202,
+      "median": 3.109375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.09375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.09375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.15625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.140625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.09375,
+        "cudagraph/screen04-baseline/recording.json": 3.109375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.109375
+      }
+    },
+    {
+      "step": 29,
+      "min": 4.0,
+      "max": 4.03125,
+      "max_min_ratio": 1.0078125,
+      "median": 4.03125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 4.03125,
+        "mxfp8/head-screen-01/baseline/recording.json": 4.03125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 4.0,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 4.03125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 4.03125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 4.0,
+        "cudagraph/screen04-baseline/recording.json": 4.0,
+        "clip-optimizer/screen-01/baseline/recording.json": 4.03125
+      }
+    },
+    {
+      "step": 30,
+      "min": 3.421875,
+      "max": 4.03125,
+      "max_min_ratio": 1.178082191780822,
+      "median": 3.421875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.421875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.421875,
+        "cudagraph/screen04-baseline/recording.json": 3.4375,
+        "clip-optimizer/screen-01/baseline/recording.json": 4.03125
+      }
+    },
+    {
+      "step": 31,
+      "min": 2.765625,
+      "max": 3.390625,
+      "max_min_ratio": 1.2259887005649717,
+      "median": 2.765625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.765625,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.78125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.765625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.765625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.765625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.765625,
+        "cudagraph/screen04-baseline/recording.json": 3.390625,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.765625
+      }
+    },
+    {
+      "step": 32,
+      "min": 3.140625,
+      "max": 3.265625,
+      "max_min_ratio": 1.0398009950248757,
+      "median": 3.1875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.1875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.265625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.1875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.15625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.1875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.140625,
+        "cudagraph/screen04-baseline/recording.json": 3.203125,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.15625
+      }
+    },
+    {
+      "step": 33,
+      "min": 2.9375,
+      "max": 2.953125,
+      "max_min_ratio": 1.0053191489361701,
+      "median": 2.9375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.953125,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.9375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.9375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.953125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.9375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.9375,
+        "cudagraph/screen04-baseline/recording.json": 2.953125,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.9375
+      }
+    },
+    {
+      "step": 34,
+      "min": 3.5625,
+      "max": 3.59375,
+      "max_min_ratio": 1.0087719298245614,
+      "median": 3.578125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.59375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.5625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.578125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.578125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.578125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.578125,
+        "cudagraph/screen04-baseline/recording.json": 3.578125,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.59375
+      }
+    },
+    {
+      "step": 35,
+      "min": 3.40625,
+      "max": 3.5,
+      "max_min_ratio": 1.0275229357798166,
+      "median": 3.4375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.4375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.4375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.4375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.5,
+        "cudagraph/screen04-baseline/recording.json": 3.40625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.4375
+      }
+    },
+    {
+      "step": 36,
+      "min": 3.21875,
+      "max": 3.234375,
+      "max_min_ratio": 1.0048543689320388,
+      "median": 3.21875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.234375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.21875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.21875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.21875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.234375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.21875,
+        "cudagraph/screen04-baseline/recording.json": 3.21875,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.21875
+      }
+    },
+    {
+      "step": 37,
+      "min": 3.59375,
+      "max": 3.625,
+      "max_min_ratio": 1.008695652173913,
+      "median": 3.609375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.609375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.59375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.609375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.609375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.609375,
+        "cudagraph/screen04-baseline/recording.json": 3.59375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.625
+      }
+    },
+    {
+      "step": 38,
+      "min": 3.34375,
+      "max": 4.1875,
+      "max_min_ratio": 1.2523364485981308,
+      "median": 3.34375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.359375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.359375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.34375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.34375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.34375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 4.1875,
+        "cudagraph/screen04-baseline/recording.json": 3.34375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.34375
+      }
+    },
+    {
+      "step": 39,
+      "min": 2.46875,
+      "max": 2.5,
+      "max_min_ratio": 1.0126582278481013,
+      "median": 2.484375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.484375,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.484375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.46875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.5,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.484375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.46875,
+        "cudagraph/screen04-baseline/recording.json": 2.484375,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.484375
+      }
+    },
+    {
+      "step": 40,
+      "min": 3.609375,
+      "max": 3.765625,
+      "max_min_ratio": 1.0432900432900434,
+      "median": 3.625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.609375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.765625,
+        "cudagraph/screen04-baseline/recording.json": 3.625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.609375
+      }
+    },
+    {
+      "step": 41,
+      "min": 3.40625,
+      "max": 3.4375,
+      "max_min_ratio": 1.0091743119266054,
+      "median": 3.421875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.4375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.40625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.40625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.421875,
+        "cudagraph/screen04-baseline/recording.json": 3.4375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.40625
+      }
+    },
+    {
+      "step": 42,
+      "min": 2.828125,
+      "max": 2.84375,
+      "max_min_ratio": 1.0055248618784531,
+      "median": 2.84375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.84375,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.828125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.84375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.828125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.828125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.84375,
+        "cudagraph/screen04-baseline/recording.json": 2.84375,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.84375
+      }
+    },
+    {
+      "step": 43,
+      "min": 3.890625,
+      "max": 3.953125,
+      "max_min_ratio": 1.0160642570281124,
+      "median": 3.90625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.90625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.90625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.90625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.890625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.921875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.90625,
+        "cudagraph/screen04-baseline/recording.json": 3.953125,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.90625
+      }
+    },
+    {
+      "step": 44,
+      "min": 3.59375,
+      "max": 3.6875,
+      "max_min_ratio": 1.0260869565217392,
+      "median": 3.6328125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.671875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.609375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.59375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.65625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.640625,
+        "cudagraph/screen04-baseline/recording.json": 3.6875,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.625
+      }
+    },
+    {
+      "step": 45,
+      "min": 3.84375,
+      "max": 3.890625,
+      "max_min_ratio": 1.0121951219512195,
+      "median": 3.8515625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.84375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.859375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.84375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.84375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.84375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.875,
+        "cudagraph/screen04-baseline/recording.json": 3.890625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.859375
+      }
+    },
+    {
+      "step": 46,
+      "min": 3.578125,
+      "max": 3.609375,
+      "max_min_ratio": 1.0087336244541485,
+      "median": 3.5859375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.59375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.578125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.59375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.578125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.578125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.578125,
+        "cudagraph/screen04-baseline/recording.json": 3.609375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.59375
+      }
+    },
+    {
+      "step": 47,
+      "min": 3.75,
+      "max": 3.78125,
+      "max_min_ratio": 1.0083333333333333,
+      "median": 3.765625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.765625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.75,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.75,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.765625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.765625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.78125,
+        "cudagraph/screen04-baseline/recording.json": 3.765625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.765625
+      }
+    },
+    {
+      "step": 48,
+      "min": 4.46875,
+      "max": 4.53125,
+      "max_min_ratio": 1.013986013986014,
+      "median": 4.5,
+      "values": {
+        "model-selection/measure-4096/recording.json": 4.5,
+        "mxfp8/head-screen-01/baseline/recording.json": 4.53125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 4.46875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 4.5,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 4.53125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 4.5,
+        "cudagraph/screen04-baseline/recording.json": 4.5,
+        "clip-optimizer/screen-01/baseline/recording.json": 4.46875
+      }
+    },
+    {
+      "step": 49,
+      "min": 2.65625,
+      "max": 2.703125,
+      "max_min_ratio": 1.0176470588235293,
+      "median": 2.671875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.6875,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.703125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.65625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.671875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.671875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.671875,
+        "cudagraph/screen04-baseline/recording.json": 2.671875,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.6875
+      }
+    },
+    {
+      "step": 50,
+      "min": 2.703125,
+      "max": 2.734375,
+      "max_min_ratio": 1.0115606936416186,
+      "median": 2.71875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.734375,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.71875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.71875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.71875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.71875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.703125,
+        "cudagraph/screen04-baseline/recording.json": 2.734375,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.71875
+      }
+    },
+    {
+      "step": 51,
+      "min": 2.859375,
+      "max": 2.875,
+      "max_min_ratio": 1.005464480874317,
+      "median": 2.859375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.875,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.859375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.859375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.859375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.859375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.859375,
+        "cudagraph/screen04-baseline/recording.json": 2.875,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.859375
+      }
+    },
+    {
+      "step": 52,
+      "min": 4.78125,
+      "max": 4.96875,
+      "max_min_ratio": 1.0392156862745099,
+      "median": 4.8125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 4.78125,
+        "mxfp8/head-screen-01/baseline/recording.json": 4.96875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 4.84375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 4.8125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 4.84375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 4.8125,
+        "cudagraph/screen04-baseline/recording.json": 4.8125,
+        "clip-optimizer/screen-01/baseline/recording.json": 4.8125
+      }
+    },
+    {
+      "step": 53,
+      "min": 2.234375,
+      "max": 2.328125,
+      "max_min_ratio": 1.0419580419580419,
+      "median": 2.25,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.25,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.25,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.234375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.265625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.234375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.328125,
+        "cudagraph/screen04-baseline/recording.json": 2.28125,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.25
+      }
+    },
+    {
+      "step": 54,
+      "min": 2.8125,
+      "max": 2.890625,
+      "max_min_ratio": 1.0277777777777777,
+      "median": 2.828125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.828125,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.828125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.8125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.890625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.8125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.828125,
+        "cudagraph/screen04-baseline/recording.json": 2.84375,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.828125
+      }
+    },
+    {
+      "step": 55,
+      "min": 3.671875,
+      "max": 4.25,
+      "max_min_ratio": 1.1574468085106382,
+      "median": 3.703125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.78125,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.6875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.859375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.703125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 4.25,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.703125,
+        "cudagraph/screen04-baseline/recording.json": 3.703125,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.671875
+      }
+    },
+    {
+      "step": 56,
+      "min": 2.453125,
+      "max": 2.546875,
+      "max_min_ratio": 1.0382165605095541,
+      "median": 2.4921875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.484375,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.5,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.453125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.5,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.5,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.46875,
+        "cudagraph/screen04-baseline/recording.json": 2.546875,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.484375
+      }
+    },
+    {
+      "step": 57,
+      "min": 3.265625,
+      "max": 3.296875,
+      "max_min_ratio": 1.0095693779904307,
+      "median": 3.2890625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.296875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.296875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.296875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.28125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.296875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.28125,
+        "cudagraph/screen04-baseline/recording.json": 3.265625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.28125
+      }
+    },
+    {
+      "step": 58,
+      "min": 3.296875,
+      "max": 3.3125,
+      "max_min_ratio": 1.004739336492891,
+      "median": 3.296875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.3125,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.296875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.3125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.296875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.296875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.296875,
+        "cudagraph/screen04-baseline/recording.json": 3.3125,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.296875
+      }
+    },
+    {
+      "step": 59,
+      "min": 3.078125,
+      "max": 3.109375,
+      "max_min_ratio": 1.0101522842639594,
+      "median": 3.09375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.109375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.078125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.09375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.109375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.09375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.09375,
+        "cudagraph/screen04-baseline/recording.json": 3.09375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.09375
+      }
+    },
+    {
+      "step": 60,
+      "min": 3.390625,
+      "max": 3.40625,
+      "max_min_ratio": 1.0046082949308757,
+      "median": 3.3984375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.40625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.40625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.390625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.40625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.390625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.390625,
+        "cudagraph/screen04-baseline/recording.json": 3.40625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.390625
+      }
+    },
+    {
+      "step": 61,
+      "min": 4.03125,
+      "max": 4.0625,
+      "max_min_ratio": 1.0077519379844961,
+      "median": 4.0625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 4.0625,
+        "mxfp8/head-screen-01/baseline/recording.json": 4.03125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 4.0625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 4.0625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 4.0625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 4.0625,
+        "cudagraph/screen04-baseline/recording.json": 4.0625,
+        "clip-optimizer/screen-01/baseline/recording.json": 4.03125
+      }
+    },
+    {
+      "step": 62,
+      "min": 2.796875,
+      "max": 2.828125,
+      "max_min_ratio": 1.011173184357542,
+      "median": 2.8125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.8125,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.8125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.828125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.796875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.796875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.828125,
+        "cudagraph/screen04-baseline/recording.json": 2.828125,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.8125
+      }
+    },
+    {
+      "step": 63,
+      "min": 3.109375,
+      "max": 3.15625,
+      "max_min_ratio": 1.015075376884422,
+      "median": 3.125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.15625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.140625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.125,
+        "cudagraph/screen04-baseline/recording.json": 3.125,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.109375
+      }
+    },
+    {
+      "step": 64,
+      "min": 3.515625,
+      "max": 3.59375,
+      "max_min_ratio": 1.0222222222222221,
+      "median": 3.5546875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.5625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.546875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.546875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.5625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.59375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.53125,
+        "cudagraph/screen04-baseline/recording.json": 3.515625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.578125
+      }
+    },
+    {
+      "step": 65,
+      "min": 2.921875,
+      "max": 2.9375,
+      "max_min_ratio": 1.0053475935828877,
+      "median": 2.9375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.9375,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.9375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.921875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.921875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.9375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.9375,
+        "cudagraph/screen04-baseline/recording.json": 2.9375,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.9375
+      }
+    },
+    {
+      "step": 66,
+      "min": 3.125,
+      "max": 3.234375,
+      "max_min_ratio": 1.035,
+      "median": 3.1484375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.15625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.140625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.1875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.140625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.234375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.125,
+        "cudagraph/screen04-baseline/recording.json": 3.125,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.203125
+      }
+    },
+    {
+      "step": 67,
+      "min": 2.921875,
+      "max": 3.0,
+      "max_min_ratio": 1.0267379679144386,
+      "median": 2.9453125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.9375,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.953125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.0,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.9375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.953125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.953125,
+        "cudagraph/screen04-baseline/recording.json": 2.9375,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.921875
+      }
+    },
+    {
+      "step": 68,
+      "min": 3.65625,
+      "max": 3.703125,
+      "max_min_ratio": 1.0128205128205128,
+      "median": 3.671875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.671875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.671875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.703125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.6875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.671875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.671875,
+        "cudagraph/screen04-baseline/recording.json": 3.65625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.6875
+      }
+    },
+    {
+      "step": 69,
+      "min": 2.890625,
+      "max": 3.0625,
+      "max_min_ratio": 1.0594594594594595,
+      "median": 2.90625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.921875,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.890625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.921875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.890625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.0625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.890625,
+        "cudagraph/screen04-baseline/recording.json": 2.90625,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.90625
+      }
+    },
+    {
+      "step": 70,
+      "min": 3.796875,
+      "max": 3.9375,
+      "max_min_ratio": 1.037037037037037,
+      "median": 3.8125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.796875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.796875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.8125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.8125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.8125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.8125,
+        "cudagraph/screen04-baseline/recording.json": 3.796875,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.9375
+      }
+    },
+    {
+      "step": 71,
+      "min": 3.453125,
+      "max": 3.625,
+      "max_min_ratio": 1.0497737556561086,
+      "median": 3.4765625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.484375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.46875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.46875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.484375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.453125,
+        "cudagraph/screen04-baseline/recording.json": 3.46875,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.5
+      }
+    },
+    {
+      "step": 72,
+      "min": 2.734375,
+      "max": 2.75,
+      "max_min_ratio": 1.0057142857142858,
+      "median": 2.734375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.734375,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.734375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.75,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.734375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.734375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.734375,
+        "cudagraph/screen04-baseline/recording.json": 2.734375,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.734375
+      }
+    },
+    {
+      "step": 73,
+      "min": 3.734375,
+      "max": 3.78125,
+      "max_min_ratio": 1.0125523012552302,
+      "median": 3.7578125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.765625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.75,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.765625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.75,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.78125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.734375,
+        "cudagraph/screen04-baseline/recording.json": 3.75,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.765625
+      }
+    },
+    {
+      "step": 74,
+      "min": 3.015625,
+      "max": 3.0625,
+      "max_min_ratio": 1.0155440414507773,
+      "median": 3.046875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.046875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.03125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.046875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.0625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.046875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.03125,
+        "cudagraph/screen04-baseline/recording.json": 3.0625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.015625
+      }
+    },
+    {
+      "step": 75,
+      "min": 3.1875,
+      "max": 3.265625,
+      "max_min_ratio": 1.0245098039215685,
+      "median": 3.21875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.21875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.25,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.265625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.25,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.21875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.1875,
+        "cudagraph/screen04-baseline/recording.json": 3.21875,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.21875
+      }
+    },
+    {
+      "step": 76,
+      "min": 3.34375,
+      "max": 3.359375,
+      "max_min_ratio": 1.0046728971962617,
+      "median": 3.359375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.359375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.359375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.359375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.34375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.359375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.34375,
+        "cudagraph/screen04-baseline/recording.json": 3.359375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.34375
+      }
+    },
+    {
+      "step": 77,
+      "min": 5.09375,
+      "max": 6.09375,
+      "max_min_ratio": 1.196319018404908,
+      "median": 5.171875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 5.09375,
+        "mxfp8/head-screen-01/baseline/recording.json": 5.15625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 5.21875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 5.1875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 5.21875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 5.125,
+        "cudagraph/screen04-baseline/recording.json": 5.125,
+        "clip-optimizer/screen-01/baseline/recording.json": 6.09375
+      }
+    },
+    {
+      "step": 78,
+      "min": 3.21875,
+      "max": 3.578125,
+      "max_min_ratio": 1.1116504854368932,
+      "median": 3.21875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.21875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.21875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.578125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.21875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.234375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.21875,
+        "cudagraph/screen04-baseline/recording.json": 3.21875,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.234375
+      }
+    },
+    {
+      "step": 79,
+      "min": 3.40625,
+      "max": 3.78125,
+      "max_min_ratio": 1.110091743119266,
+      "median": 3.421875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.421875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.78125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.40625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.421875,
+        "cudagraph/screen04-baseline/recording.json": 3.421875,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.4375
+      }
+    },
+    {
+      "step": 80,
+      "min": 3.078125,
+      "max": 3.109375,
+      "max_min_ratio": 1.0101522842639594,
+      "median": 3.0859375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.078125,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.09375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.109375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.078125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.109375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.078125,
+        "cudagraph/screen04-baseline/recording.json": 3.078125,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.09375
+      }
+    },
+    {
+      "step": 81,
+      "min": 3.234375,
+      "max": 3.265625,
+      "max_min_ratio": 1.0096618357487923,
+      "median": 3.234375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.234375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.234375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.265625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.25,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.234375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.234375,
+        "cudagraph/screen04-baseline/recording.json": 3.234375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.234375
+      }
+    },
+    {
+      "step": 82,
+      "min": 3.71875,
+      "max": 3.765625,
+      "max_min_ratio": 1.0126050420168067,
+      "median": 3.7421875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.765625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.734375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.734375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.75,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.71875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.75,
+        "cudagraph/screen04-baseline/recording.json": 3.75,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.734375
+      }
+    },
+    {
+      "step": 83,
+      "min": 3.484375,
+      "max": 3.515625,
+      "max_min_ratio": 1.0089686098654709,
+      "median": 3.5,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.5,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.5,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.484375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.5,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.515625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.5,
+        "cudagraph/screen04-baseline/recording.json": 3.515625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.515625
+      }
+    },
+    {
+      "step": 84,
+      "min": 3.125,
+      "max": 3.140625,
+      "max_min_ratio": 1.005,
+      "median": 3.1328125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.140625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.140625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.125,
+        "cudagraph/screen04-baseline/recording.json": 3.140625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.140625
+      }
+    },
+    {
+      "step": 85,
+      "min": 3.203125,
+      "max": 3.234375,
+      "max_min_ratio": 1.0097560975609756,
+      "median": 3.21875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.21875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.21875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.203125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.21875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.234375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.21875,
+        "cudagraph/screen04-baseline/recording.json": 3.21875,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.234375
+      }
+    },
+    {
+      "step": 86,
+      "min": 3.421875,
+      "max": 3.484375,
+      "max_min_ratio": 1.0182648401826484,
+      "median": 3.453125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.4375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.4375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.421875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.484375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.453125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.46875,
+        "cudagraph/screen04-baseline/recording.json": 3.46875,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.453125
+      }
+    },
+    {
+      "step": 87,
+      "min": 3.265625,
+      "max": 3.265625,
+      "max_min_ratio": 1.0,
+      "median": 3.265625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.265625,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.265625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.265625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.265625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.265625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.265625,
+        "cudagraph/screen04-baseline/recording.json": 3.265625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.265625
+      }
+    },
+    {
+      "step": 88,
+      "min": 3.453125,
+      "max": 3.46875,
+      "max_min_ratio": 1.004524886877828,
+      "median": 3.46875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.453125,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.46875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.453125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.453125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.46875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.46875,
+        "cudagraph/screen04-baseline/recording.json": 3.46875,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.46875
+      }
+    },
+    {
+      "step": 89,
+      "min": 2.875,
+      "max": 2.90625,
+      "max_min_ratio": 1.0108695652173914,
+      "median": 2.890625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.875,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.90625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.90625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.890625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.875,
+        "cudagraph/screen04-baseline/recording.json": 2.890625,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.890625
+      }
+    },
+    {
+      "step": 90,
+      "min": 3.078125,
+      "max": 3.109375,
+      "max_min_ratio": 1.0101522842639594,
+      "median": 3.1015625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.109375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.09375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.09375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.109375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.078125,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.109375,
+        "cudagraph/screen04-baseline/recording.json": 3.109375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.09375
+      }
+    },
+    {
+      "step": 91,
+      "min": 3.28125,
+      "max": 3.453125,
+      "max_min_ratio": 1.0523809523809524,
+      "median": 3.296875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.28125,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.296875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.28125,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.3125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.296875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.296875,
+        "cudagraph/screen04-baseline/recording.json": 3.453125,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.3125
+      }
+    },
+    {
+      "step": 92,
+      "min": 3.640625,
+      "max": 3.703125,
+      "max_min_ratio": 1.0171673819742488,
+      "median": 3.6796875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.6875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.671875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.6875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.703125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.671875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.640625,
+        "cudagraph/screen04-baseline/recording.json": 3.65625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.6875
+      }
+    },
+    {
+      "step": 93,
+      "min": 3.296875,
+      "max": 3.375,
+      "max_min_ratio": 1.0236966824644549,
+      "median": 3.3046875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.296875,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.296875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.3125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.296875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.296875,
+        "cudagraph/screen04-baseline/recording.json": 3.328125,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.3125
+      }
+    },
+    {
+      "step": 94,
+      "min": 2.890625,
+      "max": 2.9375,
+      "max_min_ratio": 1.0162162162162163,
+      "median": 2.90625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.9375,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.890625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.90625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.9375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.890625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.890625,
+        "cudagraph/screen04-baseline/recording.json": 2.90625,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.90625
+      }
+    },
+    {
+      "step": 95,
+      "min": 2.96875,
+      "max": 3.0,
+      "max_min_ratio": 1.0105263157894737,
+      "median": 2.984375,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.984375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.0,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.984375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.0,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.984375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.96875,
+        "cudagraph/screen04-baseline/recording.json": 2.984375,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.984375
+      }
+    },
+    {
+      "step": 96,
+      "min": 2.90625,
+      "max": 3.0625,
+      "max_min_ratio": 1.053763440860215,
+      "median": 2.9140625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.90625,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.90625,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.9375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.921875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.921875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.90625,
+        "cudagraph/screen04-baseline/recording.json": 2.90625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.0625
+      }
+    },
+    {
+      "step": 97,
+      "min": 3.328125,
+      "max": 3.390625,
+      "max_min_ratio": 1.0187793427230047,
+      "median": 3.3515625,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.34375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.328125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.375,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.359375,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.34375,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.328125,
+        "cudagraph/screen04-baseline/recording.json": 3.390625,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.390625
+      }
+    },
+    {
+      "step": 98,
+      "min": 3.171875,
+      "max": 3.515625,
+      "max_min_ratio": 1.1083743842364533,
+      "median": 3.3125,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.28125,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.34375,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.40625,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.265625,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.515625,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.171875,
+        "cudagraph/screen04-baseline/recording.json": 3.34375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.21875
+      }
+    },
+    {
+      "step": 99,
+      "min": 3.453125,
+      "max": 3.59375,
+      "max_min_ratio": 1.0407239819004526,
+      "median": 3.46875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 3.484375,
+        "mxfp8/head-screen-01/baseline/recording.json": 3.453125,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 3.46875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 3.46875,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 3.46875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 3.59375,
+        "cudagraph/screen04-baseline/recording.json": 3.484375,
+        "clip-optimizer/screen-01/baseline/recording.json": 3.46875
+      }
+    },
+    {
+      "step": 100,
+      "min": 2.90625,
+      "max": 2.984375,
+      "max_min_ratio": 1.0268817204301075,
+      "median": 2.9296875,
+      "values": {
+        "model-selection/measure-4096/recording.json": 2.9375,
+        "mxfp8/head-screen-01/baseline/recording.json": 2.921875,
+        "mxfp8/head-paired-01/warmup-baseline/recording.json": 2.96875,
+        "mxfp8/head-paired-01/pair1-baseline/recording.json": 2.953125,
+        "mxfp8/head-paired-01/pair2-baseline/recording.json": 2.921875,
+        "mxfp8/head-paired-01/pair3-baseline/recording.json": 2.921875,
+        "cudagraph/screen04-baseline/recording.json": 2.984375,
+        "clip-optimizer/screen-01/baseline/recording.json": 2.90625
+      }
+    }
+  ],
+  "candidate_descriptive_outliers": {
+    "clip-optimizer/screen-01/candidate/recording.json": [
+      {
+        "step": 24,
+        "norm": 6.53125,
+        "baseline_median": 2.578125,
+        "ratio_to_median": 2.533333333333333,
+        "baseline_min": 2.578125,
+        "baseline_max": 2.859375
+      },
+      {
+        "step": 49,
+        "norm": 13.1875,
+        "baseline_median": 2.671875,
+        "ratio_to_median": 4.935672514619883,
+        "baseline_min": 2.65625,
+        "baseline_max": 2.703125
+      }
+    ],
+    "mxfp8/head-paired-01/pair1-candidate/recording.json": [
+      {
+        "step": 14,
+        "norm": 6.53125,
+        "baseline_median": 2.984375,
+        "ratio_to_median": 2.18848167539267,
+        "baseline_min": 2.96875,
+        "baseline_max": 3.015625
+      }
+    ],
+    "cudagraph/screen04-candidate/recording.json": []
+  },
+  "selection": "All known completed100-step originalBF16 Qwen4096 canonical baseline screen/repeat recordings; compile and different sequence length excluded; profiles not treated as comparable timing runs.",
+  "caveats": "Independent trajectories, not same-weight same-gradient execution. Ratio1.5 is descriptive search only, not acceptance threshold. Scalar logs cannot attribute raw gradients or causal source."
+}

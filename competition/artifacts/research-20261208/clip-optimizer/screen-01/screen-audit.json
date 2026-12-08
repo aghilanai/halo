@@ -1,0 +1,83 @@
+{
+  "passed": true,
+  "checks": {
+    "baseline/completed": true,
+    "baseline/source": true,
+    "baseline/canonical": true,
+    "baseline/finite": true,
+    "baseline/coverage": true,
+    "baseline/pending-cleared": true,
+    "baseline/skip-guard": true,
+    "baseline/causal": true,
+    "baseline/image": true,
+    "baseline/gpu2": true,
+    "baseline/source-ro": true,
+    "candidate/completed": true,
+    "candidate/source": true,
+    "candidate/canonical": true,
+    "candidate/finite": true,
+    "candidate/coverage": true,
+    "candidate/pending-cleared": true,
+    "candidate/skip-guard": true,
+    "candidate/causal": true,
+    "candidate/image": true,
+    "candidate/gpu2": true,
+    "candidate/source-ro": true,
+    "same/batch_digests": true,
+    "same/layout_digests": true,
+    "same/tokens_per_step_list": true,
+    "same/samples_per_step_list": true,
+    "same/order_verification": true,
+    "same/data_verification": true,
+    "quality/step1": true,
+    "quality/series": true,
+    "quality/mean": true
+  },
+  "quality": {
+    "step1": {
+      "head": [
+        1.8138465881347656
+      ],
+      "band": [
+        1.795708122253418,
+        1.8319850540161133
+      ],
+      "outside": [],
+      "pass": true
+    },
+    "series": {
+      "pass": true,
+      "outside": []
+    },
+    "mean": {
+      "pass": true,
+      "outside": []
+    }
+  },
+  "losses_exact": false,
+  "norms_exact": false,
+  "max_loss_relative_delta": 0.004697941723238008,
+  "norm_ratio_range": [
+    0.8488372093023255,
+    4.906976744186046
+  ],
+  "mean_loss2plus_delta": 3.6650735959264935e-05,
+  "raw_sha256": {
+    "baseline/recording.json": "cdf79c381770ea04b625d2aa8dca0873d61349ad195797209b854e0a21000dd0",
+    "baseline/clip-observation.json": "f7d8447bcb3a4f8bd0f6155de24ddc3d3b4babb5314d0d5ff852ec8b3aa2918c",
+    "baseline/runtime-provenance.json": "037cfccb3bbc622a489efb50d51b9c1444f09ed72c90f6958b08d5cde8a15393",
+    "baseline/config.yaml": "e1706044afcacc5072839beca67cb60e2922a87402cc5ea619fc1f00956f59d1",
+    "candidate/recording.json": "9571f8175efd918ac6dc2d3d2d16131ba6bbc9b37eb2c333302796ae18eb02df",
+    "candidate/clip-observation.json": "7cb3a337fcd7ad4379f018c064468b41c9df43881313d4891791e3d93e042354",
+    "candidate/runtime-provenance.json": "79b9fdda5f60653b6626c6f7ffe48b99360b1c2a480b3457eebd09a5b951fb75",
+    "candidate/config.yaml": "3b5922544bae6304c8b2a003f93c832ff81d254784a395e3b19072b46417cd36"
+  },
+  "timing_eligible": false,
+  "timing_reason": "Shared-node diagnostic; other GPU jobs active. No throughput claim.",
+  "peak_allocated_gib": [
+    41.09950017929077,
+    41.09950017929077
+  ],
+  "raw_gradient_contract": "Candidate .grad remains unscaled until zero_grad; audited callbacks do not observe clipped gradients.",
+  "scope": "Finite100-step fixed config. Component raw params/moments/RNG exact tests separate. Full model scalar equality is not raw weight equality; no raw denominators captured."
+}

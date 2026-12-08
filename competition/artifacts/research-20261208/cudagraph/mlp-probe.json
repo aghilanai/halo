@@ -1,0 +1,109 @@
+{
+  "checks": [
+    {
+      "iteration": 0,
+      "output_exact": true,
+      "grad_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grad_max_abs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "iteration": 1,
+      "output_exact": true,
+      "grad_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grad_max_abs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "iteration": 2,
+      "output_exact": true,
+      "grad_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grad_max_abs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "iteration": 3,
+      "output_exact": true,
+      "grad_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "grad_max_abs": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "timing": [
+    {
+      "repeat": 0,
+      "role": "eager",
+      "cuda_ms": 1.2375498453776042,
+      "wall_ms": 1.2396448602279027
+    },
+    {
+      "repeat": 0,
+      "role": "graph",
+      "cuda_ms": 1.445421854654948,
+      "wall_ms": 1.4466871973127127
+    },
+    {
+      "repeat": 1,
+      "role": "graph",
+      "cuda_ms": 1.4740447998046875,
+      "wall_ms": 1.4753967057913542
+    },
+    {
+      "repeat": 1,
+      "role": "eager",
+      "cuda_ms": 1.4358954111735025,
+      "wall_ms": 1.4371757085124652
+    },
+    {
+      "repeat": 2,
+      "role": "eager",
+      "cuda_ms": 1.4626251220703126,
+      "wall_ms": 1.4638318214565516
+    },
+    {
+      "repeat": 2,
+      "role": "graph",
+      "cuda_ms": 1.5041034698486329,
+      "wall_ms": 1.5053019238015015
+    }
+  ],
+  "capture_s": 1.5227466663345695,
+  "peak_allocated_gib": 1.1275644302368164,
+  "scope": "component F+B including input-gradient/output-gradient copies; concurrent otherGPU jobs, diagnostic only; changed inputs and weights test replay freshness"
+}

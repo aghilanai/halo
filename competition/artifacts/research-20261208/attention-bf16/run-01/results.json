@@ -1,0 +1,16 @@
+{
+  "scope": "Qwen3-4B BF16 causal GQA: installed FA4 versus forced cuDNN SDPA.\nOne GB200, B=1,Hq=32,Hkv=8,D=128. Includes layout views/output packing and full backward.\nSynthetic post-RoPE inputs; no model throughput or quality claim.\n",
+  "gates": {
+    "output_relative_l2_max": 0.02,
+    "gradient_relative_l2_max": 0.03,
+    "cosine_min": 0.999,
+    "future_gradient_max_abs": 0.0
+  },
+  "source_sha256": "c62fb4dba4d2c8b49100d5d16f4058b6bebe70e6e3298cf6f8167e403a8c06d8",
+  "torch": "2.11.0+cu130",
+  "cudnn": 91900,
+  "gpu": "NVIDIA GB200",
+  "cases": {},
+  "status": "started",
+  "timing_scope": "GPU0 only, other node GPUs may be busy; operator experiment, not publication/E2E timing."
+}

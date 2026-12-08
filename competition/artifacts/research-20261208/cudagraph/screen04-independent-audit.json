@@ -1,0 +1,130 @@
+{
+  "scope": "Independent exploratory numerical/structural screen; no official/repeated timing verdict. Unchanged pure original judging.py functions executed via AST to avoid unavailable host YAML dependency.",
+  "candidate_sha_matches_launch_and_sidecar": true,
+  "coverage36x100": true,
+  "comparisons": {
+    "earlier_gpu0": {
+      "passed": true,
+      "checks": {
+        "batch_digests": true,
+        "layout_digests": true,
+        "tokens_per_step_list": true,
+        "samples_per_step_list": true,
+        "order_verification": true,
+        "data_verification": true,
+        "halo_commit": true,
+        "steps100": true,
+        "finite": true,
+        "config_only_output_diff": true
+      },
+      "loss_gates": {
+        "step1": {
+          "head": [
+            1.8138465881347656
+          ],
+          "band": [
+            1.795708122253418,
+            1.8319850540161133
+          ],
+          "outside": [],
+          "pass": true
+        },
+        "series": {
+          "pass": true,
+          "outside": []
+        },
+        "mean": {
+          "pass": true,
+          "outside": []
+        }
+      },
+      "losses_exact": false,
+      "norms_exact": false,
+      "max_loss_rel": 0.005627825028196282,
+      "mean2plus_loss_rel": -0.00011962021065070605,
+      "max_norm_rel": 0.15757575757575756,
+      "rate": {
+        "baseline": 22482.062863913216,
+        "candidate": 31628.074694889106
+      },
+      "memory": {
+        "baseline": {
+          "peak_mem_allocated_gib": 41.09950017929077,
+          "peak_mem_reserved_gib": 41.16015625
+        },
+        "candidate": {
+          "peak_mem_allocated_gib": 36.15022325515747,
+          "peak_mem_reserved_gib": 50.5703125
+        }
+      }
+    },
+    "same_wrapper_gpu3": {
+      "passed": true,
+      "checks": {
+        "batch_digests": true,
+        "layout_digests": true,
+        "tokens_per_step_list": true,
+        "samples_per_step_list": true,
+        "order_verification": true,
+        "data_verification": true,
+        "halo_commit": true,
+        "steps100": true,
+        "finite": true,
+        "config_only_output_diff": true
+      },
+      "loss_gates": {
+        "step1": {
+          "head": [
+            1.8138465881347656
+          ],
+          "band": [
+            1.795708122253418,
+            1.8319850540161133
+          ],
+          "outside": [],
+          "pass": true
+        },
+        "series": {
+          "pass": true,
+          "outside": []
+        },
+        "mean": {
+          "pass": true,
+          "outside": []
+        }
+      },
+      "losses_exact": false,
+      "norms_exact": false,
+      "max_loss_rel": 0.007978226279084986,
+      "mean2plus_loss_rel": -0.00010179013731570485,
+      "max_norm_rel": 0.18433179723502305,
+      "rate": {
+        "baseline": 24864.869175559506,
+        "candidate": 31628.074694889106
+      },
+      "memory": {
+        "baseline": {
+          "peak_mem_allocated_gib": 41.09950017929077,
+          "peak_mem_reserved_gib": 41.16015625
+        },
+        "candidate": {
+          "peak_mem_allocated_gib": 36.15022325515747,
+          "peak_mem_reserved_gib": 50.5703125
+        }
+      }
+    }
+  },
+  "source_hashes": {
+    "/root/repos/tax/halo-original-baseline/scripts/benchmarks/reference/judging.py": "9c264a14fd3ab4725260dfc571d1169556bf2efd1415e9d5411c67b224b3ef0d",
+    "/root/halo-runs/research-20261208/cudagraph/layer_training.py": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+    "/root/halo-runs/research-20261208/model-selection/measure-4096/recording.json": "a8c33b08d683a8dda56dd22a8ba536b3a3d1b5ad2cf8b429eb00783e446610d7",
+    "/root/halo-runs/research-20261208/cudagraph/screen04-candidate/recording.json": "bc31721a5d8994107b6a7480d35db20f8ec0145c633a44d754dae620bdcd02c3",
+    "/root/halo-runs/research-20261208/cudagraph/screen04-baseline/recording.json": "2b7c97fe0221fb6d24ef8ca85e316ae512329ae967f65d15ec2a7df6010d395c"
+  },
+  "remaining": [
+    "Rawgradient/clipping/optimizerupdate test",
+    "Isolated paired timing",
+    "No direct rawdenominator audit; exactdata and unchanged mathcode only"
+  ],
+  "passed": true
+}

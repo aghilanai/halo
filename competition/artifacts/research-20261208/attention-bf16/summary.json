@@ -1,0 +1,129 @@
+{
+  "status": "passed_operator_numerics_only",
+  "source_sha256": "c7d4032c61cc9a999133584a507075db207faa03786fe3168ab46eea172c44ba",
+  "raw_results": "/root/halo-runs/research-20261208/attention-bf16/run-02/results.json",
+  "raw_results_sha256": "bca9de77e5fb70357ec8deaf76c51b4f380077e8a1912b0e36210d8c826e4349",
+  "profile": {
+    "fa4": {
+      "kernel_count": 8,
+      "kernel_sum_ms": 0.49015499999999995,
+      "kernels": {
+        "void at::native::vectorized_elementwise_kernel<4, at::native::FillFunctor<float>, std::array<char*, 1ul> >(int, at::native::FillFunctor<float>, std::array<char*, 1ul>)": 2,
+        "kernel_cutlass_kernel_flash_attncuteflash_bwd_preprocessFlashAttentionBackwardPreprocess_object_at__tensorptrbf16gmemalign16oi64div81i64div8i64div8_tensorptrbf16gmemalign16oi64div81i64div_0": 1,
+        "kernel_cutlass_kernel_flash_attncuteflash_bwd_sm100FlashAttentionBackwardSm100_object_at__tensor0000o11101213_tensor0000_o_10111213_tensor0000o11101213_tensor0000_o_10111213_tensor0000o11_0": 1,
+        "kernel_cutlass_kernel_flash_attncuteflash_bwd_postprocessFlashAttentionBackwardPostprocess_object_at__tensorptrf32gmemalign16oi64div4i64div41_tensorptrbf16gmemalign16oi64div8i64div8i64div_0": 3,
+        "kernel_cutlass_kernel_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor00000o41112101314_tensor0000o11101213_tensor0000o10111213_None_None_tensor00000o41112101314__0": 1
+      }
+    },
+    "cudnn": {
+      "kernel_count": 6,
+      "kernel_sum_ms": 0.45581900000000003,
+      "kernels": {
+        "void cudnn::fusion::compute_dot_do_o_specialized<true, 128>(void const*, void const*, void*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float, void const*, void const*, void const*, void const*, void const*, bool, void const*, void*, void const*, int, int, int, int, int, int, int, int, int)": 1,
+        "cudnn_generated_fort_native_sdpa_sm100_flash_bprop_f16_knob_31_128x128x128_1x4x1_cga1x1x1_kernel0_0": 1,
+        "void cudnn::fusion::convert_dq_to_16bits<true>(void const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*, float const*, float const*, float*, void const*, void*, void*, bool, bool)": 1,
+        "void cudnn::fusion::fmha_reduce_head<true>(void const*, void*, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, unsigned int, float const*, float const*, float const*, float*, void*, bool, void*, bool)": 2,
+        "cudnn_generated_fort_native_sdpa_sm100_flash_fprop_f16_knob_7_128x128x128_4x1x1_cga1x1x1_kernel0_0": 1
+      }
+    }
+  },
+  "scope": "Qwen3-4B BF16 causal GQA: installed FA4 versus forced cuDNN SDPA.\nOne GB200, B=1,Hq=32,Hkv=8,D=128. Includes layout views/output packing and full backward.\nSynthetic post-RoPE inputs; no model throughput or quality claim.\n",
+  "versions": {
+    "torch": "2.11.0+cu130",
+    "cudnn": 91900,
+    "FA4": "4.0.0b37",
+    "image": "sha256:6dc97cb23334a740dec46cc5512f06858feb730d49e9daabcfeba2010939b3a4"
+  },
+  "gpu_physical_index": 0,
+  "gpu_uuid": "GPU-d8b3a6f6-d7da-271e-fd3b-16407415bb64",
+  "causal_probes": {
+    "fa4": {
+      "future_gradient_max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "prefix_output_exact": true,
+      "passed": true
+    },
+    "cudnn": {
+      "future_gradient_max_abs": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "prefix_output_exact": true,
+      "passed": true
+    }
+  },
+  "lengths": {
+    "1024": {
+      "median_cuda_ms": {
+        "fa4": 0.43347200751304626,
+        "cudnn": 0.338576003909111
+      },
+      "paired_speed_ratios": [
+        1.2784308287498125,
+        1.2819760767367847,
+        1.239355400321925
+      ],
+      "median_paired_speed_ratio": 1.2784308287498125,
+      "max_relative_l2_vs_fp32": {
+        "fa4": 0.0024767781142145395,
+        "cudnn": 0.0029908218421041965
+      },
+      "max_gradient_relative_l2_between_backends": 0.0036631308030337095
+    },
+    "4096": {
+      "median_cuda_ms": {
+        "fa4": 0.4644800126552582,
+        "cudnn": 0.4343999922275543
+      },
+      "paired_speed_ratios": [
+        1.076795591671129,
+        1.0491942078986285,
+        1.0794630819584294
+      ],
+      "median_paired_speed_ratio": 1.076795591671129,
+      "max_relative_l2_vs_fp32": {
+        "fa4": 0.0024549609515815973,
+        "cudnn": 0.0029655019752681255
+      },
+      "max_gradient_relative_l2_between_backends": 0.00367486709728837
+    },
+    "8192": {
+      "median_cuda_ms": {
+        "fa4": 1.6464959979057312,
+        "cudnn": 1.483839988708496
+      },
+      "paired_speed_ratios": [
+        1.0179418748744922,
+        1.084147145345254,
+        1.1096182947184268
+      ],
+      "median_paired_speed_ratio": 1.084147145345254,
+      "max_relative_l2_vs_fp32": {
+        "fa4": 0.0024409673642367125,
+        "cudnn": 0.002958358032628894
+      },
+      "max_gradient_relative_l2_between_backends": 0.003653633641079068
+    }
+  },
+  "gqa_evidence": "Forced CUDNN_ATTENTION operators receive Q[1,32,4096,128],K/V[1,8,4096,128]. No repeat_interleave/clone/contiguous materialization event in timed profile; cuDNN backward explicitly reduces KV gradient heads internally (2 fmha_reduce_head kernels), included in timings. Caller only transpose views and required contiguous output packing.",
+  "layout_evidence": "Installed Qwen3Attention q_norm acts on BSHD before transpose; installed Liger rope_forward transposes back to BSHD, ensures contiguous, then returns BHSD views. Benchmark starts at that post-RoPE BSHD boundary; V originates contiguous projection BSHD. Q/K norm, RoPE, projections, masks preparation and model lifecycle excluded.",
+  "limitations": [
+    "Synthetic normal post-RoPE inputs, B1 only, all attended tokens, no padding/sliding/sinks/dropout.",
+    "FP32 math oracle may expand GQA; oracle never timed. Production competitors do not caller-expand KV.",
+    "Normal Python/autograd full F+B CUDA-event spans include device idle waiting for host launch; not pure sum of kernels.",
+    "Three alternating same-process rounds,20 iterations each; other GPUs allowed busy.8192 timing drift is visible, so no isolated publication claim.",
+    "No bit-exact match or optimizer/heldout training quality validation.",
+    "No new source backend implementation: uses installed torch C++ cuDNN API, no Python frontend dependency or installs.",
+    "Initial run01 failed before benchmark due installedFA4 tuple return; original v1 script and failed artifact preserved. run02 fixes output extraction; only run02 accepted."
+  ],
+  "primary_sources": [
+    "https://docs.nvidia.com/deeplearning/cudnn/latest/operations/Attention.html",
+    "https://github.com/pytorch/pytorch/blob/v2.11.0/aten/src/ATen/native/transformers/cuda/attention.cu",
+    "https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html"
+  ],
+  "profile_attribution": "CUDA kernel External id mapped to launching CPU op inside each role annotation; includes asynchronous kernels finishing after annotation ends. All14 kernels assigned exactly once."
+}

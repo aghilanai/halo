@@ -1,0 +1,5 @@
+{
+  "source_config_sha256": "87fe06069140e9a0a59fc590e8a858f3437b88faea879081b0edd0f0ea10258b",
+  "wrapper_sha256": "da2901643e4130dfc05cb4fc13b942d2419ccfddfcf0dbfd5f1097b4681316d6",
+  "scope": "Nsight diagnostic only; concurrent local component experiments; GPU3 CPUs72-143; no throughput claim"
+}

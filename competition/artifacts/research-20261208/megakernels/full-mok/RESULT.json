@@ -1,0 +1,175 @@
+{
+  "status": "completed_no_integration",
+  "scope": "World1 GB200 expert sublayer only, fixed synthetic Qwen3-30B-A3B routes; no router projection/auxiliary objective/optimizer/attention/model claim. Other GPUs not reserved: characterization, not final E2E timing.",
+  "runs": [
+    {
+      "artifact": "run01.json",
+      "sha256": "7d0cd1fcdda7a283b2b26aa7b2cbfc34fed3ef6b1243cb2dae1a75de78f194c9",
+      "tokens": 4096,
+      "comm_sms": null,
+      "source_sha256": "24b6a83bd43ca70ec77a710e9237cfbe61ad71a19d7d8874a7e5258f30302bad",
+      "cases": {
+        "balanced": {
+          "median_cuda_ms": {
+            "halo": 1.9619200229644775,
+            "mok_native_layout": 2.1013760566711426,
+            "mok_halo_conversion": 6.301087856292725
+          },
+          "relative_l2_vs_halo": {
+            "output": 0.002667292719706893,
+            "dx": 0.005481668747961521,
+            "drouter_weights": 0.0033327178098261356,
+            "dgate": 0.00465000607073307,
+            "dup": 0.004644032567739487,
+            "ddown": 0.004013887606561184
+          },
+          "all_finite": true,
+          "exact_vs_halo": false,
+          "replay_exact": true,
+          "conversion_matches_native_exact": true
+        },
+        "skew": {
+          "median_cuda_ms": {
+            "halo": 1.9038399457931519,
+            "mok_native_layout": 2.1297600269317627,
+            "mok_halo_conversion": 6.371071815490723
+          },
+          "relative_l2_vs_halo": {
+            "output": 0.0026682158932089806,
+            "dx": 0.005482321139425039,
+            "drouter_weights": 0.003332140389829874,
+            "dgate": 0.004643167834728956,
+            "dup": 0.0046416521072387695,
+            "ddown": 0.004003135021775961
+          },
+          "all_finite": true,
+          "exact_vs_halo": false,
+          "replay_exact": true,
+          "conversion_matches_native_exact": true
+        }
+      }
+    },
+    {
+      "artifact": "run02-t16k-comm2.json",
+      "sha256": "be463f37699efb07c3bf52e2344ebb7efa83be22a0a3a7fa2faff500eea2c855",
+      "tokens": 16384,
+      "comm_sms": null,
+      "source_sha256": "24b6a83bd43ca70ec77a710e9237cfbe61ad71a19d7d8874a7e5258f30302bad",
+      "cases": {
+        "balanced": {
+          "median_cuda_ms": {
+            "halo": 3.9995200634002686,
+            "mok_native_layout": 26.0053768157959,
+            "mok_halo_conversion": 30.184383392333984
+          },
+          "relative_l2_vs_halo": {
+            "output": 0.0027002976275980473,
+            "dx": 0.005492273718118668,
+            "drouter_weights": 0.0033257983159273863,
+            "dgate": 0.004661461804062128,
+            "dup": 0.0046616303734481335,
+            "ddown": 0.0040133241564035416
+          },
+          "all_finite": true,
+          "exact_vs_halo": false,
+          "replay_exact": true,
+          "conversion_matches_native_exact": true
+        },
+        "skew": {
+          "median_cuda_ms": {
+            "halo": 4.280543804168701,
+            "mok_native_layout": 27.871456146240234,
+            "mok_halo_conversion": 32.00281524658203
+          },
+          "relative_l2_vs_halo": {
+            "output": 0.002697370247915387,
+            "dx": 0.005487851332873106,
+            "drouter_weights": 0.003313683904707432,
+            "dgate": 0.00465436140075326,
+            "dup": 0.0046561891213059425,
+            "ddown": 0.004011708777397871
+          },
+          "all_finite": true,
+          "exact_vs_halo": false,
+          "replay_exact": true,
+          "conversion_matches_native_exact": true
+        }
+      }
+    },
+    {
+      "artifact": "run03-v2-t16k-default.json",
+      "sha256": "21c256a69395991125240dd12acd1ae4dbfd3abf8dfd33f25b2adde6a86715a3",
+      "tokens": 16384,
+      "comm_sms": {
+        "forward": 40,
+        "backward": 28
+      },
+      "source_sha256": "541bea93b671633af64b6a1b15b3497077afe0606f725c577d18e13374f9211d",
+      "cases": {
+        "balanced": {
+          "median_cuda_ms": {
+            "halo": 3.9700798988342285,
+            "mok_native_layout": 4.9759039878845215,
+            "mok_halo_conversion": 8.915328025817871
+          },
+          "relative_l2_vs_halo": {
+            "output": 8.784917326920549e-07,
+            "dx": 0.0052069490775465965,
+            "drouter_weights": 0.003623473457992077,
+            "dgate": 0.004327208269387484,
+            "dup": 0.00432812562212348,
+            "ddown": 0.0036167516373097897
+          },
+          "all_finite": true,
+          "exact_vs_halo": false,
+          "replay_exact": true,
+          "conversion_matches_native_exact": true
+        },
+        "skew": {
+          "median_cuda_ms": {
+            "halo": 4.246240139007568,
+            "mok_native_layout": 5.29311990737915,
+            "mok_halo_conversion": 9.259391784667969
+          },
+          "relative_l2_vs_halo": {
+            "output": 2.934331178039429e-07,
+            "dx": 0.0052060410380363464,
+            "drouter_weights": 0.0036205057986080647,
+            "dgate": 0.0043233828619122505,
+            "dup": 0.004326215013861656,
+            "ddown": 0.0036182370968163013
+          },
+          "all_finite": true,
+          "exact_vs_halo": false,
+          "replay_exact": true,
+          "conversion_matches_native_exact": true
+        }
+      }
+    }
+  ],
+  "profile": {
+    "artifact": "run03-v2-t16k-default.trace.json",
+    "case": "skew after warmed timing",
+    "kernel_duration_sums_not_critical_path": {
+      "other": {
+        "count": 41,
+        "total_ms": 1.455055
+      },
+      "Halo grouped GEMM": {
+        "count": 9,
+        "total_ms": 2.8404670000000003
+      },
+      "CuTeMoK persistent forward": {
+        "count": 1,
+        "total_ms": 1.236809
+      },
+      "CuTeMoK persistent backward": {
+        "count": 1,
+        "total_ms": 3.156215
+      }
+    }
+  },
+  "decision": "No native-layout or conversion-inclusive win; no DSL4.6.2 backport justified by these cases. Finite/repeatable is not correctness parity: gradients differ. No production edits.",
+  "numeric_note": "v1 passed FP32 routing coefficients; v2 includes Halo BF16 rounding of coefficients and their gradients. V2 output differs at only3 of33554432 elements, but dX relativeL2~0.005207 and weight gradients~0.00362\u20130.00433. No tolerance relaxed.",
+  "dependencies": "External DSL4.8cu13 and pinned cuDNN frontend overlay; official DSL4.6.2 incompatible unchanged."
+}

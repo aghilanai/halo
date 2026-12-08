@@ -1,0 +1,582 @@
+{
+  "status": "completed",
+  "source_sha256": "79c37697e4ccb24bff1e943d643985919756ec4c9f332bae3c0d4ec22fc0aaa2",
+  "torch": "2.11.0+cu130",
+  "triton": "3.6.0",
+  "device": "_CudaDeviceProperties(name='NVIDIA GB200', major=10, minor=0, total_memory=188729MB, multi_processor_count=152, uuid=1d95679c-5b5a-7655-0e17-f2eb8a0c5980, pci_bus_id=1, pci_device_id=0, pci_domain_id=9, L2_cache_size=129MB)",
+  "telemetry_before": {
+    "time_ns": 1796741245611058310,
+    "returncode": 0,
+    "csv": "index, uuid, name, temperature.gpu, power.draw [W], power.limit [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\n1, GPU-1d95679c-5b5a-7655-0e17-f2eb8a0c5980, NVIDIA GB200, 33, 152.02 W, 1200.00 W, 2062 MHz, 3996 MHz\n",
+    "stderr": ""
+  },
+  "cases": [
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.04328800141811371,
+          "wall_ms": 0.0466642901301384
+        },
+        {
+          "cuda_ms": 0.04330880045890808,
+          "wall_ms": 0.04445626400411129
+        },
+        {
+          "cuda_ms": 0.04320319890975952,
+          "wall_ms": 0.04425628576427698
+        },
+        {
+          "cuda_ms": 0.04293760061264038,
+          "wall_ms": 0.043937843292951584
+        },
+        {
+          "cuda_ms": 0.04322080016136169,
+          "wall_ms": 0.04427230451256037
+        }
+      ],
+      "median_cuda_ms": 0.04322080016136169,
+      "median_wall_ms": 0.04427230451256037,
+      "name": "bf16_triton_copy",
+      "logical_bytes": 268435456,
+      "flops": 0,
+      "tensor_mib": 128,
+      "working_set_bytes": 536870912,
+      "traffic": "BF16 read+write, no special cache policy",
+      "effective_TB_s": 6.210793298546438,
+      "effective_PFLOP_s": 0.0
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.043699198961257936,
+          "wall_ms": 0.0451474916189909
+        },
+        {
+          "cuda_ms": 0.04370239973068237,
+          "wall_ms": 0.04472024738788605
+        },
+        {
+          "cuda_ms": 0.043568000197410583,
+          "wall_ms": 0.044515496119856834
+        },
+        {
+          "cuda_ms": 0.043971198797225955,
+          "wall_ms": 0.044833868741989136
+        },
+        {
+          "cuda_ms": 0.04355359971523285,
+          "wall_ms": 0.044405111111700535
+        }
+      ],
+      "median_cuda_ms": 0.043699198961257936,
+      "median_wall_ms": 0.04472024738788605,
+      "name": "bf16_torch_copy",
+      "logical_bytes": 268435456,
+      "flops": 0,
+      "tensor_mib": 128,
+      "working_set_bytes": 536870912,
+      "traffic": "BF16 read+write",
+      "effective_TB_s": 6.142800380345296,
+      "effective_PFLOP_s": 0.0
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.02232159972190857,
+          "wall_ms": 0.02407054416835308
+        },
+        {
+          "cuda_ms": 0.02280319929122925,
+          "wall_ms": 0.02386255655437708
+        },
+        {
+          "cuda_ms": 0.022673599421977997,
+          "wall_ms": 0.02362735103815794
+        },
+        {
+          "cuda_ms": 0.02232320010662079,
+          "wall_ms": 0.023288140073418617
+        },
+        {
+          "cuda_ms": 0.022699199616909027,
+          "wall_ms": 0.02363694366067648
+        }
+      ],
+      "median_cuda_ms": 0.022673599421977997,
+      "median_wall_ms": 0.02363694366067648,
+      "name": "bf16_read_reduce",
+      "logical_bytes": 134283264,
+      "flops": 67108864,
+      "tensor_mib": 128,
+      "working_set_bytes": 268435456,
+      "traffic": "BF16 read, FP32 block sum output; reduction cost included",
+      "effective_TB_s": 5.92245022507703,
+      "effective_PFLOP_s": 0.0029597799075055534
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.08111039996147155,
+          "wall_ms": 0.08278288878500462
+        },
+        {
+          "cuda_ms": 0.08095999956130981,
+          "wall_ms": 0.08215729612857103
+        },
+        {
+          "cuda_ms": 0.08108479976654052,
+          "wall_ms": 0.08217489812523127
+        },
+        {
+          "cuda_ms": 0.0808896005153656,
+          "wall_ms": 0.08201650343835354
+        },
+        {
+          "cuda_ms": 0.08070880174636841,
+          "wall_ms": 0.08181808516383171
+        }
+      ],
+      "median_cuda_ms": 0.08095999956130981,
+      "median_wall_ms": 0.08215729612857103,
+      "name": "bf16_triton_copy",
+      "logical_bytes": 536870912,
+      "flops": 0,
+      "tensor_mib": 256,
+      "working_set_bytes": 1073741824,
+      "traffic": "BF16 read+write, no special cache policy",
+      "effective_TB_s": 6.631310707869207,
+      "effective_PFLOP_s": 0.0
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.08262879848480224,
+          "wall_ms": 0.08411409799009562
+        },
+        {
+          "cuda_ms": 0.08265920281410218,
+          "wall_ms": 0.08369653951376677
+        },
+        {
+          "cuda_ms": 0.0824895977973938,
+          "wall_ms": 0.08357171900570393
+        },
+        {
+          "cuda_ms": 0.08260639905929565,
+          "wall_ms": 0.08366289548575878
+        },
+        {
+          "cuda_ms": 0.08259519934654236,
+          "wall_ms": 0.0836484832689166
+        }
+      ],
+      "median_cuda_ms": 0.08260639905929565,
+      "median_wall_ms": 0.08366289548575878,
+      "name": "bf16_torch_copy",
+      "logical_bytes": 536870912,
+      "flops": 0,
+      "tensor_mib": 256,
+      "working_set_bytes": 1073741824,
+      "traffic": "BF16 read+write",
+      "effective_TB_s": 6.499144353388761,
+      "effective_PFLOP_s": 0.0
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.03985919952392578,
+          "wall_ms": 0.041472259908914566
+        },
+        {
+          "cuda_ms": 0.039838400483131406,
+          "wall_ms": 0.04092024173587561
+        },
+        {
+          "cuda_ms": 0.039668801426887515,
+          "wall_ms": 0.040552252903580666
+        },
+        {
+          "cuda_ms": 0.03948479890823364,
+          "wall_ms": 0.04035865422338247
+        },
+        {
+          "cuda_ms": 0.039684799313545224,
+          "wall_ms": 0.040576234459877014
+        }
+      ],
+      "median_cuda_ms": 0.039684799313545224,
+      "median_wall_ms": 0.040576234459877014,
+      "name": "bf16_read_reduce",
+      "logical_bytes": 268566528,
+      "flops": 134217728,
+      "tensor_mib": 256,
+      "working_set_bytes": 536870912,
+      "traffic": "BF16 read, FP32 block sum output; reduction cost included",
+      "effective_TB_s": 6.7674911463728336,
+      "effective_PFLOP_s": 0.003382094160022343
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.15605920553207397,
+          "wall_ms": 0.15768734738230705
+        },
+        {
+          "cuda_ms": 0.15586559772491454,
+          "wall_ms": 0.15694175381213427
+        },
+        {
+          "cuda_ms": 0.15602400302886962,
+          "wall_ms": 0.15711134765297174
+        },
+        {
+          "cuda_ms": 0.1556496024131775,
+          "wall_ms": 0.15668736305087805
+        },
+        {
+          "cuda_ms": 0.15616480112075806,
+          "wall_ms": 0.1571753527969122
+        }
+      ],
+      "median_cuda_ms": 0.15602400302886962,
+      "median_wall_ms": 0.15711134765297174,
+      "name": "bf16_triton_copy",
+      "logical_bytes": 1073741824,
+      "flops": 0,
+      "tensor_mib": 512,
+      "working_set_bytes": 2147483648,
+      "traffic": "BF16 read+write, no special cache policy",
+      "effective_TB_s": 6.88190152255818,
+      "effective_PFLOP_s": 0.0
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.16439520120620726,
+          "wall_ms": 0.16577383503317833
+        },
+        {
+          "cuda_ms": 0.16433279514312743,
+          "wall_ms": 0.16543299425393343
+        },
+        {
+          "cuda_ms": 0.16433440446853637,
+          "wall_ms": 0.16538500785827637
+        },
+        {
+          "cuda_ms": 0.16395039558410646,
+          "wall_ms": 0.16494658775627613
+        },
+        {
+          "cuda_ms": 0.1639583945274353,
+          "wall_ms": 0.16491778660565615
+        }
+      ],
+      "median_cuda_ms": 0.16433279514312743,
+      "median_wall_ms": 0.16538500785827637,
+      "name": "bf16_torch_copy",
+      "logical_bytes": 1073741824,
+      "flops": 0,
+      "tensor_mib": 512,
+      "working_set_bytes": 2147483648,
+      "traffic": "BF16 read+write",
+      "effective_TB_s": 6.533947305313056,
+      "effective_PFLOP_s": 0.0
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.07476800084114074,
+          "wall_ms": 0.07637324742972851
+        },
+        {
+          "cuda_ms": 0.07456640005111695,
+          "wall_ms": 0.07562448736280203
+        },
+        {
+          "cuda_ms": 0.07450079917907715,
+          "wall_ms": 0.07544043473899364
+        },
+        {
+          "cuda_ms": 0.07436320185661316,
+          "wall_ms": 0.0753204571083188
+        },
+        {
+          "cuda_ms": 0.07456160187721253,
+          "wall_ms": 0.0755364540964365
+        }
+      ],
+      "median_cuda_ms": 0.07456160187721253,
+      "median_wall_ms": 0.0755364540964365,
+      "name": "bf16_read_reduce",
+      "logical_bytes": 537133056,
+      "flops": 268435456,
+      "tensor_mib": 512,
+      "working_set_bytes": 1073741824,
+      "traffic": "BF16 read, FP32 block sum output; reduction cost included",
+      "effective_TB_s": 7.203882997102806,
+      "effective_PFLOP_s": 0.0036001835964047206
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.30661759376525877,
+          "wall_ms": 0.3083650954067707
+        },
+        {
+          "cuda_ms": 0.3065583944320679,
+          "wall_ms": 0.30780991073697805
+        },
+        {
+          "cuda_ms": 0.3063744068145752,
+          "wall_ms": 0.30758585780858994
+        },
+        {
+          "cuda_ms": 0.306659197807312,
+          "wall_ms": 0.3078419016674161
+        },
+        {
+          "cuda_ms": 0.306710410118103,
+          "wall_ms": 0.3079266520217061
+        }
+      ],
+      "median_cuda_ms": 0.30661759376525877,
+      "median_wall_ms": 0.3078419016674161,
+      "name": "bf16_triton_copy",
+      "logical_bytes": 2147483648,
+      "flops": 0,
+      "tensor_mib": 1024,
+      "working_set_bytes": 4294967296,
+      "traffic": "BF16 read+write, no special cache policy",
+      "effective_TB_s": 7.003784817527715,
+      "effective_PFLOP_s": 0.0
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.3200511932373047,
+          "wall_ms": 0.3215843578800559
+        },
+        {
+          "cuda_ms": 0.31998720169067385,
+          "wall_ms": 0.3212627489119768
+        },
+        {
+          "cuda_ms": 0.3198863983154297,
+          "wall_ms": 0.32103233970701694
+        },
+        {
+          "cuda_ms": 0.3198751926422119,
+          "wall_ms": 0.3210835624486208
+        },
+        {
+          "cuda_ms": 0.31992321014404296,
+          "wall_ms": 0.32121315598487854
+        }
+      ],
+      "median_cuda_ms": 0.31992321014404296,
+      "median_wall_ms": 0.32121315598487854,
+      "name": "bf16_torch_copy",
+      "logical_bytes": 2147483648,
+      "flops": 0,
+      "tensor_mib": 1024,
+      "working_set_bytes": 4294967296,
+      "traffic": "BF16 read+write",
+      "effective_TB_s": 6.712497186537707,
+      "effective_PFLOP_s": 0.0
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.1429952025413513,
+          "wall_ms": 0.14460086822509766
+        },
+        {
+          "cuda_ms": 0.14350240230560302,
+          "wall_ms": 0.14455451164394617
+        },
+        {
+          "cuda_ms": 0.1430575966835022,
+          "wall_ms": 0.14407604467123747
+        },
+        {
+          "cuda_ms": 0.14328960180282593,
+          "wall_ms": 0.14428088907152414
+        },
+        {
+          "cuda_ms": 0.14308639764785766,
+          "wall_ms": 0.14410971198230982
+        }
+      ],
+      "median_cuda_ms": 0.14308639764785766,
+      "median_wall_ms": 0.14428088907152414,
+      "name": "bf16_read_reduce",
+      "logical_bytes": 1074266112,
+      "flops": 536870912,
+      "tensor_mib": 1024,
+      "working_set_bytes": 2147483648,
+      "traffic": "BF16 read, FP32 block sum output; reduction cost included",
+      "effective_TB_s": 7.507814367119782,
+      "effective_PFLOP_s": 0.0037520751156323367
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.11682080030441284,
+          "wall_ms": 0.1196263125166297
+        },
+        {
+          "cuda_ms": 0.11655360460281372,
+          "wall_ms": 0.11765675153583288
+        },
+        {
+          "cuda_ms": 0.11663039922714233,
+          "wall_ms": 0.11777030304074287
+        },
+        {
+          "cuda_ms": 0.11680799722671509,
+          "wall_ms": 0.11790473945438862
+        },
+        {
+          "cuda_ms": 0.11746400594711304,
+          "wall_ms": 0.11855750344693661
+        }
+      ],
+      "median_cuda_ms": 0.11680799722671509,
+      "median_wall_ms": 0.11790473945438862,
+      "name": "bf16_gemm",
+      "logical_bytes": 150470656,
+      "flops": 204010946560,
+      "shape_mkn": [
+        4096,
+        2560,
+        9728
+      ],
+      "traffic": "Logical A+B+C once, no claim of actual DRAM traffic",
+      "dtype": "bfloat16",
+      "effective_TB_s": 1.2881879629178843,
+      "effective_PFLOP_s": 1.7465494778069937
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.46073760986328127,
+          "wall_ms": 0.46236603520810604
+        },
+        {
+          "cuda_ms": 0.4629680156707764,
+          "wall_ms": 0.46409720089286566
+        },
+        {
+          "cuda_ms": 0.4622528076171875,
+          "wall_ms": 0.4633708391338587
+        },
+        {
+          "cuda_ms": 0.5126463890075683,
+          "wall_ms": 0.5137727130204439
+        },
+        {
+          "cuda_ms": 0.5479407787322998,
+          "wall_ms": 0.5490993382409215
+        }
+      ],
+      "median_cuda_ms": 0.4629680156707764,
+      "median_wall_ms": 0.46409720089286566,
+      "name": "bf16_gemm",
+      "logical_bytes": 452460544,
+      "flops": 816043786240,
+      "shape_mkn": [
+        16384,
+        2560,
+        9728
+      ],
+      "traffic": "Logical A+B+C once, no claim of actual DRAM traffic",
+      "dtype": "bfloat16",
+      "effective_TB_s": 0.9773041088906487,
+      "effective_PFLOP_s": 1.7626353411426616
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 0.7394239902496338,
+          "wall_ms": 0.7410828955471516
+        },
+        {
+          "cuda_ms": 0.7389359951019288,
+          "wall_ms": 0.7403532974421978
+        },
+        {
+          "cuda_ms": 0.7331103801727294,
+          "wall_ms": 0.7345180492848158
+        },
+        {
+          "cuda_ms": 0.7572080135345459,
+          "wall_ms": 0.758484611287713
+        },
+        {
+          "cuda_ms": 0.7476704120635986,
+          "wall_ms": 0.7489549461752176
+        }
+      ],
+      "median_cuda_ms": 0.7394239902496338,
+      "median_wall_ms": 0.7410828955471516,
+      "name": "bf16_gemm",
+      "logical_bytes": 402653184,
+      "flops": 1099511627776,
+      "shape_mkn": [
+        8192,
+        8192,
+        8192
+      ],
+      "traffic": "Logical A+B+C once, no claim of actual DRAM traffic",
+      "dtype": "bfloat16",
+      "effective_TB_s": 0.5445497972875643,
+      "effective_PFLOP_s": 1.4869839797932423
+    },
+    {
+      "rounds": [
+        {
+          "cuda_ms": 5.701201629638672,
+          "wall_ms": 5.703381891362369
+        },
+        {
+          "cuda_ms": 5.766987228393555,
+          "wall_ms": 5.768905486911535
+        },
+        {
+          "cuda_ms": 5.690719985961914,
+          "wall_ms": 5.692746653221548
+        },
+        {
+          "cuda_ms": 5.883515167236328,
+          "wall_ms": 5.885413405485451
+        },
+        {
+          "cuda_ms": 5.961753463745117,
+          "wall_ms": 5.963682639412582
+        }
+      ],
+      "median_cuda_ms": 5.766987228393555,
+      "median_wall_ms": 5.768905486911535,
+      "name": "bf16_gemm",
+      "logical_bytes": 1610612736,
+      "flops": 8796093022208,
+      "shape_mkn": [
+        16384,
+        16384,
+        16384
+      ],
+      "traffic": "Logical A+B+C once, no claim of actual DRAM traffic",
+      "dtype": "bfloat16",
+      "effective_TB_s": 0.2792814813374661,
+      "effective_PFLOP_s": 1.5252492634110149
+    }
+  ],
+  "scope": "Physical GPU1 only. Warm5, repeat5 x20calls. CUDA event includes submission gaps. Clock unlocked, other GPUs may be active. Logical requested bytes, not measured DRAM counters. Observed rates are supported reference points, not universal/vendor peaks. Copy two rotating source/destination pairs; each tensor exceeds L2. GEMM fixed inputs use backend default BF16 accumulation and preallocated BF16 output.",
+  "telemetry_after": {
+    "time_ns": 1796741248264132207,
+    "returncode": 0,
+    "csv": "index, uuid, name, temperature.gpu, power.draw [W], power.limit [W], clocks.current.sm [MHz], clocks.current.memory [MHz]\n1, GPU-1d95679c-5b5a-7655-0e17-f2eb8a0c5980, NVIDIA GB200, 55, 1030.12 W, 1200.00 W, 1237 MHz, 3996 MHz\n",
+    "stderr": ""
+  }
+}

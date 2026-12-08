@@ -1,0 +1,35 @@
+Qwen3-4B causal GQA BF16 attention operator experiment
+
+Installed torch2.11/cuDNN9.19 versus FA4b37 on physicalGPU0 GB200; B1,Q32,KV8,D128. No installations or Halo changes.
+
+Full forward+backward CUDA-event medians (ms), including layout boundary and autograd launches:
+  S1024: FA4 0.433472, cuDNN 0.338576; median paired ratio 1.2784x.
+  S4096: FA4 0.464480, cuDNN 0.434400; median paired ratio 1.0768x.
+  S8192: FA4 1.646496, cuDNN 1.483840; median paired ratio 1.0841x.
+
+Numerics: all three lengths passed predeclared relative-L2 limits .02 output/.03 gradients and cosine>=.999 against FP32 math. Maximum observed relativeL2 .002991 cuDNN and .002477 FA4. Between-backend gradient relativeL2 <=.003675; not bitwise equal. Exact causal probes: perturb future half leaves prefix outputs bit-identical; prefix loss yields exactly zero future Q/K/V gradients in both backends.
+
+Forced CUDNN_ATTENTION operators receive Q[1,32,4096,128],K/V[1,8,4096,128]. No repeat_interleave/clone/contiguous materialization event in timed profile; cuDNN backward explicitly reduces KV gradient heads internally (2 fmha_reduce_head kernels), included in timings. Caller only transpose views and required contiguous output packing.
+Installed Qwen3Attention q_norm acts on BSHD before transpose; installed Liger rope_forward transposes back to BSHD, ensures contiguous, then returns BHSD views. Benchmark starts at that post-RoPE BSHD boundary; V originates contiguous projection BSHD. Q/K norm, RoPE, projections, masks preparation and model lifecycle excluded.
+
+4K observed saving ~.0301ms/layer, approximately1.08ms over36layers as a naive component budget; not an end-to-end forecast. Existing measured Qwen4K step ~182ms, so this budget is modest. 8192 has substantial across-round timing drift; raw samples retained.
+
+Profile kernel sums (External-id attribution, all asynchronous kernels included): {'fa4': {'kernel_count': 8, 'kernel_sum_ms': 0.49015499999999995}, 'cudnn': {'kernel_count': 6, 'kernel_sum_ms': 0.45581900000000003}}
+
+Limits:
+  Synthetic normal post-RoPE inputs, B1 only, all attended tokens, no padding/sliding/sinks/dropout.
+  FP32 math oracle may expand GQA; oracle never timed. Production competitors do not caller-expand KV.
+  Normal Python/autograd full F+B CUDA-event spans include device idle waiting for host launch; not pure sum of kernels.
+  Three alternating same-process rounds,20 iterations each; other GPUs allowed busy.8192 timing drift is visible, so no isolated publication claim.
+  No bit-exact match or optimizer/heldout training quality validation.
+  No new source backend implementation: uses installed torch C++ cuDNN API, no Python frontend dependency or installs.
+  Initial run01 failed before benchmark due installedFA4 tuple return; original v1 script and failed artifact preserved. run02 fixes output extraction; only run02 accepted.
+
+Primary references:
+https://docs.nvidia.com/deeplearning/cudnn/latest/operations/Attention.html
+https://github.com/pytorch/pytorch/blob/v2.11.0/aten/src/ATen/native/transformers/cuda/attention.cu
+https://docs.pytorch.org/docs/stable/generated/torch.nn.functional.scaled_dot_product_attention.html
+
+Raw: /root/halo-runs/research-20261208/attention-bf16/run-02/results.json
+Trace: /root/halo-runs/research-20261208/attention-bf16/run-02/attention-4096.trace.json
+Source: /root/halo-runs/research-20261208/attention-bf16/bench_attention.py

@@ -1,0 +1,171 @@
+{
+  "status": "completed_not_bitexact_no_tolerance_verdict",
+  "raw_metrics": "/root/halo-runs/research-20261208/cudagraph/lifecycle-02/results.json",
+  "source_sha256": "67f1de5206929808739a0d6d36d353789afaa74905f5fa9da830fd958431ccc9",
+  "results_sha256": "0616a9f9e282e2b79e51a202e1415f6a1e93ae3b29195b423d1436144674e7f2",
+  "capture_seconds": 8.906432350166142,
+  "four_steps_completed": true,
+  "all_parameter_pointers_stable": true,
+  "clip_norms_exact": true,
+  "causal": {
+    "eager": {
+      "future_input_gradient_max_abs": 0.0,
+      "prefix_output": {
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      }
+    },
+    "graph": {
+      "future_input_gradient_max_abs": 0.0,
+      "prefix_output": {
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      }
+    }
+  },
+  "steps": [
+    {
+      "step": 1,
+      "output": {
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "input_gradient": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.000244140625,
+        "relative_l2": 1.0591104910417926e-05
+      },
+      "raw_param_gradient_max_relative_l2": 0.00023466865241061896,
+      "weight_max_relative_l2": 1.885926167233265e-06,
+      "moments_max_relative_l2": {
+        "exp_avg": 0.0002470507170073688,
+        "exp_avg_sq": 0.00022020554752089083
+      },
+      "nonexact_raw_gradient_parameters": [
+        "layer.self_attn.q_proj.weight",
+        "layer.self_attn.k_proj.weight",
+        "layer.self_attn.v_proj.weight",
+        "layer.input_layernorm.weight"
+      ]
+    },
+    {
+      "step": 2,
+      "output": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.0625,
+        "relative_l2": 0.000570380303543061
+      },
+      "input_gradient": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.0009765625,
+        "relative_l2": 0.0010626843431964517
+      },
+      "raw_param_gradient_max_relative_l2": 0.003805098356679082,
+      "weight_max_relative_l2": 5.705474904971197e-05,
+      "moments_max_relative_l2": {
+        "exp_avg": 0.0033577363938093185,
+        "exp_avg_sq": 0.003859776072204113
+      },
+      "nonexact_raw_gradient_parameters": [
+        "layer.self_attn.q_proj.weight",
+        "layer.self_attn.k_proj.weight",
+        "layer.self_attn.v_proj.weight",
+        "layer.self_attn.o_proj.weight",
+        "layer.self_attn.q_norm.weight",
+        "layer.self_attn.k_norm.weight",
+        "layer.mlp.gate_proj.weight",
+        "layer.mlp.up_proj.weight",
+        "layer.mlp.down_proj.weight",
+        "layer.input_layernorm.weight",
+        "layer.post_attention_layernorm.weight"
+      ]
+    },
+    {
+      "step": 3,
+      "output": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.0625,
+        "relative_l2": 0.0032348288223147392
+      },
+      "input_gradient": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.001220703125,
+        "relative_l2": 0.0037964177317917347
+      },
+      "raw_param_gradient_max_relative_l2": 0.007153923623263836,
+      "weight_max_relative_l2": 0.0001058210400515236,
+      "moments_max_relative_l2": {
+        "exp_avg": 0.005622699856758118,
+        "exp_avg_sq": 0.005284682847559452
+      },
+      "nonexact_raw_gradient_parameters": [
+        "layer.self_attn.q_proj.weight",
+        "layer.self_attn.k_proj.weight",
+        "layer.self_attn.v_proj.weight",
+        "layer.self_attn.o_proj.weight",
+        "layer.self_attn.q_norm.weight",
+        "layer.self_attn.k_norm.weight",
+        "layer.mlp.gate_proj.weight",
+        "layer.mlp.up_proj.weight",
+        "layer.mlp.down_proj.weight",
+        "layer.input_layernorm.weight",
+        "layer.post_attention_layernorm.weight"
+      ]
+    },
+    {
+      "step": 4,
+      "output": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.0625,
+        "relative_l2": 0.0033446967136114836
+      },
+      "input_gradient": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.00146484375,
+        "relative_l2": 0.003914402332156897
+      },
+      "raw_param_gradient_max_relative_l2": 0.007561996579170227,
+      "weight_max_relative_l2": 0.00014431390445679426,
+      "moments_max_relative_l2": {
+        "exp_avg": 0.006752094719558954,
+        "exp_avg_sq": 0.00624461192637682
+      },
+      "nonexact_raw_gradient_parameters": [
+        "layer.self_attn.q_proj.weight",
+        "layer.self_attn.k_proj.weight",
+        "layer.self_attn.v_proj.weight",
+        "layer.self_attn.o_proj.weight",
+        "layer.self_attn.q_norm.weight",
+        "layer.self_attn.k_norm.weight",
+        "layer.mlp.gate_proj.weight",
+        "layer.mlp.up_proj.weight",
+        "layer.mlp.down_proj.weight",
+        "layer.input_layernorm.weight",
+        "layer.post_attention_layernorm.weight"
+      ]
+    }
+  ],
+  "limitations": [
+    "Random-initialized actualQwen3 layer, not pretrainedwholemodel quality.",
+    "NormalFA4 backward, no A/A control; differences cannot yet be attributed to graphcapture.",
+    "Accumulation1 only; .backward and zero_grad(set_to_none=True), standard clip_grad_norm1 and real HaloAdamWBF16SR used.",
+    "Rawtensor comparisons computed onGPU but only metrics persisted, not fullgradient/state tensor dumps.",
+    "No acceptance tolerance introduced; exactness failed, finite/scoped lifecycle demonstrated only.",
+    "AllGPUwork ended before parentexclusive timing queue.",
+    "Failedlifecycle01 constructor mismatch preserved; lifecycle02 corrects rotaryconstructor only."
+  ],
+  "next_required": "DeterministicFA4 A/A replay and A/B same4-step lifecycle aftertiming queue; then pinnedproduction resume/kwargsnegative tests ifpromoted."
+}

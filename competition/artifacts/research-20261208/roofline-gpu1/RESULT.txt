@@ -1,0 +1,32 @@
+Fresh GPU1 roofline calibration — 2026-12-08
+
+Physical GPU1 only. Warm5, repeat5 x20calls. CUDA event includes submission gaps. Clock unlocked, other GPUs may be active. Logical requested bytes, not measured DRAM counters. Observed rates are supported reference points, not universal/vendor peaks. Copy two rotating source/destination pairs; each tensor exceeds L2. GEMM fixed inputs use backend default BF16 accumulation and preallocated BF16 output.
+
+index, uuid, name, temperature.gpu, power.draw [W], power.limit [W], clocks.current.sm [MHz], clocks.current.memory [MHz]
+1, GPU-1d95679c-5b5a-7655-0e17-f2eb8a0c5980, NVIDIA GB200, 33, 152.02 W, 1200.00 W, 2062 MHz, 3996 MHz
+After: index, uuid, name, temperature.gpu, power.draw [W], power.limit [W], clocks.current.sm [MHz], clocks.current.memory [MHz]
+1, GPU-1d95679c-5b5a-7655-0e17-f2eb8a0c5980, NVIDIA GB200, 55, 1030.12 W, 1200.00 W, 1237 MHz, 3996 MHz
+
+Case | payload/shape | median CUDA ms | median wall ms | logical TB/s | PFLOP/s
+bf16_triton_copy | 128MiB/tensor | 0.043221 | 0.044272 | 6.2108 | 0.0000
+bf16_torch_copy | 128MiB/tensor | 0.043699 | 0.044720 | 6.1428 | 0.0000
+bf16_read_reduce | 128MiB/tensor | 0.022674 | 0.023637 | 5.9225 | 0.0030
+bf16_triton_copy | 256MiB/tensor | 0.080960 | 0.082157 | 6.6313 | 0.0000
+bf16_torch_copy | 256MiB/tensor | 0.082606 | 0.083663 | 6.4991 | 0.0000
+bf16_read_reduce | 256MiB/tensor | 0.039685 | 0.040576 | 6.7675 | 0.0034
+bf16_triton_copy | 512MiB/tensor | 0.156024 | 0.157111 | 6.8819 | 0.0000
+bf16_torch_copy | 512MiB/tensor | 0.164333 | 0.165385 | 6.5339 | 0.0000
+bf16_read_reduce | 512MiB/tensor | 0.074562 | 0.075536 | 7.2039 | 0.0036
+bf16_triton_copy | 1024MiB/tensor | 0.306618 | 0.307842 | 7.0038 | 0.0000
+bf16_torch_copy | 1024MiB/tensor | 0.319923 | 0.321213 | 6.7125 | 0.0000
+bf16_read_reduce | 1024MiB/tensor | 0.143086 | 0.144281 | 7.5078 | 0.0038
+bf16_gemm | [4096, 2560, 9728] | 0.116808 | 0.117905 | 1.2882 | 1.7465
+bf16_gemm | [16384, 2560, 9728] | 0.462968 | 0.464097 | 0.9773 | 1.7626
+bf16_gemm | [8192, 8192, 8192] | 0.739424 | 0.741083 | 0.5445 | 1.4870
+bf16_gemm | [16384, 16384, 16384] | 5.766987 | 5.768905 | 0.2793 | 1.5252
+
+Memory: input BF16 tensor128/256/512/1024MiB; two rotating source/destination pairs. Logical copy traffic=2*tensor_bytes. Read+block-reduce traffic=tensor_bytes+4*ceil(elements/4096), not a pure-load instruction test. No hardware counters or L2 hit-rate measurement.
+GEMM: FLOPs=2*M*K*N; BF16 input/output, preallocated output. Logical operand footprint=2*(M*K+K*N+M*N); this is not measured GEMM DRAM traffic. GEMM shapes listed M,K,N.
+Five warmup calls, then five rounds of20calls each. All raw rounds retained. Correctness checks: exact copy of ones, exact block sums, finite GEMM outputs. No clocks locked; before/after SM clocks2062/1237MHz, temperature33/55C. Other GPUs were not reserved. Do not treat one square calibration as a strict ceiling: representative Qwen shapes are faster in FLOP/s.
+Illustrative optimizer model ONLY:4e9 parameters*14bytes/parameter /8.86ms =6.32TB/s requested traffic. At measured1GiB copy7.00TB/s this payload alone is8.00ms. Actual parameter count, state dtypes, sharding, cache/reduction traffic and optimizer attribution must be verified before assigning attainment or declaring memory saturation.
+GPU1 job exited0. No GPU jobs remain from this agent. No Halo/image modifications.

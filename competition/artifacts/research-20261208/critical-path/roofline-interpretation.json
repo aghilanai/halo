@@ -1,0 +1,21 @@
+{
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "parameter_elements": 4022468096,
+  "parameter_count_source": "clip-optimizer/gpu-component-01.json actual398tensor shapes; tiedembeddingdeduplicated",
+  "logical_traffic": {
+    "adam_bytes": 56314553344,
+    "adam_profile_ms": 8.86,
+    "adam_logical_TB_s": 6.356044395485327,
+    "clip_read_write_bytes": 16089872384,
+    "clip_profile_ms_approx": 4.51,
+    "clip_logical_TB_s": 3.567599198226164
+  },
+  "calibration": {
+    "copy_TB_s": 7.0,
+    "qwen_gemm_PF_s": 1.7465,
+    "source": "roofline-gpu1/run01.json",
+    "limits": "GPU1 calibration vsGPU3 profile; clocks unlocked; logicalpayload notDRAMcounters; compareasengineeringguidance notprecisepercentattainment."
+  },
+  "conclusion": "Adam already sustains highstreamingbandwidth. Eliminate clipping pass and kernel launch overhead before rewriting arithmetic. DenseGEMMs also close to measuredsame-shapecomponent rates. Roofline alone omits hostlaunch starvation; CUDAgraph screen targets that independently.",
+  "next_profile": "Aftercorrectnessandisolatedtiming, profilegraphsamephase tocomparelaunchcount/GPUbusygaps withouttreating profilerwalltime asunprofiledspeedup."
+}

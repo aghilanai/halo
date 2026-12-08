@@ -1,0 +1,1 @@
+Stopped before result: source review found a local variable only assigned on first capture. Preserved v1; retry uses corrected wrapper and new output path. No performance result.

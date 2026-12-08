@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "image_id": "sha256:6dc97cb23334a740dec46cc5512f06858feb730d49e9daabcfeba2010939b3a4",
+  "physical_gpu": 1,
+  "files": {
+    "calibrate.py": "79c37697e4ccb24bff1e943d643985919756ec4c9f332bae3c0d4ec22fc0aaa2",
+    "run01.json": "58caa6e93fbc07662373c441f26554d3f71d0a641b3288bc3276c992023c06e7",
+    "run01.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "RESULT.txt": "382a8da54765acad95d9ff3a722998b4eaa8eba7b9387c4d68131193edbe0f36"
+  },
+  "command": "docker run --rm --gpus all --ipc=host -v /root/halo-runs/research-20261208/roofline-gpu1:/research -e CUDA_VISIBLE_DEVICES=1 -e PYTHONDONTWRITEBYTECODE=1 --entrypoint timeout halo:arm64-blackwell-dev 420 python /research/calibrate.py --output /research/run01.json"
+}

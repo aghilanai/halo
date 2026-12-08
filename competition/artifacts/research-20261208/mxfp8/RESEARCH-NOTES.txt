@@ -1,0 +1,184 @@
+MXFP8 research and local experiments, 2026-12-08
+
+Concrete candidate: dense_native.py supplies an opt-in Qwen vocabulary-head
+forward-only MXFP8 primitive with BF16 masters and BF16 backward from original
+operands. The canonical Qwen3-4B 100-step screen passes the original loss floors.
+The first busy-node timing was misleading; use the isolated paired audit when
+complete. No production change, official score, or long-run parity is established.
+
+Scope and dependencies
+All new GPU work here used physical GPU2 with CUDA_VISIBLE_DEVICES=2, current
+GB200 SM100 UUID2fa22e01-bd0b-13d2-adcb-dc8f5d13cd76. No cloud job or image/package
+modification was performed. Baseline training source is actual37fee13fca39; external
+wrapper/adapter hashes and read-only source mount are recorded with each run.
+Image: sha256:6dc97cb23334a740dec46cc5512f06858feb730d49e9daabcfeba2010939b3a4.
+Installed: Torch2.11.0+cu130; TorchAO0.17.0+gitd9881220; Triton3.6.0+git5d72932fc5.nv26.3;
+CuTeDSL4.6.2; cuda-tile1.1.0; cuBLAS13.8.0.4; cuDNN9.19.0.56. TransformerEngine and
+TileGym are absent. Earlier package-to-import-name detection incorrectly missed
+cuda-tile; the direct distribution-version lookup above supersedes it.
+
+Installed TorchAO is the runnable route. Its dense MXTensor dispatch produces native
+SM100 NVJET vector32 UE8M0 matrix kernels in the new CUDA traces, not BF16 emulation.
+The prototype explicitly selects RCEIL, E4M3, block32, native AUTO kernels, BF16
+masters/output; installed MXLinearConfig defaults to EMULATED/FLOOR, so using the
+default config would NOT reproduce this experiment. Dense native adapter is gated
+to tested SM100. Official x86/B200 source/API compatibility needs its image probe;
+B300/SM103 is not admitted by the current adapter guard until separately validated.
+
+Current upstream research, retained provenance
+TorchAO clone ao-current is5832496232800a5db052573ce842f1551ca7a8a1 (BSD-3-Clause).
+TransformerEngine clone transformer-engine-current ise332f84d89d1bcf31f538a1510a97de6f5638cf3
+(Apache-2.0). Clones retain their LICENSE files; neither was installed or imported
+into the active pinned environment.
+
+1. NVIDIA's MXFP8 pretraining paper recommends E4M3 for gradients as well as forward
+operands and upward-rounded power-of-two scales. That is already the RCEIL recipe
+tested here, not an untried cure for the previous GPT-OSS quality failure. Its
+principal model recipe leaves embeddings and output projection in BF16/FP16, so it
+does not establish head quality. It reports pretraining, not our short fine-tune.
+https://arxiv.org/html/2506.08027v2
+
+2. TorchAO's Llama4 Scout work reports end-to-end gains with convergence evidence
+on a large GB200 cluster. Model dimensions, batching and exclusions matter: the
+documented configuration excludes output/router and small K/V linears. Current
+grouped code adds optional per-expert padding and fused activation quant/scale
+layout. Those newer APIs are not assumed available in installed0.17d9881220.
+https://pytorch.org/blog/mxfp8-training-for-moes-1-3x-training-speedup-vs-bf16-for-llama4-scout-on-gb200-cluster-using-torchao-and-torchtitan/
+https://github.com/pytorch/ao/blob/5832496232800a5db052573ce842f1551ca7a8a1/torchao/prototype/moe_training/mxfp8_grouped_mm.py
+
+3. TE2.21 supports MXFP8 row/column quantization and a grouped training stack. It
+defaults to E4M3 both ways and also offers HYBRID(E5M2 backward); HYBRID is not an
+accuracy improvement established here. Rowwise and columnwise scales must be
+computed independently from high-precision operands. Its documented JAX grouped
+dense MX path requires each expert block padded to128 rows; that requirement is
+API-specific, not a blanket rule for every TorchAO or PyTorch grouped backend.
+https://docs.nvidia.com/deeplearning/transformer-engine/features/low_precision_training/mxfp8/mxfp8.html
+https://docs.nvidia.com/deeplearning/transformer-engine/features/mixture_of_experts/mixture_of_experts.html
+
+4. CUTLASS/CuTe and Triton expose native block-scaled matrix building blocks, but a
+matrix tutorial is not a ready training recipe: quantizers, scale layouts, both
+gradient GEMMs and irregular/empty-expert behavior remain necessary. Current
+examples are not presumed compatible with installed DSL4.6.2. CUTLASS core/examples
+are BSD-3-Clause; its python/CuTeDSL runtime has NVIDIA EULA terms. Triton is MIT.
+https://github.com/NVIDIA/cutlass/blob/main/examples/python/CuTeDSL/cute/blackwell/kernel/grouped_gemm/grouped_gemm.py
+https://triton-lang.org/main/getting-started/tutorials/10-block-scaled-matmul.html
+https://github.com/NVIDIA/cutlass/blob/main/LICENSE.txt
+
+5. Current TileGym has grouped/FP8 forward operations but does not supply a general
+complete grouped-training backward replacement in its operator matrix. Its current
+runtime requirement cuda-tile>=1.5 exceeds installed1.1.0. Kernel code is MIT;
+skills have separate licensing. No TileGym dependency installation is proposed.
+https://github.com/NVIDIA/TileGym/blob/main/README.md
+https://github.com/NVIDIA/TileGym/blob/main/ROADMAP.md
+
+What the old GPT-OSS results ruled out
+See ../../four-gpu/mxfp8/SCIENTIFIC-REPORT-v3.txt. Full-MX grouped dW was incorrect
+for empty experts against the SAME recipe oracle; that remains excluded. All-layer
+HP-dW and forward-only recipes failed100-step development loss limits. Selected
+HP-dW layers4-11 passed200-step heldout loss but failed the unchanged gradient-norm
+investigation trigger. None is reclassified as qualified. No old threshold is
+relaxed and no old full-model experiment is repeated here.
+
+New grouped experiment: remove the known BF16 RHS transpose cost
+grouped_layout_probe.py uses a tiled uint16 transpose. All65,536 BF16 bit patterns
+are preserved; synthetic E32,K=N2880 forward/dX/dW match the old native HP-dW API
+bitwise. The1.062GB logical transpose drops from1.041ms to.228ms atM65536, but total
+API remains slower than BF16. grouped_direct_probe.py goes further: installed CUDA
+columnwise weight quantization serves forward, installed Triton rowwise weight
+quantization serves dX, and BF16 dW is retained. It avoids the BF16 transpose entirely.
+For uniform M65536/262144 and small empty/irregular cases, all three outputs match
+the old HP-dW recipe bitwise. This is bounded evidence, not an all-input proof.
+
+Eight alternating-order API samples; milliseconds, quantization/backward included:
+                       BF16       oldHP-MX    directHP-MX
+E32,M65536,K=N2880      2.10656    3.27536     2.24779
+E32,M262144,K=N2880     8.92070   10.18291     8.73907
+The large-case2.0% advantage needs repeat controls and model quality; the smaller
+case still loses. Small empty/irregular cases are substantially slower than BF16.
+No new full-MX dW is enabled, and no persistent weight cache is introduced.
+
+New dense API results, median CUDA-event milliseconds
+M       K      N       BF16     fullMX    HP-dW     forward-only
+2048    2560   151936   2.90482  2.99139   3.15054   3.11912
+4096    2560   151936   6.48046  5.46432   5.84013   5.97568
+8192    2560   151936  12.74883 10.17651  10.82139  11.47034
+16384   2560     9728   1.43021  1.61245   1.66482   1.63355
+16384   9728     2560   1.44454  1.57462   1.64872   1.62342
+4096    4096    12288    .77296  1.33362   1.27917   1.04086
+16384   4096    12288   3.03360  2.51451   2.72594   3.03762
+Six/eight alternating forward/reverse-order samples in dense-gpu-01/02.json.
+All casting, layout work and backward are included; synchronized event intervals
+include submission gaps. Other GPUs were active during some microbenchmarks.
+
+Model dimensions are from pinned configs: Qwen3-4B H2560/I9728/V151936 with tied
+embeddings; Qwen3-8B H4096/I12288/V151936; Qwen3.5-9B H4096/I12288/V248320.
+Do not extrapolate the large-M gain to the4k x1 MLP point: it loses there. Qwen3.5
+35B's small expert dimensions H2048/I512 with256 experts make it a lower-priority
+MX candidate until its actual per-expert work and backend support are measured.
+https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/blob/cdbee75f17c01a7cc42f958dc650907174af0554/config.json
+https://huggingface.co/Qwen/Qwen3-8B/blob/b968826d9c46dd6066d109eabc6255188de91218/config.json
+https://huggingface.co/Qwen/Qwen3.5-9B/blob/c202236235762e1c871ad0ccb60c8ee5ba337b9a/config.json
+
+Numerical checks
+Dense random fixed-dY comparisons have forward relative L2 about.03777 against
+BF16. Full-MX dX/dW are about.0376; HP-dW has exactly BF16 dW; forward-only has
+exactly BF16 dX/dW for that SAME external dY. Native versus same-recipe emulation
+is much closer: small-shape12-case sweep (dy1,1e-5,1e-8,0) is finite, maximum
+relative L2 1.083e-5; zero dY produces exact zero gradients. For the real vocabulary
+width, the M128 oracle has max dX relative L2 .000315, forward6.07e-6; not bit-exact.
+
+When CE generates dY from the changed logits, even forward-only gradients differ.
+The synthetic real-vocabulary/50%-ignored diagnostic gives forward-only dX relative
+L2 .000714 and dW3.19e-5, versus roughly.0266 for full-MX gradients. These synthetic
+tests establish mechanism/sensitivity, not pretrained-model quality. The100-step
+actual-model screen below is separate evidence. Full-MX head has NOT passed that
+model test; only forward-only was selected for the bounded screen.
+
+Profiler and roofline interpretation
+CUDA-only traces retain3 complete APIs and9 matrix kernels per case. Qwen head
+M4096 uses9.559TFLOP/API. BF16 matrix sum5.425ms; fullMX matrix3.136ms plus1.334ms
+quantization/auxiliary kernels; forward-only matrix4.632ms plus.276ms auxiliaries.
+Qwen8B-like MLP M16384 uses4.948TFLOP/API: BF16 matrix2.776ms; fullMX matrix1.507ms
+plus.447ms auxiliaries. Matrix-only useful rates are1.762/3.048PF/s for head BF16/
+fullMX and1.782/3.283PF/s for the larger MLP. Mixed-precision windows and full API
+rates must not be called BF16 utilization. No DRAM/L2 counter measurements were
+collected in this phase; byte ledgers are logical minimum/requested volumes only.
+Historical GPU2 calibration belongs to UUID3dd6a3cf..., different from this GPU,
+so it is not a current measured roof. Kernel sums are not training critical path.
+
+Canonical100-step Qwen3-4B screen
+head-screen-01: unchanged original37fee source/config except output location;
+head.forward only changed AFTER Trainer construction. Original recorder, causal
+normalization path, CE/labels/optimizer and tied BF16 Parameter remain intact.
+Both arms warm the same kernels with RNG-state restoration. The method is an
+intentional mixed-precision recipe, not the exact derivative of quantization.
+100/100 candidate calls, zero fallback; canonical rows0-99, labels, batch/layout
+digests and token/sample counts match. Raw denominator tensors were not separately
+captured: normalization evidence is unchanged original code/causal guard/data.
+Loss1:1.81384659 ->1.81808054 (+.2334%); meansteps2-100:1.06909825 ->1.07099781
+(+.1777%); maximum per-step relative difference.5989%. Original1%/5%/.5% floors
+all pass. Gradient norms are finite; ratio range.97484..1.05946. Independent peer
+audit confirms the bounded screen. It is not heldout or long-run parity evidence.
+The first shared-node rate21,938 ->23,680tokens/s is explicitly NOT a verified gain;
+it is much larger than the isolated head budget can explain. Both use41.1005GiB.
+
+Follow-up local paired validation is in head-paired-01, separate from this screen:
+two discarded100-step warmups then AB/BA/AB three100-step pairs on isolated GPU2.
+Use paired-audit.json when complete; it applies the unchanged original noise rule
+max(1%,4 x repeat deviation), includes all loss checks and every run's source/data
+coverage, telemetry and whole-process elapsed time. Time-to-first-step here includes
+the common experimental MX warmup even for the BF16 control; it is not a claim
+about an uninstrumented stock cold start. No Modal validation was launched.
+
+Ranked next decisions
+1. Finish isolated Qwen4B head repeat judgment; keep it external unless it clears
+quality and timing. Expected budget is small (about.5ms saved in its isolated head
+window), not a blanket model speedup.
+2. If expanding MX training, test high-M Qwen8B/3.5-9B dense MLP points with proper
+matched BF16 quality controls; atM16384 the arithmetic/overhead balance is favorable,
+atM4096 it is not. Avoid changing attention/router/normalization precision.
+3. Retain the direct grouped quantizer as a bounded kernel research result. It
+addresses measured layout waste without new dependencies, but GPT-OSS quality
+failures and weak full-API gains prevent adoption.
+4. Do not upgrade TorchAO/TE/TileGym in the fixed official image or extrapolate
+SM100 ARM findings to untested x86/B300. Probe the exact final image and hardware.

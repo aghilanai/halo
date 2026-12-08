@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "cuda_initialized": false,
+  "checks": [
+    "actual config geometry and dropout",
+    "actual meta decoder and rotary constructors",
+    "actual forward argument binding",
+    "FA4 observer install/signature/restore",
+    "no CUDA initialization"
+  ],
+  "source_sha256": "f43f53b8940b9a8c8b140b20ebdd9caa62449bf657dc658de05d68380a2a9d26"
+}

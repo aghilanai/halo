@@ -1,0 +1,160 @@
+{
+  "steps": [
+    {
+      "name": "step6",
+      "cpu_range_ms": 200.012192,
+      "gpu_busy_union_ms": 115.247518,
+      "stages": {
+        "training_step_forward_backward": {
+          "cpu_ms": 177.945344,
+          "kernel_ms": 99.373471,
+          "kernel_count": 2099
+        },
+        "clip_grad_norm": {
+          "cpu_ms": 4.943552,
+          "kernel_ms": 7.944032,
+          "kernel_count": 397
+        },
+        "adam_bf16_step": {
+          "cpu_ms": 5.030688,
+          "kernel_ms": 8.876671,
+          "kernel_count": 2
+        }
+      },
+      "gaps_before_next_api_launch_ms": 67.626345,
+      "other_gaps_ms": 16.692609
+    },
+    {
+      "name": "step7",
+      "cpu_range_ms": 213.342432,
+      "gpu_busy_union_ms": 117.408351,
+      "stages": {
+        "training_step_forward_backward": {
+          "cpu_ms": 192.927008,
+          "kernel_ms": 101.558655,
+          "kernel_count": 2099
+        },
+        "clip_grad_norm": {
+          "cpu_ms": 4.830752,
+          "kernel_ms": 7.919744,
+          "kernel_count": 397
+        },
+        "adam_bf16_step": {
+          "cpu_ms": 4.70048,
+          "kernel_ms": 8.854976,
+          "kernel_count": 2
+        }
+      },
+      "gaps_before_next_api_launch_ms": 70.485233,
+      "other_gaps_ms": 25.053493
+    },
+    {
+      "name": "step8",
+      "cpu_range_ms": 215.738272,
+      "gpu_busy_union_ms": 115.350297,
+      "stages": {
+        "training_step_forward_backward": {
+          "cpu_ms": 194.685792,
+          "kernel_ms": 99.437945,
+          "kernel_count": 2099
+        },
+        "clip_grad_norm": {
+          "cpu_ms": 5.673888,
+          "kernel_ms": 7.93216,
+          "kernel_count": 397
+        },
+        "adam_bf16_step": {
+          "cpu_ms": 5.216896,
+          "kernel_ms": 8.847264,
+          "kernel_count": 2
+        }
+      },
+      "gaps_before_next_api_launch_ms": 77.498002,
+      "other_gaps_ms": 22.451478
+    }
+  ],
+  "top_api_by_total_ms": [
+    {
+      "name": "cuLaunchKernelEx",
+      "total_ms": 61.03353599999997,
+      "calls": 3594
+    },
+    {
+      "name": "cudaLaunchKernel_v7000",
+      "total_ms": 32.40576,
+      "calls": 3411
+    },
+    {
+      "name": "cudaMemcpyAsync_v3020",
+      "total_ms": 20.745216000000003,
+      "calls": 87
+    },
+    {
+      "name": "cudaStreamSynchronize_v3020",
+      "total_ms": 9.175167999999998,
+      "calls": 32
+    },
+    {
+      "name": "cudaLaunchKernelExC_v11060",
+      "total_ms": 6.606496000000003,
+      "calls": 648
+    },
+    {
+      "name": "cudaStreamIsCapturing_v10000",
+      "total_ms": 2.355775999999963,
+      "calls": 4655
+    },
+    {
+      "name": "cuStreamGetGreenCtx",
+      "total_ms": 1.9417600000000008,
+      "calls": 6831
+    },
+    {
+      "name": "cuKernelGetAttribute",
+      "total_ms": 0.7567679999999963,
+      "calls": 4554
+    },
+    {
+      "name": "cuKernelGetName",
+      "total_ms": 0.7413120000000233,
+      "calls": 4059
+    },
+    {
+      "name": "cudaEventQuery_v3020",
+      "total_ms": 0.170336,
+      "calls": 56
+    },
+    {
+      "name": "cudaEventRecordWithFlags_v11010",
+      "total_ms": 0.139136,
+      "calls": 43
+    },
+    {
+      "name": "cudaMemsetAsync_v3020",
+      "total_ms": 0.114016,
+      "calls": 30
+    },
+    {
+      "name": "cuProfilerStart",
+      "total_ms": 0.069792,
+      "calls": 1
+    },
+    {
+      "name": "cudaDeviceSynchronize_v3020",
+      "total_ms": 0.037568,
+      "calls": 3
+    },
+    {
+      "name": "cudaEventCreateWithFlags_v3020",
+      "total_ms": 0.019680000000000003,
+      "calls": 3
+    }
+  ],
+  "limitations": "Nsight changes timing; GPU3 pinned CPUs72-143, other local component jobs concurrent. Gaps before API launch identify exposed host scheduling in this trace, not removable unprofiled time. NVTX CPU spans differ from asynchronous GPU stage durations. No speedup claim. Raw report remains external.",
+  "source_sha256": "b5e12cdb470d0a75da0bc2807487072e0c5c90968eeb9844415669984215f89a",
+  "research_decisions": [
+    "Prioritize existing deferred gradient scale extension for dense model;~397 clip kernels versus2 Adam kernels perstep.",
+    "Test partial CUDAgraphs to remove hostlaunches while preserving installed operations; fulltorchcompile was rejected onloss.",
+    "Do not treat67\u201377ms of prelaunch gaps as unprofiled removabletime; Nsight traces materially increase stepwalltime."
+  ]
+}

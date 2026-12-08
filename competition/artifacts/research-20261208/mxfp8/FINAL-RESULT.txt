@@ -1,0 +1,79 @@
+MXFP8 final local checkpoint — 2026-12-08
+
+No verified full-model speedup; do not promote the candidate.
+The isolated Qwen3-4B head-only forward-MX/BF16-backward recipe passes the unchanged
+stock loss checks and every structural/data/source check, but its measured throughput
+change is within the original benchmark noise band. A one-repeat gradient-norm spike
+also remains unexplained. All GPU work is finished; no production/image/dependency
+change or cloud launch was made by this experiment.
+
+Actual original37fee checkout, canonical Qwen3-4B pinned revision and100 rows,
+sequence4096,batch1,no checkpointing,stock Liger CE,fused AdamW,seed42. Tied BF16
+embedding/head Parameter remains the same object. Two discarded100-step warmups,
+then three isolated GPU2 pairs in AB/BA/AB order,100 steps each; steps6–100 measured.
+
+Pair   baseline tok/s   candidate tok/s   ratio       mean step ms baseline/candidate
+1      25776.9550       24973.9141        .9688466    158.9016 /164.0111
+2      24465.8298       24781.3864       1.0128979    167.4172 /165.2853
+3      24131.6810       25885.4670       1.0726757    169.7354 /158.2355
+
+Median rates24465.8298 ->24973.9141tok/s: raw+2.0767102%.
+Median paired ratio+1.2897851%; pair range−3.1153443% to+7.2675668%.
+Original repeat deviation2.5078987%; original noise margin10.0315950%
+(max1%,4x deviation). within_noise=True; noise-adjusted speedup=1.0.
+The earlier shared-node+7.94% single-pair observation is not a verified result.
+
+Quality and identity
+186/186 audit checks pass, including original stock step1/per-step/mean loss rules.
+Mean loss2–100 increases+.0787593%,+.1609592%,+.1880261% in the three pairs.
+Maximum per-step relative loss deviation across them is.8176492%, below5%.
+All800 observed training head calls and all800 canonical row/label checks pass;
+each candidate has100 actual hook applications,0fallback. Batch/layout digests,
+row order, tokens/samples, config fields apart from output path, source hashes,
+actual live Docker image/mount/CUDA-visible-device evidence match the contract.
+No raw denominator tensor was captured: normalization evidence consists of the
+unchanged stock code, original causal-shift guard and exact data/labels.
+
+Gradient norms are finite, but pair1/step14 is6.53125candidate vs2.96875baseline
+(2.2x). The other baselines at that step are2.984375/2.984375, other candidates
+2.984375/3.015625. This is unresolved. The stock loss gates do not include a
+norm-ratio test; the pass above must not be read as resolving this anomaly or as
+long-run BF16-equivalent optimization. No margin was waived.
+
+Peak allocated memory41.1004767GiB in both arms; reserved41.1601563GiB baseline,
+41.5312500GiB candidate. Full process elapsed67.43–69.77s (all eight launches),
+time to first step46.47–48.12s for measured runs. These include the same experimental
+MX warmup in BOTH arms, so they are not an uninstrumented stock cold-start claim.
+
+Kernel research retained
+The installed TorchAO native dense path is runnable without extra dependencies.
+Qwen4B head M4096,K2560,N151936 isolated full forward/backward API: BF166.480ms,
+fullMX5.464ms,forward-only5.976ms. AtM8192 head savings are larger. FullMX itself
+has not passed a full-model quality run; only forward-only was tested end to end.
+Larger Qwen8B/3.5-9B MLP shape M16384,K4096,N12288 improves3.034->2.515ms fullMX;
+the M4096 version and both tested Qwen4B MLP orientations LOSE to BF16.
+These size-dependent microbenchmarks do not establish model-wide gains.
+
+A new grouped HP-dW direct-quant variant eliminates the BF16 RHS transpose using
+installed CUDA/Triton quantizers. It matches the old recipe's forward/dX/dW bitwise
+in the tested uniform/irregular/empty cases. E32,K=N2880,M65536 remains slower than
+BF16; M262144 has only a small exploratory API advantage. Prior GPT-OSS full-MX
+empty-expert dW failure and HP8 quality/norm findings remain disqualifying; no retry
+or blanket promotion was made. Latest TE/TorchAO/CUTLASS/TileGym evidence, exact
+licenses/dependency constraints, primary citations and raw values are retained in
+RESEARCH-NOTES.txt. No old GPU2 roofline calibration was reused as current: its UUID
+is different. New CUDA profiles report matrix/quantization kernel sums, not measured
+DRAM intensity or training critical-path percentages.
+
+Durable artifacts (relative to this directory)
+FINAL-RESULT.json — complete conclusion, all paired metrics/checks, anomaly and hashes.
+head-paired-01/paired-audit.json — raw-record CPU audit using original judging.py.
+head-paired-01/driver.json — order, commands, timings, GPUclock/power/temp and hostload.
+head-paired-01/source-manifest.json — complete tracked-file content manifest.
+head-paired-01/<role>/ — configs, recordings, hook observations, live runtime provenance.
+head-screen-01/screen-audit.json — prior bounded quality screen, not a timing claim.
+microbenchmark-summary.json — measured shapes, errors, ranges and source hashes.
+dense-profile-01/kernel-audit.json — CUDA trace kernel names/counts/times.
+dense_native.py,head_training.py — frozen external candidate and narrow experiment hook.
+
+Stop at this checkpoint. No further GPU/cloud runs are queued.

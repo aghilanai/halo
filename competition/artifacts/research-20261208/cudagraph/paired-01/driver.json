@@ -1,0 +1,65 @@
+{
+  "status": "interrupted_external_gpu_occupancy",
+  "order": [
+    [
+      "warmup-baseline",
+      "baseline"
+    ],
+    [
+      "warmup-candidate",
+      "candidate"
+    ],
+    [
+      "pair1-baseline",
+      "baseline"
+    ],
+    [
+      "pair1-candidate",
+      "candidate"
+    ],
+    [
+      "pair2-candidate",
+      "candidate"
+    ],
+    [
+      "pair2-baseline",
+      "baseline"
+    ],
+    [
+      "pair3-baseline",
+      "baseline"
+    ],
+    [
+      "pair3-candidate",
+      "candidate"
+    ]
+  ],
+  "wrapper_sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+  "records": [
+    {
+      "label": "warmup-baseline",
+      "role": "baseline",
+      "start_epoch": 1796741868.530662,
+      "exit_code": 0,
+      "end_epoch": 1796741912.5359993,
+      "rate": 24359.685271613234,
+      "peak_allocated": 41.09950017929077,
+      "startup": 22.99942684173584
+    },
+    {
+      "label": "warmup-candidate",
+      "role": "candidate",
+      "start_epoch": 1796741912.54221,
+      "exit_code": 1,
+      "end_epoch": 1796741942.6972642
+    }
+  ],
+  "scope": "LocalGB200 GPU3 originalbaseline37fee; CPU72-143 OMP4; warmups discarded, nootherGPUjobs; notofficialsubmission",
+  "failure": {
+    "time_utc": "2026-12-08T15:00:50.168271+00:00",
+    "candidate_warmup_exit": 1,
+    "cause": "GPU memory exhausted after unrelated pytest PID757156 allocated~139GiB on each GPU",
+    "no_valid_paired_result": true,
+    "action": "Preserve attempt; do not kill unrelated process. Rerun complete predeclared order to newdirectory once machinequiet."
+  }
+}

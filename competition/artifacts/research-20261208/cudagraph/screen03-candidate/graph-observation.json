@@ -1,0 +1,7 @@
+{
+  "role": "candidate",
+  "status": "failed",
+  "layers": [],
+  "wrapper_sha256": "50fbf3ecfc8c23a956c4d79d438961672ad7e30e5ccffa88885953fe0c6632b2",
+  "scope": "Fixedshape singleGPU noGC noCache; graphs original BF16 ops with changing inputs, no optimizer capture. Wholemodel100step loss gates required; startup and retained memory reported."
+}

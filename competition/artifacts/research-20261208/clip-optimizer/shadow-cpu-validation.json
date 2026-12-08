@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "execution": "CPU-only Docker, NVIDIA_VISIBLE_DEVICES=void, OMP1, CPU0-3",
+  "cases": {
+    "five_sequential_steps": true,
+    "mixed_bfloat16_float32": true,
+    "missing_gradient": true,
+    "nonfinite_skip_and_state_rollback": true,
+    "all_raw_gradient_snapshots_equal": true,
+    "all_poststep_weights_moments_counters_exact": true,
+    "deliberate_weight_mutation_detected": true,
+    "comparator12_CPU_bitpattern_shapes": true,
+    "interleaved_optimizer_groups_preserve_actual_norm_order": true
+  },
+  "sources": {
+    "dense_clip_training.py": "e60715828782f9b64d7fd094147d13cc6087bda5b5fa73133ae718c5e3bafab0",
+    "deferred_dense.py": "433bdb7abf6dadb7dfc3210f6f50eb83c08ebb8872ab1a52b821caa666760069",
+    "shadow_training.py": "b8706bac3042b88a5ed084d3789bc5b3e7b01dc67572a3377904aa6d1353c028",
+    "shadow_optimizer.py": "b220f49a4045b9a7fd3c0d0b456c0fea933c962894863b0925cd465a3bdfb9ce",
+    "test_shadow_cpu.py": "942fecc2fee43c867b2c3f2a571df1756d9897f9e7603862d58479e6bcb3cf4b",
+    "run_shadow.py": "b12d1baf43355218870eb36918df9876318aedc3884ca733c38d2b279acc70f6"
+  },
+  "cuda_reduction_kernel": "GPU launch pending; driver must pass12 GPU bitpattern cases including explicit one-bit mismatch counts before actual training."
+}

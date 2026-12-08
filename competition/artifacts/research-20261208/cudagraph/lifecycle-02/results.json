@@ -1,0 +1,1411 @@
+{
+  "scope": "Actual Qwen3 layer graph lifecycle, BF16/Liger/FA4, fixedshape accumulation1 only.",
+  "source_sha256": "67f1de5206929808739a0d6d36d353789afaa74905f5fa9da830fd958431ccc9",
+  "geometry": {
+    "seq": 4096,
+    "hidden": 2560,
+    "intermediate": 9728,
+    "q": 32,
+    "kv": 8,
+    "d": 128
+  },
+  "weights": "Random initialized real layer; same state botharms, not pretrained qualitytest.",
+  "optimizer": "Halo AdamWBF16 with names model.layers.0.*, lr2e-5, stockclip1; zero_grad(set_to_none=True) every step; accumulation1.",
+  "capture_seconds": 8.906432350166142,
+  "steps": [
+    {
+      "step": 1,
+      "output": {
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "dx": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.000244140625,
+        "relative_l2": 1.0591104910417926e-05
+      },
+      "norm": {
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "parameters": {
+        "layer.self_attn.q_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0009765625,
+            "relative_l2": 3.206681867595762e-05
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0001220703125,
+            "relative_l2": 1.885926167233265e-06
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 5.960464477539063e-08,
+              "relative_l2": 3.8922462408663705e-05
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 5.684341886080802e-14,
+              "relative_l2": 5.509177935891785e-05
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.k_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.001953125,
+            "relative_l2": 2.5357509002787992e-05
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 5.960464477539063e-08,
+              "relative_l2": 2.54666774708312e-05
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.1368683772161603e-13,
+              "relative_l2": 4.0130780689651147e-05
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.v_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.001953125,
+            "relative_l2": 2.2849199012853205e-05
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 5.960464477539063e-08,
+              "relative_l2": 2.324506021977868e-05
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.1368683772161603e-13,
+              "relative_l2": 3.456418198766187e-05
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.o_proj.weight": {
+          "rawgrad": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "exp_avg_sq": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.q_norm.weight": {
+          "rawgrad": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "exp_avg_sq": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.k_norm.weight": {
+          "rawgrad": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "exp_avg_sq": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "step_equal": true
+        },
+        "layer.mlp.gate_proj.weight": {
+          "rawgrad": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "exp_avg_sq": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "step_equal": true
+        },
+        "layer.mlp.up_proj.weight": {
+          "rawgrad": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "exp_avg_sq": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "step_equal": true
+        },
+        "layer.mlp.down_proj.weight": {
+          "rawgrad": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "exp_avg_sq": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "step_equal": true
+        },
+        "layer.input_layernorm.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.001953125,
+            "relative_l2": 0.00023466865241061896
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 5.960464477539063e-08,
+              "relative_l2": 0.0002470507170073688
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 5.684341886080802e-14,
+              "relative_l2": 0.00022020554752089083
+            }
+          },
+          "step_equal": true
+        },
+        "layer.post_attention_layernorm.weight": {
+          "rawgrad": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "exp_avg_sq": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            }
+          },
+          "step_equal": true
+        }
+      },
+      "pointers_stable": true
+    },
+    {
+      "step": 2,
+      "output": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.0625,
+        "relative_l2": 0.000570380303543061
+      },
+      "dx": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.0009765625,
+        "relative_l2": 0.0010626843431964517
+      },
+      "norm": {
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "parameters": {
+        "layer.self_attn.q_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.001953125,
+            "relative_l2": 0.0020679396111518145
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.000244140625,
+            "relative_l2": 4.528632416622713e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.1920928955078125e-07,
+              "relative_l2": 0.001990232616662979
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 3.410605131648481e-13,
+              "relative_l2": 0.002345319837331772
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.k_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00390625,
+            "relative_l2": 0.002832374069839716
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.000244140625,
+            "relative_l2": 5.705474904971197e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 2.384185791015625e-07,
+              "relative_l2": 0.002646729350090027
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 6.821210263296962e-13,
+              "relative_l2": 0.003090271959081292
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.v_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00390625,
+            "relative_l2": 0.002547405892983079
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.000244140625,
+            "relative_l2": 5.1477367378538474e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 2.384185791015625e-07,
+              "relative_l2": 0.0024214820004999638
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 9.094947017729282e-13,
+              "relative_l2": 0.002899087266996503
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.o_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00390625,
+            "relative_l2": 0.0015588620444759727
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.000244140625,
+            "relative_l2": 3.420345819904469e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.1920928955078125e-07,
+              "relative_l2": 0.0015171016566455364
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 3.410605131648481e-13,
+              "relative_l2": 0.0018380922265350819
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.q_norm.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0078125,
+            "relative_l2": 0.002748704981058836
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 2.384185791015625e-07,
+              "relative_l2": 0.0024403580464422703
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.3642420526593924e-12,
+              "relative_l2": 0.002974376082420349
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.k_norm.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00390625,
+            "relative_l2": 0.00279464409686625
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.1920928955078125e-07,
+              "relative_l2": 0.0022176182828843594
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 4.547473508864641e-13,
+              "relative_l2": 0.0019388191867619753
+            }
+          },
+          "step_equal": true
+        },
+        "layer.mlp.gate_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.015625,
+            "relative_l2": 0.001027621328830719
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.000244140625,
+            "relative_l2": 2.4841867343639024e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 9.5367431640625e-07,
+              "relative_l2": 0.0010088508715853095
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.0913936421275139e-11,
+              "relative_l2": 0.0011971209896728396
+            }
+          },
+          "step_equal": true
+        },
+        "layer.mlp.up_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0078125,
+            "relative_l2": 0.0009415922104381025
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00048828125,
+            "relative_l2": 2.153514651581645e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 4.76837158203125e-07,
+              "relative_l2": 0.0009225743706338108
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 5.4569682106375694e-12,
+              "relative_l2": 0.0010944405803456903
+            }
+          },
+          "step_equal": true
+        },
+        "layer.mlp.down_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0078125,
+            "relative_l2": 0.00111356470733881
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.000244140625,
+            "relative_l2": 2.4843771825544536e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 4.76837158203125e-07,
+              "relative_l2": 0.0010905140079557896
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 4.547473508864641e-12,
+              "relative_l2": 0.0012938969302922487
+            }
+          },
+          "step_equal": true
+        },
+        "layer.input_layernorm.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00390625,
+            "relative_l2": 0.003805098356679082
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.7881393432617188e-07,
+              "relative_l2": 0.0033577363938093185
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 5.684341886080801e-13,
+              "relative_l2": 0.003859776072204113
+            }
+          },
+          "step_equal": true
+        },
+        "layer.post_attention_layernorm.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.015625,
+            "relative_l2": 0.0015441273571923375
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 4.76837158203125e-07,
+              "relative_l2": 0.00153990532271564
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 7.275957614183426e-12,
+              "relative_l2": 0.0015032560331746936
+            }
+          },
+          "step_equal": true
+        }
+      },
+      "pointers_stable": true
+    },
+    {
+      "step": 3,
+      "output": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.0625,
+        "relative_l2": 0.0032348288223147392
+      },
+      "dx": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.001220703125,
+        "relative_l2": 0.0037964177317917347
+      },
+      "norm": {
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "parameters": {
+        "layer.self_attn.q_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0029296875,
+            "relative_l2": 0.00617994274944067
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00048828125,
+            "relative_l2": 0.00010149118315894157
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.7881393432617188e-07,
+              "relative_l2": 0.004817459266632795
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 3.410605131648481e-13,
+              "relative_l2": 0.004573465790599585
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.k_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0048828125,
+            "relative_l2": 0.006149220280349255
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.000244140625,
+            "relative_l2": 0.0001058210400515236
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 2.980232238769531e-07,
+              "relative_l2": 0.005002546589821577
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 9.094947017729282e-13,
+              "relative_l2": 0.004803635645657778
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.v_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0078125,
+            "relative_l2": 0.005655275657773018
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.000244140625,
+            "relative_l2": 0.00010308009223081172
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 4.76837158203125e-07,
+              "relative_l2": 0.0046604531817138195
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 2.2737367544323206e-12,
+              "relative_l2": 0.0045672450214624405
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.o_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00390625,
+            "relative_l2": 0.0049946424551308155
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.000244140625,
+            "relative_l2": 8.681952022016048e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 2.384185791015625e-07,
+              "relative_l2": 0.004014466889202595
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 5.684341886080801e-13,
+              "relative_l2": 0.003920313436537981
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.q_norm.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0078125,
+            "relative_l2": 0.006135140545666218
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 2.384185791015625e-07,
+              "relative_l2": 0.004521986469626427
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.8189894035458565e-12,
+              "relative_l2": 0.004600380081683397
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.k_norm.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.009765625,
+            "relative_l2": 0.006018586456775665
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 2.980232238769531e-07,
+              "relative_l2": 0.0046773068606853485
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.8189894035458565e-12,
+              "relative_l2": 0.004497119225561619
+            }
+          },
+          "step_equal": true
+        },
+        "layer.mlp.gate_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0078125,
+            "relative_l2": 0.00319530232809484
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.000244140625,
+            "relative_l2": 6.189930718392134e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 9.5367431640625e-07,
+              "relative_l2": 0.0027913302183151245
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.0913936421275139e-11,
+              "relative_l2": 0.002786087105050683
+            }
+          },
+          "step_equal": true
+        },
+        "layer.mlp.up_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0078125,
+            "relative_l2": 0.003026877297088504
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00048828125,
+            "relative_l2": 5.871533358003944e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 7.152557373046875e-07,
+              "relative_l2": 0.0026545082218945026
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 5.4569682106375694e-12,
+              "relative_l2": 0.002655396470800042
+            }
+          },
+          "step_equal": true
+        },
+        "layer.mlp.down_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.015625,
+            "relative_l2": 0.003528862725943327
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00048828125,
+            "relative_l2": 6.748145096935332e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 9.5367431640625e-07,
+              "relative_l2": 0.0030260737985372543
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 5.4569682106375694e-12,
+              "relative_l2": 0.0030060301069170237
+            }
+          },
+          "step_equal": true
+        },
+        "layer.input_layernorm.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.004738330841064453,
+            "relative_l2": 0.007153923623263836
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 2.384185791015625e-07,
+              "relative_l2": 0.005622699856758118
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 5.684341886080801e-13,
+              "relative_l2": 0.005284682847559452
+            }
+          },
+          "step_equal": true
+        },
+        "layer.post_attention_layernorm.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0166015625,
+            "relative_l2": 0.004422750324010849
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.1920928955078125e-06,
+              "relative_l2": 0.0038194642402231693
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.4551915228366852e-11,
+              "relative_l2": 0.003666191827505827
+            }
+          },
+          "step_equal": true
+        }
+      },
+      "pointers_stable": true
+    },
+    {
+      "step": 4,
+      "output": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.0625,
+        "relative_l2": 0.0033446967136114836
+      },
+      "dx": {
+        "exact": false,
+        "finite": true,
+        "max_abs": 0.00146484375,
+        "relative_l2": 0.003914402332156897
+      },
+      "norm": {
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      },
+      "parameters": {
+        "layer.self_attn.q_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.003173828125,
+            "relative_l2": 0.006333124358206987
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00048828125,
+            "relative_l2": 0.00014107888273429126
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.7881393432617188e-07,
+              "relative_l2": 0.005896198563277721
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 3.410605131648481e-13,
+              "relative_l2": 0.005136973690241575
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.k_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.005859375,
+            "relative_l2": 0.0063256327994167805
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.000244140625,
+            "relative_l2": 0.00014431390445679426
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 3.5762786865234375e-07,
+              "relative_l2": 0.006000064313411713
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.1368683772161603e-12,
+              "relative_l2": 0.0052605317905545235
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.v_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0078125,
+            "relative_l2": 0.005942194256931543
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00048828125,
+            "relative_l2": 0.00014215466217137873
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 4.76837158203125e-07,
+              "relative_l2": 0.005652232561260462
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 2.2737367544323206e-12,
+              "relative_l2": 0.005032805725932121
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.o_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00390625,
+            "relative_l2": 0.005390861537307501
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.000244140625,
+            "relative_l2": 0.0001207738314406015
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 2.384185791015625e-07,
+              "relative_l2": 0.00507960794493556
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 6.821210263296962e-13,
+              "relative_l2": 0.004525712691247463
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.q_norm.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.01171875,
+            "relative_l2": 0.00635221041738987
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 4.76837158203125e-07,
+              "relative_l2": 0.005428772885352373
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.8189894035458565e-12,
+              "relative_l2": 0.005330329295247793
+            }
+          },
+          "step_equal": true
+        },
+        "layer.self_attn.k_norm.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0078125,
+            "relative_l2": 0.006577204447239637
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 4.76837158203125e-07,
+              "relative_l2": 0.005719089414924383
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 3.637978807091713e-12,
+              "relative_l2": 0.00624461192637682
+            }
+          },
+          "step_equal": true
+        },
+        "layer.mlp.gate_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.015625,
+            "relative_l2": 0.0033406189177185297
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00048828125,
+            "relative_l2": 9.177982428809628e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 9.5367431640625e-07,
+              "relative_l2": 0.0035576410591602325
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.0913936421275139e-11,
+              "relative_l2": 0.0032198363915085793
+            }
+          },
+          "step_equal": true
+        },
+        "layer.mlp.up_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.015625,
+            "relative_l2": 0.0031667223665863276
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00048828125,
+            "relative_l2": 8.761664503253996e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 9.5367431640625e-07,
+              "relative_l2": 0.003398888511583209
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 6.366462912410498e-12,
+              "relative_l2": 0.0030791338067501783
+            }
+          },
+          "step_equal": true
+        },
+        "layer.mlp.down_proj.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.015625,
+            "relative_l2": 0.003657055087387562
+          },
+          "weight": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.00048828125,
+            "relative_l2": 9.886847692541778e-05
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 9.5367431640625e-07,
+              "relative_l2": 0.003827801439911127
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 5.4569682106375694e-12,
+              "relative_l2": 0.003456390229985118
+            }
+          },
+          "step_equal": true
+        },
+        "layer.input_layernorm.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.0050048828125,
+            "relative_l2": 0.007561996579170227
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 3.5762786865234375e-07,
+              "relative_l2": 0.006752094719558954
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 6.821210263296962e-13,
+              "relative_l2": 0.005777562968432903
+            }
+          },
+          "step_equal": true
+        },
+        "layer.post_attention_layernorm.weight": {
+          "rawgrad": {
+            "exact": false,
+            "finite": true,
+            "max_abs": 0.015625,
+            "relative_l2": 0.004613955970853567
+          },
+          "weight": {
+            "exact": true,
+            "finite": true,
+            "max_abs": 0.0,
+            "relative_l2": 0.0
+          },
+          "moments": {
+            "exp_avg": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.430511474609375e-06,
+              "relative_l2": 0.004656557459384203
+            },
+            "exp_avg_sq": {
+              "exact": false,
+              "finite": true,
+              "max_abs": 1.4551915228366852e-11,
+              "relative_l2": 0.004105210304260254
+            }
+          },
+          "step_equal": true
+        }
+      },
+      "pointers_stable": true
+    }
+  ],
+  "status": "completed",
+  "deterministic_fa4_env": "unset",
+  "causal": {
+    "eager": {
+      "future_input_gradient_max_abs": 0.0,
+      "prefix_output": {
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      }
+    },
+    "graph": {
+      "future_input_gradient_max_abs": 0.0,
+      "prefix_output": {
+        "exact": true,
+        "finite": true,
+        "max_abs": 0.0,
+        "relative_l2": 0.0
+      }
+    }
+  }
+}

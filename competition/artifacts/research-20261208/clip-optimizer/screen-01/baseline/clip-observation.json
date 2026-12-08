@@ -1,0 +1,740 @@
+{
+  "status": "completed",
+  "role": "baseline",
+  "config": {
+    "model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "assistant_message_template": "<|im_start|>assistant\n",
+    "use_liger_kernel": true,
+    "use_peft": false,
+    "learning_rate": 2e-05,
+    "gradient_checkpointing": false,
+    "max_length": 4096,
+    "train_on_completions_only": true,
+    "remove_unused_columns": false,
+    "dataset": "/runs/research-20261208/model-selection/reference/data/qwen3-4b-sft-1gpu/s4096/halo",
+    "per_device_train_batch_size": 1,
+    "per_device_eval_batch_size": 1,
+    "gradient_accumulation_steps": 1,
+    "max_steps": 100,
+    "train_sampling_strategy": "sequential",
+    "average_tokens_across_devices": true,
+    "optim": "adamw_torch_fused",
+    "lr_scheduler_type": "constant",
+    "warmup_steps": 0,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "seed": 42,
+    "data_seed": 42,
+    "save_strategy": "no",
+    "eval_strategy": "no",
+    "output_dir": "/runs/research-20261208/clip-optimizer/screen-01/baseline/output",
+    "logging_steps": 1,
+    "logging_first_step": true,
+    "report_to": "none",
+    "dataloader_num_workers": 2,
+    "enable_efficiency_metrics": true
+  },
+  "source_sha256": {
+    "/runs/research-20261208/clip-optimizer/dense_clip_training.py": "e60715828782f9b64d7fd094147d13cc6087bda5b5fa73133ae718c5e3bafab0",
+    "/runs/research-20261208/clip-optimizer/deferred_dense.py": "433bdb7abf6dadb7dfc3210f6f50eb83c08ebb8872ab1a52b821caa666760069",
+    "/runs/research-20261208/clip-optimizer/screen-01/baseline/config.yaml": "e1706044afcacc5072839beca67cb60e2922a87402cc5ea619fc1f00956f59d1",
+    "halo/optimizers/adamw_bf16.py": "04038a2b81c7fcbefb0215051d3eb2e3d563ffc440f485b961230f395b575aac",
+    "halo/optimizers/step_skip.py": "f74eab68b216bda9fab0cb69cb4d160d9bb04afa34efd095023662c83c164444",
+    "halo/trainers/loop/step_guard.py": "794f1333b39ddd932de3e64652c3ffd241ad1dc79d7d1af9edb5f495a13d2ec8",
+    "scripts/benchmarks/reference/recording.py": "16f0219325679e378c1dd8e7b9c495f4e874fce2b499f6d552c6ff5c43579ec8",
+    "scripts/training/sft.py": "22b192b0451d3c5f1e7ab726921b18398146df791138309a5cb014b233a57ec6"
+  },
+  "gpu_uuid": "2fa22e01-bd0b-13d2-adcb-dc8f5d13cd76",
+  "cuda_visible_devices": "2",
+  "scope": "External opt-in single-GPU dense clipping; no production source edits; timing eligibility determined by driver.",
+  "observation": {
+    "enabled": false,
+    "calls": [
+      {
+        "step": 1,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 2,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 3,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 4,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 5,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 6,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 7,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 8,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 9,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 10,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 11,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 12,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 13,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 14,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 15,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 16,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 17,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 18,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 19,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 20,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 21,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 22,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 23,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 24,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 25,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 26,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 27,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 28,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 29,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 30,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 31,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 32,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 33,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 34,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 35,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 36,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 37,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 38,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 39,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 40,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 41,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 42,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 43,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 44,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 45,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 46,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 47,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 48,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 49,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 50,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 51,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 52,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 53,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 54,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 55,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 56,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 57,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 58,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 59,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 60,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 61,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 62,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 63,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 64,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 65,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 66,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 67,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 68,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 69,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 70,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 71,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 72,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 73,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 74,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 75,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 76,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 77,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 78,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 79,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 80,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 81,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 82,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 83,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 84,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 85,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 86,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 87,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 88,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 89,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 90,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 91,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 92,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 93,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 94,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 95,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 96,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 97,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 98,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 99,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      },
+      {
+        "step": 100,
+        "eligible": true,
+        "reason": null,
+        "applied": false
+      }
+    ],
+    "scale_cleared_step_ends": 100,
+    "callbacks": [
+      {
+        "class": "transformers.trainer_callback.DefaultFlowCallback",
+        "methods": {
+          "on_pre_optimizer_step": {
+            "sha256": "22d59b4aa45a74547dfee66688c0087efbad9962e3ff9debfebf053f0ee43ea3",
+            "reads_gradients": false
+          },
+          "on_optimizer_step": {
+            "sha256": "5e86f5a11ddbd434272101b0c872e4a712dad67c60cc66a0d427004de2e58247",
+            "reads_gradients": false
+          }
+        }
+      },
+      {
+        "class": "halo.callbacks.parameter_stats.ParameterStatsCallback",
+        "methods": {
+          "on_pre_optimizer_step": {
+            "sha256": "22d59b4aa45a74547dfee66688c0087efbad9962e3ff9debfebf053f0ee43ea3",
+            "reads_gradients": false
+          },
+          "on_optimizer_step": {
+            "sha256": "5e86f5a11ddbd434272101b0c872e4a712dad67c60cc66a0d427004de2e58247",
+            "reads_gradients": false
+          }
+        }
+      },
+      {
+        "class": "halo.callbacks.efficiency.EfficiencyCallback",
+        "methods": {
+          "on_pre_optimizer_step": {
+            "sha256": "22d59b4aa45a74547dfee66688c0087efbad9962e3ff9debfebf053f0ee43ea3",
+            "reads_gradients": false
+          },
+          "on_optimizer_step": {
+            "sha256": "5e86f5a11ddbd434272101b0c872e4a712dad67c60cc66a0d427004de2e58247",
+            "reads_gradients": false
+          }
+        }
+      },
+      {
+        "class": "__main__.RecordingCallback",
+        "methods": {
+          "on_pre_optimizer_step": {
+            "sha256": "22d59b4aa45a74547dfee66688c0087efbad9962e3ff9debfebf053f0ee43ea3",
+            "reads_gradients": false
+          },
+          "on_optimizer_step": {
+            "sha256": "5e86f5a11ddbd434272101b0c872e4a712dad67c60cc66a0d427004de2e58247",
+            "reads_gradients": false
+          }
+        }
+      },
+      {
+        "class": "transformers.trainer_callback.ProgressCallback",
+        "methods": {
+          "on_pre_optimizer_step": {
+            "sha256": "22d59b4aa45a74547dfee66688c0087efbad9962e3ff9debfebf053f0ee43ea3",
+            "reads_gradients": false
+          },
+          "on_optimizer_step": {
+            "sha256": "5e86f5a11ddbd434272101b0c872e4a712dad67c60cc66a0d427004de2e58247",
+            "reads_gradients": false
+          }
+        }
+      },
+      {
+        "class": "__main__.ClipObservation",
+        "methods": {
+          "on_pre_optimizer_step": {
+            "sha256": "22d59b4aa45a74547dfee66688c0087efbad9962e3ff9debfebf053f0ee43ea3",
+            "reads_gradients": false
+          },
+          "on_optimizer_step": {
+            "sha256": "5e86f5a11ddbd434272101b0c872e4a712dad67c60cc66a0d427004de2e58247",
+            "reads_gradients": false
+          }
+        }
+      }
+    ],
+    "contract": "Opt-in: .grad remains unscaled until zero_grad. Audited optimizer-boundary callbacks do not read gradients.",
+    "causal_shift_guard": true,
+    "nonfinite_steps_skipped": 0
+  }
+}

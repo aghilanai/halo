@@ -1,0 +1,66 @@
+{
+  "status": "prepared_cpu_only_not_launched",
+  "physical_gpu": 0,
+  "gpu_exclusivity": "Parent must release hold and confirm GPU0 available before this command. No GPU job launched by preparation.",
+  "image": "sha256:6dc97cb23334a740dec46cc5512f06858feb730d49e9daabcfeba2010939b3a4",
+  "command": [
+    "/root/halo-runs/research-20261208/model-selection/container.sh",
+    "env",
+    "FLASH_ATTENTION_DETERMINISTIC=1",
+    "timeout",
+    "180",
+    "python",
+    "/runs/research-20261208/cudagraph/probe_layer_lifecycle03.py",
+    "--output",
+    "/runs/research-20261208/cudagraph/lifecycle03-01"
+  ],
+  "source_pins": {
+    "/root/halo-runs/research-20261208/cudagraph/probe_layer_lifecycle03.py": "f43f53b8940b9a8c8b140b20ebdd9caa62449bf657dc658de05d68380a2a9d26",
+    "/root/halo-runs/research-20261208/cudagraph/lifecycle03-cpu.json": "9ef2d6efcab19b21ea50320c7628e4771f8dc768639564bf7bec7eb9288fb1ee",
+    "/root/halo-runs/hf/hub/models--Qwen--Qwen3-4B-Instruct-2507/snapshots/cdbee75f17c01a7cc42f958dc650907174af0554/config.json": "5beea1a4a34c62782bfb2f911c606741a3bab8f92d80a118fa053c28af12e8ba",
+    "/root/halo-runs/research-20261208/model-selection/container.sh": "7c14f6b069ae5c4bc7859f1e492a7d0969aceccf4dbd969ef838d4409ebcaeae",
+    "/root/halo-runs/research-20261208/cudagraph/layer_training.py": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+  },
+  "cpu_validation": {
+    "passed": true,
+    "cuda_initialized": false,
+    "checks": [
+      "actual config geometry and dropout",
+      "actual meta decoder and rotary constructors",
+      "actual forward argument binding",
+      "FA4 observer install/signature/restore",
+      "no CUDA initialization"
+    ],
+    "source_sha256": "f43f53b8940b9a8c8b140b20ebdd9caa62449bf657dc658de05d68380a2a9d26"
+  },
+  "roles": [
+    "eager_a",
+    "eager_b",
+    "graph"
+  ],
+  "geometry": {
+    "batch": 1,
+    "seq": 4096,
+    "hidden": 2560,
+    "intermediate": 9728,
+    "q_heads": 32,
+    "kv_heads": 8,
+    "head_dim": 128
+  },
+  "scope": "Actual random-initialized Qwen3DecoderLayer with installed Liger+FA4 and real Halo AdamWBF16 stochasticrounding. No fullmodel or pretrainedquality/timing claim.",
+  "steps": 4,
+  "gradient_accumulation": 1,
+  "checkpointing": false,
+  "deterministic_control": "FLASH_ATTENTION_DETERMINISTIC=1 required; observes actual FA4 call kwargs true/causal both eager and graphcapture; no forced override.",
+  "gates": [
+    "eager_a versus eager_b exact finite output/inputgradient/allrawgradient/allclippedgradient/norm/updatedweights/alloptimizerstate",
+    "graph versus eager_a same exact gates",
+    "input and upstreamgradient immutable across each forward/backward; clones isolated across arms",
+    "parameter object and storage identity stable across updates",
+    "futurehidden perturbation leavesprefixoutputexact; prefixloss futureinputgradientexact0",
+    "one liveforward/backward pergraph, zero_grad(set_to_none=True) everyupdate",
+    "dynamic nonuniformposition cos/sin and denominator passed asactual Tensorinputs; all metadata retained"
+  ],
+  "artifacts": "Metrics for all parameter/state tensors; no large tensor dumps. Failed exact gates retained and cause nonzero exit; no tolerance introduced.",
+  "prior_failed_setup": "lifecycle01 used unsupported rotary device constructor; fixedbeforelifecycle02. CPUcheck now constructs exactinstalled class and verifies actualforwardbinding."
+}

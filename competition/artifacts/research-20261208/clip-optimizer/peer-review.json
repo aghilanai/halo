@@ -1,0 +1,58 @@
+{
+  "reviewer": "runtime_check",
+  "status": "source_review_passed_gpu_validation_pending",
+  "timestamp_utc": "2026-12-08T15:07:00.799212+00:00",
+  "source_sha256": {
+    "shadow_optimizer.py": "b220f49a4045b9a7fd3c0d0b456c0fea933c962894863b0925cd465a3bdfb9ce",
+    "shadow_training.py": "b8706bac3042b88a5ed084d3789bc5b3e7b01dc67572a3377904aa6d1353c028",
+    "run_shadow.py": "b12d1baf43355218870eb36918df9876318aedc3884ca733c38d2b279acc70f6",
+    "test_shadow_cpu.py": "942fecc2fee43c867b2c3f2a571df1756d9897f9e7603862d58479e6bcb3cf4b",
+    "dense_clip_training.py": "e60715828782f9b64d7fd094147d13cc6087bda5b5fa73133ae718c5e3bafab0",
+    "deferred_dense.py": "433bdb7abf6dadb7dfc3210f6f50eb83c08ebb8872ab1a52b821caa666760069",
+    "shadow-cpu-validation.json": "d29d04130b76af8049f880cbd5b01c74bcb2e64d85e15ee6b198da1f390507b5",
+    "SHADOW-PLAN.txt": "607a27234f3e043c2436a92f2e47549b58b2f912e22ffe3245cf6358b9f95d91"
+  },
+  "cpu_manifest_matches_current_sources": true,
+  "launcher_pins_match_current_sources": true,
+  "findings": [
+    {
+      "severity": "resolved_before_launch",
+      "issue": "Shadow clipping originally used optimizer decay-group order, whereas actual clipping receives model parameter order. Reordering reductions could cause a false exact-norm failure.",
+      "resolution": "Shadow maps each actual parameter identity to its independent counterpart and clips in the exact incoming order. Duplicate/coverage assertions and a deliberately interleaved two-group CPU regression verify the ordering."
+    }
+  ],
+  "reviewed_contracts": [
+    "The actual full model performs one forward/backward; shadow copies those raw gradients before either clipping implementation. No independent-backward determinism inference.",
+    "Shadow parameter/moment/counter state is initialized once and retained across steps; no per-step state reset hides drift. Actual group hyperparameters, including scheduler LR and stable parameter names, are copied before each shadow step.",
+    "Deferred actual clipping retains original stock total-norm/coefficient computation and existing AdamWBF16 scale-load logic. The stock shadow uses in-place torch clipping.",
+    "Actual optimizer update precedes shadow update. Original device-side nonfinite verdict remains active; diagnostic host settlement occurs earlier only to compare correctly rolled-back counters.",
+    "Comparison covers raw-gradient snapshots, norm bits, every parameter, moment tensor and scalar state. BF16/FP32 integer bit views compare NaN payloads and signed-zero bits without floating equality ambiguity.",
+    "Comparator has bounded empty/tile-boundary/one-bit-change selftests; future CUDA launch executes these before using the reduction as evidence.",
+    "Base wrapper admits only explicit single-GPU no-scaler AdamWBF16, matching contiguous BF16/FP32 nonoverlapping gradients, and audited optimizer-boundary callbacks/hooks. Raw .grad intentionally remains unscaled until zero_grad.",
+    "Source base37fee, image digest, config/canonical hashes, fresh output and600second child timeout are retained. GPU2 launch remains parent-owned; this review launched no GPU or compile job."
+  ],
+  "limitations": [
+    "CPU validation is not the full-model CUDA shadow result; run_shadow.py has not established actual100-step equivalence.",
+    "This diagnostic deliberately copies and synchronizes large state and is timing-ineligible.",
+    "Even an exact shadow PASS isolates optimizer arithmetic given the same actual gradients; it does not establish independent FA4 backward determinism or explain existing norm spikes.",
+    "Deferred dense clipping remains unpromoted; no final performance, convergence, submission or production-safety claim."
+  ],
+  "future_probe": {
+    "command": "python3 /root/halo-runs/research-20261208/clip-optimizer/run_shadow.py --run --out /root/halo-runs/research-20261208/clip-optimizer/shadow-01",
+    "authorization": "Only after parent releases GPU hold and schedules GPU2; do not disturb unrelated process.",
+    "expected_artifacts": [
+      "candidate/comparator-selftest.json",
+      "candidate/shadow-progress.json",
+      "candidate/clip-observation.json",
+      "candidate/recording.json",
+      "driver.json",
+      "source-manifest.json"
+    ],
+    "required_checks": [
+      "All12 CUDA comparator cases pass including deliberate1-bit mutations.",
+      "100 exact raw-gradient snapshots and preclip norms.",
+      "100 exact post-update weights, moments and counters; deferred scale cleared each step.",
+      "Source/config/canonical pins and recorded100-step coverage match; retain failed artifacts and do not loosen gates."
+    ]
+  }
+}

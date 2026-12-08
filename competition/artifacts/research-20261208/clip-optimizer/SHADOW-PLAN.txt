@@ -1,0 +1,14 @@
+READY FOR PARENT SCHEDULING; NO GPU RUN LAUNCHED.
+
+Question: does existing deferred dense scale produce exactly the same updates as stock clipping when the actual full-model gradients and prior states are identical?
+
+One actual pinned Qwen3-4B BF16 forward/backward per canonical4096 batch,100 steps (covers24,49). Frozen original37fee source, existing100-step config/recorder. Actual arm uses deferred clipping; resident shadow owns independent parameters/moments/counters with identical names/hyperparameters, initialized once from actual before firstclip. Eachstep copies actual raw gradients toshadow before clipping; shadow uses stock torchclip. No model forward duplicated. No perstep parameter/state reset: poststep mismatches fail immediately, preventing silent drift.
+
+Compare every parameter, both moments, and scalar state bits after each update, plus every copied rawgradient and preclipnorm. Per-tensor integer XOR-equivalent comparison reduces mismatch element counts on GPU, then one host transfer for each validation phase. No full weights/gradients saved to disk. Estimated additional32GB resident weights+grads+moments, plus transient validation buffers. Original finite-norm verdict remains in actual optimizer; diagnostic settles verdict afteractual update to compare rollback counters, and gives shadow samefinitepredicate. CPU five-step mixeddtype/missinggrad/nonfinite and deliberate-mutation tests passed. GPU comparisonkernel still awaits actualexecution;12 bounded bit-pattern tests (includingNaNpayloads/empty/tile-boundary and1-bit mutations) must pass beforetraining. Shadow norm follows actual incoming model.parameters() order evenwhen optimizer decaygroups reorderparameters; explicit CPU ordering regression passed.
+
+All timing ineligible: snapshots, checks and synchronization intentionally perturb execution. This isolates optimizer arithmetic given samegradients; it does not prove independentFA4 backward deterministic or identify the earlier norms source. No production source/image mutation.
+
+Launch only when parent assigns GPU2 after external job clears:
+python3 /root/halo-runs/research-20261208/clip-optimizer/run_shadow.py --run --out /root/halo-runs/research-20261208/clip-optimizer/shadow-01
+
+Fixed CUDA_VISIBLE_DEVICES=2; CPU72-143/OMP4;600second childbound. Rolecandidate is actual deferred arm plus stockshadow. Expected100 exact shadowrows in candidate/clip-observation.json and continuous candidate/shadow-progress.json; wrapperfails onany discrepancy. Pins in run_shadow.py and shadow-cpu-validation.json.

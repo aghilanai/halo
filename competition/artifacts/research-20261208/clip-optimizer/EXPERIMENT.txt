@@ -1,0 +1,4 @@
+Dense clipping fusion: external opt-in single-GPU Qwen3-4B, original37fee source.
+Existing AdamWBF16 kernel unchanged; exact stock norm/coefficient and BF16 load-rounding path. Raw .grad deliberately remains unscaled until zero_grad; default callback and PhaseTimer optimizer hooks audited. No universal clip API claim.
+Component93 checks pass on CPU/GPU, final actualshape state exact. Actual398 tensors/4,022,468,096 params. Logical saved clipping read+write16.089872384GB/step, unchanged optimizer56.314553344GB and norm8.044936192GB. These are requested logical bytes, not measured DRAM. Component norm+clip+Adam event medians16.8171520233→12.1815042496ms. No fullmodel speed inference from component.
+Fullmodel screen100steps perarm sharednode timingineligible. Repeat plan one100stepwarmup each, AB/BA/AB100step pairs, first5steps excluded by unchanged recorder; physicalGPU2, CPU72–143, OMP4, exactcanonicaldata. Parent must clear exclusive window.

@@ -1,0 +1,43 @@
+"""External fixed-shape dense Qwen3 layer capture experiment; no Halo source edits."""
+import functools,hashlib,json,os,runpy,sys,time
+from pathlib import Path
+sys.path.insert(0,'/workspace')
+import torch
+from transformers.models.qwen3.modeling_qwen3 import Qwen3DecoderLayer
+assert os.environ['CUDA_VISIBLE_DEVICES']=='3'
+assert int(os.environ.get('WORLD_SIZE','1'))==1
+original=Qwen3DecoderLayer.forward
+states={};role=os.environ['GRAPH_ROLE'];out=Path(os.environ['REF_OUT']).parent
+class LayerCall(torch.nn.Module):
+ def __init__(self,layer):super().__init__();self.layer=layer
+ def forward(self,x,cos,sin,positions):
+  return original(self.layer,x,attention_mask=None,position_ids=positions,cache=None,use_cache=False,position_embeddings=(cos,sin))
+@functools.wraps(original)
+def forward(self,hidden_states,attention_mask=None,position_ids=None,cache=None,use_cache=False,position_embeddings=None,**kwargs):
+ assert self.training and torch.is_grad_enabled() and not getattr(self,'gradient_checkpointing',False)
+ assert attention_mask is None and cache is None and not use_cache,(type(attention_mask),type(cache),use_cache)
+ assert position_ids is not None and position_embeddings is not None
+ assert not kwargs,kwargs
+ assert all(type(p) is torch.nn.Parameter for p in self.parameters())
+ args=(hidden_states,*position_embeddings,position_ids)
+ key=id(self)
+ if key not in states:
+  state={'calls':0,'shape':[list(a.shape) for a in args],'dtype':[str(a.dtype) for a in args],'pointers':[p.data_ptr() for p in self.parameters()]};states[key]=state
+  if role=='candidate':
+   fn=LayerCall(self);sample=tuple(a.detach().clone().requires_grad_(a.requires_grad) for a in args)
+   start=time.monotonic()
+   with torch.autocast('cuda',enabled=torch.is_autocast_enabled(),dtype=torch.bfloat16,cache_enabled=False):torch.cuda.make_graphed_callables(fn,sample)
+   state['capture_s']=time.monotonic()-start;state['fn']=fn
+ assert state['shape']==[list(a.shape) for a in args]
+ assert state['pointers']==[p.data_ptr() for p in self.parameters()]
+ state['calls']+=1
+ if role=='candidate':return state['fn'](*args)
+ return original(self,hidden_states,attention_mask=attention_mask,position_ids=position_ids,cache=cache,use_cache=use_cache,position_embeddings=position_embeddings,**kwargs)
+Qwen3DecoderLayer.forward=forward
+status='failed'
+try:
+ sys.argv=['scripts/benchmarks/reference/recording.py',*sys.argv[1:]]
+ runpy.run_path(sys.argv[0],run_name='__main__');status='completed'
+finally:
+ data={'role':role,'status':status,'layers':[{k:v for k,v in s.items() if k!='fn'} for s in states.values()],'wrapper_sha256':hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),'scope':'Fixedshape singleGPU noGC noCache; graphs original BF16 ops with changing inputs, no optimizer capture. Wholemodel100step loss gates required; startup and retained memory reported.'}
+ (out/'graph-observation.json').write_text(json.dumps(data,indent=2)+'\n')
