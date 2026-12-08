@@ -2,6 +2,8 @@
 
 Set `gptoss_expert_unpadding: true` for causal GPT-OSS SFT to skip expert computation on right-padding rows. The [configuration reference](../reference/configuration-reference.md#sftscriptarguments) lists the flag. Prompt tokens with ignored labels still run through every expert selected by the router.
 
+`HALO_GPTOSS_EXPERT_UNPADDING=1` enables the same path without adding a config key. The environment setting overrides the flag at trainer construction; `0` disables it. All eligibility checks below still apply.
+
 The supported path uses BF16 grouped experts, FA4, FSDP sharding of EP1 experts, auxiliary-loss balancing and one microbatch per optimizer step. EP, expert TP, TP, CP and PP sizes must all be one. Packing, padding-free batches, adapters, low-precision expert compute, attention dropout, nonzero dropout modules, label smoothing and custom loss functions retain the original path. Evaluation and calls outside an armed SFT training step also retain it. Missing, nonbinary or left-padded attention masks, trained padding labels, shape mismatches and batches with no padding or no attended rows fall back.
 
 The native router sees the full hidden-state shape and returns its original logits, expert choices and weights. Only expert compute gathers attended rows, then scatters its outputs to the full shape. Routing capture and forced routing retain the original compute path. The auxiliary loss keeps the original attention mask. Padding-inclusive router telemetry can differ at later layers because padded expert outputs are zero; valid-token routing must be checked separately when measuring a change.

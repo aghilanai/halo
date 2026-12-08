@@ -13,6 +13,7 @@ from halo.models.gradient_checkpointing import RecomputeScope, scoped_checkpoint
 from halo.models.moe import expert_padding
 from halo.models.moe.expert_padding import attended_expert_rows, bind_expert_padding, expert_padding_for
 from halo.trainers.parallelism import expert_padding as sft_padding
+from halo.trainers.sft import DistributedSFTTrainer
 
 
 def batch():
@@ -189,6 +190,47 @@ def test_sft_default_and_supported_contract():
         assert not sft_padding.supports_expert_padding(trainer, model, batch())
     with patch.object(model.config, "model_type", "qwen3_moe"):
         assert not sft_padding.supports_expert_padding(trainer, model, batch())
+
+
+@pytest.mark.parametrize(
+    ("value", "configured", "expected"),
+    [
+        (None, None, False),
+        (None, True, True),
+        ("1", None, True),
+        ("1", False, True),
+        ("0", True, False),
+        ("", True, True),
+        ("invalid", False, False),
+        ("invalid", True, True),
+    ],
+)
+def test_environment_override_is_latched_at_construction(monkeypatch, value, configured, expected):
+    monkeypatch.delenv("HALO_GPTOSS_EXPERT_UNPADDING", raising=False)
+    if value is not None:
+        monkeypatch.setenv("HALO_GPTOSS_EXPERT_UNPADDING", value)
+    trainer = DistributedSFTTrainer.__new__(DistributedSFTTrainer)
+    options = {} if configured is None else {"gptoss_expert_unpadding": configured}
+    with (
+        patch.object(
+            DistributedSFTTrainer, "_init_distributed_config", side_effect=RuntimeError("stop before load")
+        ) as initialize,
+        pytest.raises(RuntimeError, match="stop before load"),
+    ):
+        trainer.__init__(**options)
+    assert trainer._gptoss_expert_unpadding is expected
+    assert "gptoss_expert_unpadding" not in initialize.call_args.args[0]
+    monkeypatch.setenv("HALO_GPTOSS_EXPERT_UNPADDING", str(int(not expected)))
+    assert trainer._gptoss_expert_unpadding is expected
+    guarded, model = trainer_and_model()
+    layer = sft_padding.EPGptOssMoELayer.__new__(sft_padding.EPGptOssMoELayer)
+    torch.nn.Module.__init__(layer)
+    guarded._ep_layers = lambda: [layer]
+    guarded._gptoss_expert_unpadding = trainer._gptoss_expert_unpadding
+    guarded.parallelism_config.ep_size = 2
+    with patch.object(sft_padding, "attended_expert_rows", side_effect=AssertionError("unsupported scope")):
+        with sft_padding.sft_expert_padding_scope(guarded, model, batch()):
+            assert expert_padding_for(layer) is None
 
 
 def test_dropout_falls_back():

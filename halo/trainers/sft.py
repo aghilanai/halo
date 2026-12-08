@@ -14,6 +14,7 @@ from trl.trainer.utils import entropy_from_logits
 
 from halo.configs.sft import SFTScriptArguments
 from halo.distributed.context_parallel.sequence_chunks import cp_local_targets, cp_shift_against_full_labels
+from halo.env import env_flag
 from halo.kernels.logprobs import LABEL_IGNORE_INDEX
 from halo.model_loading.tokenizer_setup import resolve_tokenizer
 from halo.models.attention.tree_plan import TREE_ATTENTION_KEY
@@ -133,8 +134,9 @@ class DistributedSFTTrainer(DistributedTrainerMixin, SFTTrainer):
     RECORDS_LOSS_METRICS: ClassVar[bool] = True
 
     def __init__(self, *args, **kwargs):
-        self._gptoss_expert_unpadding = kwargs.pop(
-            "gptoss_expert_unpadding", SFTScriptArguments.gptoss_expert_unpadding
+        self._gptoss_expert_unpadding = env_flag(
+            "HALO_GPTOSS_EXPERT_UNPADDING",
+            kwargs.pop("gptoss_expert_unpadding", SFTScriptArguments.gptoss_expert_unpadding),
         )
         _replace_chunked_nll_loss_type(get_ctor_config(args, kwargs, _CTOR_POSITIONS))
         kwargs = self._init_distributed_config(kwargs, ctor_args=args, ctor_positions=_CTOR_POSITIONS)
