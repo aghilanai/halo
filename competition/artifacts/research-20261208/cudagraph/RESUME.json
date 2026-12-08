@@ -1,9 +1,16 @@
 {
   "precondition": "Sustained free GPUs for timing, or agreed dedicated GPU3 with shared-node caveat; check both memory and active processes. Do not infer reservation from a momentarily empty process list.",
-  "correctness_first": ["Run LIFECYCLE03-COMMAND.txt on GPU0 once available; require exact deterministic eagerA/A then graphA/B before promotion.", "Run clip-optimizer/SHADOW-PLAN.txt on GPU2 once available; use one actual model gradient for both optimizer paths."],
-  "graph_repeat_command": "python3 /root/halo-runs/research-20261208/cudagraph/run_paired.py paired-03",
-  "graph_audit_command": "docker run --rm -v /root/halo-runs:/root/halo-runs -v /root/repos/tax/halo-original-baseline:/root/repos/tax/halo-original-baseline:ro --entrypoint python halo:arm64-blackwell-dev /root/halo-runs/research-20261208/cudagraph/audit_paired.py /root/halo-runs/research-20261208/cudagraph/paired-03",
-  "repeat_integrity": "Monitor external GPU activity throughout; existing driver checks idle at start only, so operator must invalidate any interrupted or contaminated queue. Preserve all attempts, use new outputdirectory each retry.",
+  "correctness_first": [
+    "Run LIFECYCLE04-COMMAND.txt on GPU0 once available; require exact deterministic eagerA/A then graphA/B before promotion.",
+    "Run clip-optimizer/SHADOW-PLAN.txt on GPU2 once available; use one actual model gradient for both optimizer paths."
+  ],
+  "graph_repeat_command": "python3 /root/halo-runs/research-20261208/cudagraph/run_paired.py paired-04",
+  "graph_audit_command": "docker run --rm -v /root/halo-runs:/root/halo-runs -v /root/repos/tax/halo-original-baseline:/root/repos/tax/halo-original-baseline:ro --entrypoint python halo:arm64-blackwell-dev /root/halo-runs/research-20261208/cudagraph/audit_paired.py /root/halo-runs/research-20261208/cudagraph/paired-04",
+  "repeat_integrity": "Current driver polls allGPUprocesses every2seconds and stops ownrun if anotherprocess appears. Attempts01/02/03 preserved asinterrupted, withnocomplete score. Usefreshdirectory andwaitfor sustainedGPUreservation; currentaccuracycontrols needonlytheir scopedGPU.",
   "promotion": "No core code change or official result yet. Confirm second shape, startup, memory, callback/storage/lifecycle contract before production integration.",
-  "sources": ["https://docs.pytorch.org/docs/main/generated/torch.cuda.make_graphed_callables.html", "https://pytorch.org/blog/accelerating-pytorch-with-cuda-graphs/", "InstalledTorch2.11 source inspected at critical-path/make_graphed_callables_source.txt outsideGit"]
+  "sources": [
+    "https://docs.pytorch.org/docs/main/generated/torch.cuda.make_graphed_callables.html",
+    "https://pytorch.org/blog/accelerating-pytorch-with-cuda-graphs/",
+    "InstalledTorch2.11 source inspected at critical-path/make_graphed_callables_source.txt outsideGit"
+  ]
 }

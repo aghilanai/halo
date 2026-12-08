@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "cuda_initialized": false,
+  "checks": [
+    "actual config geometry and dropout",
+    "actual meta decoder and rotary constructors",
+    "actual forward argument binding",
+    "actual HF _lazy_imports package aliases",
+    "actual HF lazy_import_flash_attention cold and precached routes",
+    "observer restore preserves original callable aliases",
+    "metadata-only actual HF call route executes observer once",
+    "nondeterministic argument rejected without override",
+    "no CUDA initialization"
+  ],
+  "source_sha256": "5c091706dce6f6bdc7f9b2c63db4f9a96a961aa0580c6bc5e58af0ce3b60e915"
+}

@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-08T15:09:25.447175+00:00",
+  "updated_utc": "2026-12-08T15:16:15.663609+00:00",
   "submission_status": "DEFERRED_BY_USER: no completed public/judged submission; resume only when user returns to submission preparation",
-  "research_status": "Independent local experiments continued. GPU verification now awaiting a quiet GPU: unrelated attention-sinks pytest processes use all4GPUs; firstjob reserved about139GiBeach and nextjob interrupted resumedtiming; do not kill unrelated work or use Modal as fallback.",
+  "research_status": "Independent local experiments continued. GPU verification now awaiting a quiet GPU: unrelated attention-sinks pytest processes use all4GPUs; three independent starts interruptedGPUtiming; latestPID781028 reserves about142GiBeach; do not kill unrelated work or use Modal as fallback.",
   "authorization": {
     "modal_total_cap_usd": 600,
     "local_gpus": [
@@ -836,8 +836,8 @@
     {
       "path": "cudagraph/INTEGRATION-GATES.json",
       "source": "/root/halo-runs/research-20261208/cudagraph/INTEGRATION-GATES.json",
-      "bytes": 1800,
-      "sha256": "0d0d4d61d470e55299bc4325bbdcd05035f799fda3bcc452a34b850f41b071f3"
+      "bytes": 1857,
+      "sha256": "4ce88226659337884ff5d0e143edd19c9090e9a2b8d5aa795747accdbe68704b"
     },
     {
       "path": "cudagraph/audit_paired.py",
@@ -914,8 +914,8 @@
     {
       "path": "cudagraph/run_paired.py",
       "source": "/root/halo-runs/research-20261208/cudagraph/run_paired.py",
-      "bytes": 1509,
-      "sha256": "373b6155808aee51412be4e2377591747a64a550177045f7e005f4dd975f35ba"
+      "bytes": 2791,
+      "sha256": "c2e0ea338f5fb8fbd1be717d165669e9f975e83bfbab81c9e5f6be9ab2ccf273"
     },
     {
       "path": "cudagraph/run_screen.py",
@@ -1544,13 +1544,169 @@
     {
       "path": "cudagraph/RESUME.json",
       "source": "/root/halo-runs/research-20261208/cudagraph/RESUME.json",
-      "bytes": 1578,
-      "sha256": "e4d2691da8c6b368075c9ba0388e32ec82c5a9729875838f0710a924ad905630"
+      "bytes": 1657,
+      "sha256": "8349096c13ac4f94569ba6771ac5f445626d2f9bb7389d3cd5a94e09f5a1045c"
+    },
+    {
+      "path": "cudagraph/LIFECYCLE04-COMMAND.txt",
+      "source": "/root/halo-runs/research-20261208/cudagraph/LIFECYCLE04-COMMAND.txt",
+      "bytes": 518,
+      "sha256": "87ac40660f9c5955b5c9ec324a72e46be4a691b33a56bc4a09c27123b0042e8d"
+    },
+    {
+      "path": "cudagraph/lifecycle03-failure-audit.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/lifecycle03-failure-audit.json",
+      "bytes": 1520,
+      "sha256": "92d51b2fb76398234316968707a0cf064abc8fd30fce5edea6ec9fb5558ed247"
+    },
+    {
+      "path": "cudagraph/lifecycle04-cpu.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/lifecycle04-cpu.json",
+      "bytes": 619,
+      "sha256": "bf68561e9b38daf0bf02bda23e76b749fee1d902787f92e0c14a57afbc57d0c9"
+    },
+    {
+      "path": "cudagraph/lifecycle04-plan.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/lifecycle04-plan.json",
+      "bytes": 4137,
+      "sha256": "3336a12037c516193ee47a71759d82e820bbefde8090339a3b584f4cff1dcdc7"
+    },
+    {
+      "path": "cudagraph/probe_layer_lifecycle04.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/probe_layer_lifecycle04.py",
+      "bytes": 19377,
+      "sha256": "5c091706dce6f6bdc7f9b2c63db4f9a96a961aa0580c6bc5e58af0ce3b60e915"
+    },
+    {
+      "path": "cudagraph/run_paired_v2.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/run_paired_v2.py",
+      "bytes": 1509,
+      "sha256": "373b6155808aee51412be4e2377591747a64a550177045f7e005f4dd975f35ba"
+    },
+    {
+      "path": "cudagraph/lifecycle03-01/results.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/lifecycle03-01/results.json",
+      "bytes": 948,
+      "sha256": "2790972a2d34dfd6eff38e4c14ba41f548328215fc5d2afafac455240f15eaa3"
+    },
+    {
+      "path": "cudagraph/paired-03/driver.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/driver.json",
+      "bytes": 10959,
+      "sha256": "28fa4618fd300e3b411ba6ae666aaa45da1a47b3ab44472616ef4ff7c837d6d7"
+    },
+    {
+      "path": "cudagraph/paired-03/pair1-baseline/config.yaml",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/pair1-baseline/config.yaml",
+      "bytes": 1305,
+      "sha256": "e73d1f43c1673bcc70333b7ab8e24b88f8e3d3eaa722661485f46d977c8430b8"
+    },
+    {
+      "path": "cudagraph/paired-03/pair1-baseline/graph-observation.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/pair1-baseline/graph-observation.json",
+      "bytes": 59103,
+      "sha256": "f01a6087f2c164ad18e1509dd0a877e81526fc8e01d8c51d3fcd141f92c05dea"
+    },
+    {
+      "path": "cudagraph/paired-03/pair1-baseline/launch.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/pair1-baseline/launch.json",
+      "bytes": 1608,
+      "sha256": "ac6e30040ecef05e437797c89833d90beda8e03fc0c7003572d343f3473a5203"
+    },
+    {
+      "path": "cudagraph/paired-03/pair1-baseline/layer_training.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/pair1-baseline/layer_training.py",
+      "bytes": 3749,
+      "sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+    },
+    {
+      "path": "cudagraph/paired-03/pair1-baseline/recording.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/pair1-baseline/recording.json",
+      "bytes": 13576,
+      "sha256": "a6b4e8eef5ea6f658293c39595b1848b6eb3fc6b222ca5d8d97e183e27c4eec7"
+    },
+    {
+      "path": "cudagraph/paired-03/pair1-candidate/config.yaml",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/pair1-candidate/config.yaml",
+      "bytes": 1306,
+      "sha256": "a721d9ed2106b68e0dc00404526d378cd1a664abe4a69aa599db676d7d1c1e9e"
+    },
+    {
+      "path": "cudagraph/paired-03/pair1-candidate/launch.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/pair1-candidate/launch.json",
+      "bytes": 1563,
+      "sha256": "fa235ef1ce9cd1acd6b35674d68cba380b6104fb47fb4bf35a89d0f6c1346c8d"
+    },
+    {
+      "path": "cudagraph/paired-03/pair1-candidate/layer_training.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/pair1-candidate/layer_training.py",
+      "bytes": 3749,
+      "sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+    },
+    {
+      "path": "cudagraph/paired-03/warmup-baseline/config.yaml",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/warmup-baseline/config.yaml",
+      "bytes": 1306,
+      "sha256": "4642f50188b3bf10a3eb48c370a978ddbad96a450568eed5c1898660f521d354"
+    },
+    {
+      "path": "cudagraph/paired-03/warmup-baseline/graph-observation.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/warmup-baseline/graph-observation.json",
+      "bytes": 59103,
+      "sha256": "9ddbe63662c8b58e5278100fad6de56ce9242b739b49bb33493adf077e27b3ee"
+    },
+    {
+      "path": "cudagraph/paired-03/warmup-baseline/launch.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/warmup-baseline/launch.json",
+      "bytes": 1611,
+      "sha256": "4e810aebfeb973d891bf35ea3c831f4e6d35d94418044731089ebfc74444e4a8"
+    },
+    {
+      "path": "cudagraph/paired-03/warmup-baseline/layer_training.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/warmup-baseline/layer_training.py",
+      "bytes": 3749,
+      "sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+    },
+    {
+      "path": "cudagraph/paired-03/warmup-baseline/recording.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/warmup-baseline/recording.json",
+      "bytes": 13594,
+      "sha256": "81cc361d2d9c923181a0533c370514fbf02787cc6a47c449db672e000e8fb4c1"
+    },
+    {
+      "path": "cudagraph/paired-03/warmup-candidate/config.yaml",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/warmup-candidate/config.yaml",
+      "bytes": 1307,
+      "sha256": "37c205f5a3edb5b7c436d134fd09451e20127d6162b5006d5ebb9b56e37d9b68"
+    },
+    {
+      "path": "cudagraph/paired-03/warmup-candidate/graph-observation.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/warmup-candidate/graph-observation.json",
+      "bytes": 60559,
+      "sha256": "9545b6fa37acf75eb74cacb09f1bb9499b3fc8f9afbef15971bb462cdd4a0b64"
+    },
+    {
+      "path": "cudagraph/paired-03/warmup-candidate/launch.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/warmup-candidate/launch.json",
+      "bytes": 1615,
+      "sha256": "b4ec361bdfcb777b41433586b05654e357fb7f7488a805d31fda5f69de7e1f37"
+    },
+    {
+      "path": "cudagraph/paired-03/warmup-candidate/layer_training.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/warmup-candidate/layer_training.py",
+      "bytes": 3749,
+      "sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+    },
+    {
+      "path": "cudagraph/paired-03/warmup-candidate/recording.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-03/warmup-candidate/recording.json",
+      "bytes": 13584,
+      "sha256": "ac44c2384a1ebe5ce5f35b5af4e94a53ee46abf6d652b4bc12dd0026858a220f"
     }
   ],
   "limitations": "Research artifacts include negative/incomplete experiments; none is an additional qualifying score. Rawtraces, modelweights, publicsourceclones and dependencies remain outsidegit; see recordedpaths/pins.",
   "next_local_experiments": [
-    "Resume full isolated graph three-pair queue into freshdirectory after allGPUjobs clear; paired01 interrupted by externalGPU memory use; paired02 interrupted by another externalGPU test; neither has a pairedscore.",
+    "Resume full isolated graph three-pair queue into freshdirectory after allGPUjobs clear; paired01/02/03 allinterrupted by externalGPU jobs; thirdattempt continuousmonitor detectedPID781028 before acceptingresults; nonehas a completedpairedscore.",
     "Run deterministicFA4 eagerA/eagerB/graph raw-gradient and optimizer lifecycle controls prepared by benchmark_rules.",
     "Run actual-gradient shadowoptimizer test to diagnose clipping trajectory norm spikes before anypromotion.",
     "Only after correctness and repeated gain consider productionintegration and a secondrepresentative shape. Officialbenchmark/manifest/writeup remain deferred."

@@ -1,0 +1,15 @@
+{
+  "scope": "Deterministic FA4 eager A/A and graph A/B lifecycle control; no tolerance relaxation.\nRandom weights, actual Qwen3-4B decoder geometry, B1/S4096, four AdamWBF16SR updates.\nAccumulation1 only; CPU preparation is available without initializing CUDA.\n",
+  "status": "failed_harness_or_runtime",
+  "source_sha256": "f43f53b8940b9a8c8b140b20ebdd9caa62449bf657dc658de05d68380a2a9d26",
+  "torch": "2.11.0+cu130",
+  "FA4_deterministic": true,
+  "steps": [],
+  "causal": {},
+  "precision": "BF16 real Liger/FA4; real named Halo AdamWBF16 stochastic rounding",
+  "acceptance": "Exact finite outputs/input/raw/clipped gradients/norm/weights/all optimizer state; A/A must pass first. No numerical tolerance.",
+  "limitations": "Random weights, one actual full-size decoder, accumulation1/noGC/noFSDP; no full-model quality or timing claim.",
+  "capture_seconds": 8.868189503904432,
+  "exception": "AssertionError: ",
+  "attention_calls": []
+}

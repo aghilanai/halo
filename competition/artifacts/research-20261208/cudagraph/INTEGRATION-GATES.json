@@ -2,9 +2,27 @@
   "status": "external_research_only",
   "purpose": "Reduce per-layer CUDA launch overhead while replaying unchanged BF16 operators.",
   "eligible_experiment": "Qwen3-4B-Instruct-2507, canonical full-length4096, batch1, oneGPU, noGC, noCache, accumulation1, dropout0, fixed parameter objects and storage",
-  "passed_so_far": ["100-step matching data/order/layout and stock loss checks", "36 captured layers each replayed100times", "4-step actual-layer causal isolation and finite gradients", "Source review confirms every actual tensor kwarg is passed as dynamic graph input"],
-  "pending": ["Uncontended three-pair timings; firstattempt interrupted by unrelated GPU memory reservation", "Deterministic attention eager/eager and eager/graph raw-gradient and optimizer-state controls", "Different sequence/batch shapes, memory limits and startup amortization", "In-flight forward/backward lifecycle, parameter/buffer mutation and training/eval policy", "Pinned x86B200 image capability check later when submission validation resumes"],
-  "must_not_silently_support": ["FSDP/EP/TP/CP/PP wrappers or sharded parameter storage", "Gradient accumulation with concurrent forward graphs", "Nontrivial masks or kwargs absent from adapter", "Dropout/RNG-changing modules without explicit graph-safe RNG validation", "Higher-order gradients", "Hooks or mutable buffers whose Python effects graph replay would omit"],
+  "passed_so_far": [
+    "100-step matching data/order/layout and stock loss checks",
+    "36 captured layers each replayed100times",
+    "4-step actual-layer causal isolation and finite gradients",
+    "Source review confirms every actual tensor kwarg is passed as dynamic graph input"
+  ],
+  "pending": [
+    "Uncontended three-pair timings; threeattempts interruptedby unrelatedGPUjobs.",
+    "Deterministic attention eager/eager and eager/graph raw-gradient and optimizer-state controls",
+    "Different sequence/batch shapes, memory limits and startup amortization",
+    "In-flight forward/backward lifecycle, parameter/buffer mutation and training/eval policy",
+    "Pinned x86B200 image capability check later when submission validation resumes"
+  ],
+  "must_not_silently_support": [
+    "FSDP/EP/TP/CP/PP wrappers or sharded parameter storage",
+    "Gradient accumulation with concurrent forward graphs",
+    "Nontrivial masks or kwargs absent from adapter",
+    "Dropout/RNG-changing modules without explicit graph-safe RNG validation",
+    "Higher-order gradients",
+    "Hooks or mutable buffers whose Python effects graph replay would omit"
+  ],
   "memory": "Independent private graph pools; allocated peak declined in screen but reserved memory increased41.16 to50.57GiB. Do not report allocated memory alone as overall memory win.",
   "baseline": "37fee13fca39a47b7ee4d3b357ec468f66b514ff; matching external wrapper baseline executes original layer without capture",
   "production_source_edits": false,

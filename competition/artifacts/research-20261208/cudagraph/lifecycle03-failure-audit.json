@@ -1,0 +1,23 @@
+{
+  "status": "instrumentation_failure_no_numerical_verdict",
+  "authorized_gpu_job_count": 1,
+  "exit_code": 1,
+  "preflight": {
+    "physical_gpu": 0,
+    "uuid": "GPU-d8b3a6f6-d7da-271e-fd3b-16407415bb64",
+    "memory_used_mib": 0,
+    "memory_free_mib": 188730,
+    "compute_apps_empty": true
+  },
+  "external_collision_observed": false,
+  "gpu0_empty_after_exit": true,
+  "source_sha256": "f43f53b8940b9a8c8b140b20ebdd9caa62449bf657dc658de05d68380a2a9d26",
+  "results_sha256": "2790972a2d34dfd6eff38e4c14ba41f548328215fc5d2afafac455240f15eaa3",
+  "diagnosis": "Graph capture completed, then strict coverage assertion failed because observer patched flash_attn.cute.interface exports only. Installed Transformers imports package-level flash_attn.cute exports; these retained original references. No comparison step executed.",
+  "exactness_verdict": "Not measured; neither pass nor numerical failure.",
+  "installed_source_pointer": "/usr/local/lib/python3.12/dist-packages/transformers/modeling_flash_attention_utils.py:206-207 (_lazy_imports); cached _flash_fn/_flash_varlen_fn at286-310.",
+  "future_fix": "New version only: observe package/interface/current HFcached callable aliases withidentity-preserving wrappers; testactualHF lazyimport route onCPU before anotherauthorizedGPUrun. No tolerancechange.",
+  "raw_results": "/root/halo-runs/research-20261208/cudagraph/lifecycle03-01/results.json",
+  "log": "/root/halo-runs/research-20261208/cudagraph/lifecycle03-01.log",
+  "no_additional_gpu_launch": true
+}
