@@ -1,0 +1,132 @@
+{
+  "scope": "Persistent packed parameters: exploratory upper bound, not current Halo layout.\nIncludes all activation padding/gathers and returns native packed weight/bias gradients.\nNo optimizer, sharding, checkpoint conversion, or routing/communication integration.\n",
+  "counts": [
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512
+  ],
+  "width": 2880,
+  "padded_intermediate": 2944,
+  "checks": {
+    "output": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dx": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dgate_weight": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dup_weight": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "ddown_weight": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dgate_bias": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dup_bias": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "ddown_bias": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    }
+  },
+  "exact": true,
+  "timings": {
+    "baseline": {
+      "cuda_ms": [
+        2.466207981109619,
+        2.4600958824157715,
+        2.454335927963257,
+        2.448767900466919,
+        2.4654080867767334,
+        2.4550719261169434,
+        2.4600319862365723,
+        2.4485440254211426,
+        2.456511974334717,
+        2.45961594581604
+      ],
+      "median_cuda_ms": 2.4580639600753784,
+      "peak_allocated": 4848835072
+    },
+    "native_packed": {
+      "cuda_ms": [
+        2.8762240409851074,
+        2.865920066833496,
+        2.8732800483703613,
+        2.879296064376831,
+        2.8923521041870117,
+        2.8989760875701904,
+        2.892064094543457,
+        2.893120050430298,
+        2.8938241004943848,
+        2.8807361125946045
+      ],
+      "median_cuda_ms": 2.8864001035690308,
+      "peak_allocated": 5447207424
+    }
+  }
+}

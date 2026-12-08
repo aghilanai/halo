@@ -1,0 +1,28 @@
+{
+  "preflight": {
+    "machine": "x86_64",
+    "python": "3.12.3",
+    "torch": "2.11.0+cu130",
+    "cuda_build": "13.0",
+    "packages": {
+      "transformers": "5.24.1",
+      "flash-attn-4": "4.0.0b37",
+      "liger-kernel": "0.8.4",
+      "triton": "3.6.0+git5d72932fc5.nv26.3",
+      "modal": "1.6.4"
+    },
+    "disk": {
+      "total": 409600000000,
+      "used": 0,
+      "free": 409600000000
+    },
+    "image_halo_path": "/workspace/halo/__init__.py"
+  },
+  "model": {
+    "snapshot": "/__modal/volumes/vo-E7JLLiIlPhZ3492JGA7vY8/hf/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee",
+    "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+    "files": 15,
+    "bytes": 27540151074,
+    "elapsed_s": 68.28147864341736
+  }
+}

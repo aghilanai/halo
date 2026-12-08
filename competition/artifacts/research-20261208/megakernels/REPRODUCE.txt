@@ -1,0 +1,24 @@
+All commands below are local diagnostic GPU1 jobs, not Modal/submission runs.
+Do not run concurrently with another owner of GPU1. Sources/dependencies already exist under this directory.
+
+Host shell:
+ROOT=/root/halo-runs/research-20261208/megakernels
+CODE=/root/repos/tax/halo-attention-padding
+
+Common container invocation prefix:
+docker run --rm --gpus all -v "$ROOT":/research -v "$CODE":/workspace:ro -e CUDA_VISIBLE_DEVICES=1 -e PYTHONDONTWRITEBYTECODE=1 --entrypoint timeout halo:arm64-blackwell-dev 300 python
+
+Append ONE command per new output path:
+/research/bench_rounded_glu.py --width 2880 --experts 32 --tokens-per-expert 512 --iterations 10 --output /research/ffn2880-repeat.json
+/research/bench_rounded_glu.py --width 2880 --counts-json /research/captured-b16-early-counts.json --iterations 10 --output /research/ffn-captured-repeat.json
+/research/bench_native_upper.py --output /research/native-upper-repeat.json
+/research/bench_qwen_native_v2.py --rows 4096 --output /research/qwen4096-v2-repeat.json
+/research/bench_qwen_native_v2.py --rows 16384 --output /research/qwen16384-v2-repeat.json
+/research/bench_rounded_glu.py --width 128 --counts-json /research/edge-counts.json --iterations 3 --output /research/edge-repeat.json
+/research/bench_rounded_glu.py --width 128 --counts-json /research/all-empty-counts.json --iterations 3 --output /research/all-empty-repeat.json
+
+profile_components.py and check_clamp_boundaries.py have fixed output filenames; preserve their old outputs before any rerun.
+Source bootstrap imports only external deps and pinned public frontend; Halo is mounted read-only.
+
+Timing qualification:
+Single warmed trial per shape,10 event-timed iterations for principal cases; not interleaved SFT timing. Other parent-owned GPUs were permitted to run unrelated jobs, so whole-system/thermal isolation is not claimed. Large regressions reject these current prototypes; small differences should not be promoted. Native upper bounds omit production FSDP/optimizer/checkpoint integration and therefore are not eligible paths. FullFFN timers include CPU launch gaps between event markers and all listed tensor conversions. Profiling is a separate diagnostic run.

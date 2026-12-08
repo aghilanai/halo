@@ -1,0 +1,6 @@
+{
+  "upstream_commit": "e11bc99321d0dda29e37e3b35385912c2e58f755",
+  "source_sha256": "4df66dc1f5239ed2da6df45e5081ef990861c7c8c757467fe1b0275dee7dfd80",
+  "draft_sha256": "4d863a5fe927425dec5ef94ed71aaf5e4359a66775db97df9ac1a3bc8e76a24b",
+  "scope": "Only alpha=1/prob=1; adds two BF16 round trips. Activation fastmath remains upstream; numerical parity unproven."
+}

@@ -1,0 +1,25 @@
+{
+  "prepare_command": [
+    "python",
+    "-B",
+    "/submission/official_prepare.py",
+    "prepare",
+    "--checkout",
+    "/submission/official-base",
+    "--root",
+    "/submission/official-reference",
+    "--all-lengths",
+    "--timeout",
+    "6400"
+  ],
+  "base": "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+  "head": "d1099a05fbbdb2fff704645a3eeed76978b12589",
+  "rows": [
+    "gpt-oss-20b-sft-par-ep1",
+    "gpt-oss-20b-sft-ep2"
+  ],
+  "repeats": 3,
+  "complete_sweeps_intended": true,
+  "hard_user_cap_usd": 200,
+  "no_automatic_retry": true
+}

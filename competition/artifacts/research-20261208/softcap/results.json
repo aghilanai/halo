@@ -1,0 +1,59 @@
+{
+  "gpu": "NVIDIA GB200",
+  "torch": "2.11.0+cu130",
+  "time": 1796715136.555912,
+  "scope": "isolated softcap forward+backward; not model training",
+  "records": [
+    {
+      "elements": 17,
+      "forward_equal": true,
+      "backward_equal": true,
+      "forward_mismatches": 0,
+      "backward_mismatches": 0,
+      "forward_max_abs": 0.0,
+      "backward_max_abs": 0.0
+    },
+    {
+      "elements": 262144,
+      "forward_equal": true,
+      "backward_equal": true,
+      "forward_mismatches": 0,
+      "backward_mismatches": 0,
+      "forward_max_abs": 0.0,
+      "backward_max_abs": 0.0,
+      "eager_ms": 0.1823273459976574,
+      "fused_ms": 0.18421208250147253,
+      "speedup": 0.9897686596979867,
+      "fused_logical_bytes": 3145728,
+      "fused_logical_TB_s": 0.01707666488149524
+    },
+    {
+      "elements": 268435456,
+      "forward_equal": true,
+      "backward_equal": true,
+      "forward_mismatches": 0,
+      "backward_mismatches": 0,
+      "forward_max_abs": 0.0,
+      "backward_max_abs": 0.0,
+      "eager_ms": 1.0328366782214191,
+      "fused_ms": 0.47905509434941645,
+      "speedup": 2.1559872557540984,
+      "fused_logical_bytes": 3221225472,
+      "fused_logical_TB_s": 6.7241231958395185
+    },
+    {
+      "elements": 1073741824,
+      "forward_equal": true,
+      "backward_equal": true,
+      "forward_mismatches": 0,
+      "backward_mismatches": 0,
+      "forward_max_abs": 0.0,
+      "backward_max_abs": 0.0,
+      "eager_ms": 4.073515305916469,
+      "fused_ms": 1.8758735459985085,
+      "speedup": 2.171529799866215,
+      "fused_logical_bytes": 12884901888,
+      "fused_logical_TB_s": 6.868747584550801
+    }
+  ]
+}

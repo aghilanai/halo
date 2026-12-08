@@ -1,0 +1,5 @@
+{
+  "weight_bias_pack_ms": 2.325811195373535,
+  "input_padding_ms": 0.1548527956008911,
+  "fused_kernel_ms": 0.3780208110809326
+}

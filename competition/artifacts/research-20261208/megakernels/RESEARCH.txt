@@ -1,0 +1,40 @@
+MoE megakernel investigation, 2026-12-08
+
+Conclusion: no tested drop-in winning GPT-OSS megakernel. A narrow cuDNN fused gate/up GEMM prototype is numerically exact after preserving two BF16 rounding boundaries, but its complete expert FFN forward/backward is slower, including a persistent packed-parameter upper bound. Qwen-shaped ordinary SiLU also needs its separate Liger SiLU-rounding boundary; the corrected native-packed prototype is exact but slower. These are local GB200 measurements, not B200 submission results. No Halo source, checkpoint, or reference-kit changes were made.
+
+Primary-source verification and ranking
+
+1. cuDNN Frontend grouped BF16 GEMM+GLU/dGLU/Wgrad: most practical small experiment, implemented here. Pinned source e11bc99321d0dda29e37e3b35385912c2e58f755 (2026-12-07). Apache-2.0 kernel files; supporting FROST utilities include MIT headers. The mode named geglu is GPT-OSS's alpha1.702, +1 up offset and gate-max7/up[-7,7] function. Bias is supported. Direct upstream fusion uses FP32 accumulators for bias/activation, unlike Halo's GEMM-to-BF16 then BF16 bias-add round trips. Our external kernel adds those two round trips, with alpha=prob=1. Backward deliberately retains unchanged Halo GLU, grouped dX/dW and atomic-free bias reduction; this is not a fused backward or communication megakernel.
+   API/source:
+   https://github.com/NVIDIA/cudnn-frontend/blob/e11bc99321d0dda29e37e3b35385912c2e58f755/python/cudnn/gemm/cutedsl/grouped/glu/_bf16_api.py
+   https://github.com/NVIDIA/cudnn-frontend/blob/e11bc99321d0dda29e37e3b35385912c2e58f755/python/cudnn/gemm/cutedsl/grouped/glu/moe_grouped_gemm_glu_bias.py
+   https://github.com/NVIDIA/cudnn-frontend/blob/e11bc99321d0dda29e37e3b35385912c2e58f755/python/cudnn/gemm/cutedsl/grouped/dglu/_bf16_api.py
+   NVIDIA's advertised full-stack gains are not Halo measurements and include other execution changes:
+   https://developer.nvidia.com/blog/boosting-moe-training-throughput-with-advanced-fusion-kernels/
+
+2. cuDNN CuTeMoK: actual BF16/MXFP8 forward and backward, routed-only mode available. SM100/B200 supported within one symmetric-memory/NVLink domain, but public EP group sizes are 1,4,8,16,32,64 (not2). H/I require multiples128; GPT-OSS2880 fails. The public clamped activation is ordinary SiLU*up, not GPT-OSS alpha/+1, and there is no expert-bias argument. Both passes still have auxiliary launches around the persistent executor. Porting GPT-OSS requires padding, activation/bias forward and gradients, output cropping, and workspace/optimizer integration; not a small guard extension. MXFP8 is a different numerical recipe needing its own quality test.
+   https://docs.nvidia.com/cudnn/latest/operations/MoeGroupedMatmul/cutemok
+   https://github.com/NVIDIA/cudnn-frontend/blob/e11bc99321d0dda29e37e3b35385912c2e58f755/python/cudnn/moe_ep/_cutemok/functional.py
+   Port provenance: Cursor commit22fc95ae6e331a738c4a58a227a8b03cac586e12, Apache2, QuACK0.5.0 helpers; no ThunderKittens source in this port.
+   https://github.com/NVIDIA/cudnn-frontend/blob/e11bc99321d0dda29e37e3b35385912c2e58f755/python/cudnn/moe_ep/_cutemok/UPSTREAM.md
+
+3. Cursor Mixture-of-Kittens: cloned f3a8bd2432457c5a2a2ea13915f0dcd0224581e4, Apache2. Real BF16 and MXFP8 training backward with dX/dW/router gradients. CUDA13, Python3.12, Torch2.10+, SM100 build supported (defaultSM103). Current main API requires shared-expert weights; GPT-OSS has no shared expert. H/I multiple256 and token count>=512/multiple256 also exclude nativeGPT-OSS2880 and arbitrary compacted row counts. Shared dummy work and padding would change cost; cannot claim advertised NVL72 gains transfer to this model/node. Not compiled here.
+   https://github.com/cursor/mixture-of-kittens/tree/f3a8bd2432457c5a2a2ea13915f0dcd0224581e4
+   https://github.com/cursor/mixture-of-kittens/blob/f3a8bd2432457c5a2a2ea13915f0dcd0224581e4/mok/ops.py
+   MCore roadmap (contains WIP support; not equivalent to released main):
+   https://github.com/NVIDIA/Megatron-LM/issues/8427
+
+4. MegaFlux: paper verifies8B200 forward/backward work and a separateBF16 variant. Main evaluation uses MXFP4 weights/MXFP8 activations forward and MXFP8 backward, FP32 accumulation/BF16 outputs. It extends TensorRT-LLM's public forward and introduces backward, so the attachment conflates distinct implementations. Reported1.45x/1.28x geometric means are against its fixed-placement executor, not Halo. End-to-end demonstration is DeepSeek-V4-Pro vLLM prefill. Project/paper link no implementation repository; searches found no authoritative public code/license. Therefore not a runnable or redistributable candidate yet. Paper license is not a code license.
+   https://arxiv.org/html/2610.00671v1
+   https://mast.stanford.edu/pubs/megaflux/
+
+Target model contract
+Pinned GPT-OSS20B: H2880,I2880,E32,topk4,24layers,V201088,Qheads64,KVheads8,head64; no shared expert. Expert gate/up/down each have bias. We retain the three effective projections, true expert row counts and unchanged backward. Local captured skew metadata: step-profile-9631/cases/expert-b16-early.json, rank0 layer0 step10,49696 rows; values replayed synthetically. No model weights or activation values were captured. Profiling here is diagnostic, not an end-to-end throughput claim.
+
+Compatibility/dependency limit
+Original halo:arm64-blackwell-dev: Torch2.11.0+cu130, cuDNN Frontend1.18.0, CutlassDSL4.6.2. Research target deps/: DSL4.8.0 cu13, FE1.34 extension, pinned frontend Python source overlay (source reports1.35dev). The wheel lacked _device.py, so bootstrap.py explicitly loads pinned source plus the wheel extension. Loaded native compiler path is recorded in loaded-dependencies.txt. No installed image packages were changed. Current grouped source imports newer experimental/streaming utilities; it is not submission-compatible. A minimal4.6 backport would need a nonstreaming helper/scheduler subset plus fresh GPU validation. Since complete measured paths lose, we did not undertake that backport.
+
+Prototype scope and limitations
+bench_rounded_glu.py charges per-call gate/up parameter packing, input expert padding to256, saved-activation conversion, output gather, and all backward/down-projection costs. Baseline is current Halo fused bias+GLU and native grouped_mm. Native upper bound pre-packs parameters once, returns native packed parameter gradients, retains two separately rounded dX GEMMs, and includes activation conversion costs. GPT native layout requires I2944 zero padding and an explicitly modified experimental API admission for geglu; optimizer/FSDP/export/resume support is absent. Qwen native upper bound uses naturally supported H2560/I9728 and E1, ordinarySiLU. Its v2 adds Liger's SiLU-to-BF16 boundary before multiplication. No threshold was relaxed; successful reports compare exact tensors. A few synthetic shapes/gradients do not establish all-input equivalence or training convergence.
+
+The next integration gate would require a genuine full-FFN win including packing/optimizer representation costs, unchanged frozen numerical gates (empty/skew/clamps/dX/dW/dbias/router), real model fullGC/noGC auxiliary-gradient coverage, FSDP/optimizer/save-resume/export, then interleaved model timing. Current measured regressions do not warrant that work. CUDA CPU/GPU trace components.trace.json confirms direct-copy kernels dominate the per-call packed version; removing that cost alone is insufficient.

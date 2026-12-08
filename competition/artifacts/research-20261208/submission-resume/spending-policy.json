@@ -1,0 +1,17 @@
+{
+  "purpose": "Halo submission validation only; no optimization experiments on Modal",
+  "user_cap_usd": 600,
+  "operating_cap_usd": 550,
+  "reserve_usd": 50,
+  "environment": "halo-submission-20261208",
+  "environment_budget_api": "Not enabled for this workspace; enforced locally by reservation ledger and remote job timeouts instead",
+  "pricing_usd_per_second": {
+    "B200": 0.002081,
+    "cpu_physical_core": 1.31e-05,
+    "memory_gib": 2.22e-06
+  },
+  "region_override": false,
+  "concurrency": 1,
+  "automatic_retries": 0,
+  "rule": "Reserve worst-case resource cost before each launch; cumulative reservations plus storage/network reserve must remain below 200. CPU and memory hard limits; no region multiplier; terminate/retrieve/delete task resources at completion. Actual billing queried between phases."
+}

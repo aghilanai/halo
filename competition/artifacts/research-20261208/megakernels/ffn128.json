@@ -1,0 +1,91 @@
+{
+  "scope": "Full expert FFN forward/backward; no routing/communication/optimizer. Per-call weight+bias packing, activation padding/copy and output gather included. Stock Halo backward/down projection. Research dependencies not submission compatible.",
+  "counts": [
+    256,
+    256
+  ],
+  "width": 128,
+  "checks": {
+    "output": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dx": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dgate_weight": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dup_weight": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "ddown_weight": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dgate_bias": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dup_bias": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "ddown_bias": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    }
+  },
+  "exact": true,
+  "timings": {
+    "baseline": {
+      "cuda_ms": [
+        1.3285759687423706,
+        1.2960319519042969,
+        1.2711039781570435,
+        1.2659519910812378,
+        1.2486079931259155
+      ],
+      "median_cuda_ms": 1.2711039781570435,
+      "peak_allocated": 10596352
+    },
+    "candidate": {
+      "cuda_ms": [
+        1.3167040348052979,
+        1.3229440450668335,
+        1.2828480005264282,
+        1.3193279504776,
+        1.30022394657135
+      ],
+      "median_cuda_ms": 1.3167040348052979,
+      "peak_allocated": 11055616
+    }
+  }
+}

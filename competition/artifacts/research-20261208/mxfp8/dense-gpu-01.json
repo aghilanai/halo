@@ -1,0 +1,706 @@
+{
+  "status": "completed",
+  "cases": [
+    {
+      "m": 2048,
+      "k": 2560,
+      "n": 151936,
+      "forward_flops": 1593164431360,
+      "forward_backward_flops": 4779493294080,
+      "bf16_three_gemm_minimum_logical_bytes": 4232183808,
+      "traffic_note": "Logical lower bound only; no measured DRAM/L2 or roofline attainment",
+      "recipes": {
+        "full_mx": {
+          "vs_bf16": {
+            "forward": {
+              "relative_l2": 0.037760725180669134,
+              "max_abs": 0.068359375,
+              "nonfinite_pairs": 0,
+              "reference_l2": 5289.860931979923
+            },
+            "dgrad": {
+              "relative_l2": 0.03764314761551666,
+              "max_abs": 1.6927719116210938e-05,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.17629116723376165
+            },
+            "wgrad": {
+              "relative_l2": 0.03768432238219055,
+              "max_abs": 3.0517578125e-05,
+              "nonfinite_pairs": 0,
+              "reference_l2": 2.6765803971029056
+            }
+          }
+        },
+        "hp_dw": {
+          "vs_bf16": {
+            "forward": {
+              "relative_l2": 0.037760725180669134,
+              "max_abs": 0.068359375,
+              "nonfinite_pairs": 0,
+              "reference_l2": 5289.860931979923
+            },
+            "dgrad": {
+              "relative_l2": 0.03764314761551666,
+              "max_abs": 1.6927719116210938e-05,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.17629116723376165
+            },
+            "wgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 2.6765803971029056
+            }
+          }
+        },
+        "forward_only": {
+          "vs_bf16": {
+            "forward": {
+              "relative_l2": 0.037760725180669134,
+              "max_abs": 0.068359375,
+              "nonfinite_pairs": 0,
+              "reference_l2": 5289.860931979923
+            },
+            "dgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.17629116723376165
+            },
+            "wgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 2.6765803971029056
+            }
+          }
+        }
+      },
+      "timing_samples": {
+        "bf16": [
+          {
+            "event_ms": 2.7670400142669678,
+            "wall_ms": 2.8318893164396286
+          },
+          {
+            "event_ms": 2.77839994430542,
+            "wall_ms": 2.813008613884449
+          },
+          {
+            "event_ms": 2.7758400440216064,
+            "wall_ms": 2.8064176440238953
+          },
+          {
+            "event_ms": 3.0312321186065674,
+            "wall_ms": 3.0616512522101402
+          },
+          {
+            "event_ms": 3.0455360412597656,
+            "wall_ms": 3.077074885368347
+          },
+          {
+            "event_ms": 3.0423998832702637,
+            "wall_ms": 3.0719232745468616
+          }
+        ],
+        "full_mx": [
+          {
+            "event_ms": 2.8486080169677734,
+            "wall_ms": 2.8804978355765343
+          },
+          {
+            "event_ms": 2.831808090209961,
+            "wall_ms": 2.863920759409666
+          },
+          {
+            "event_ms": 2.8239359855651855,
+            "wall_ms": 2.8550573624670506
+          },
+          {
+            "event_ms": 3.159424066543579,
+            "wall_ms": 3.192082978785038
+          },
+          {
+            "event_ms": 3.1548800468444824,
+            "wall_ms": 3.184947185218334
+          },
+          {
+            "event_ms": 3.134176015853882,
+            "wall_ms": 3.169138915836811
+          }
+        ],
+        "hp_dw": [
+          {
+            "event_ms": 3.003999948501587,
+            "wall_ms": 3.0343541875481606
+          },
+          {
+            "event_ms": 3.0073280334472656,
+            "wall_ms": 3.0376827344298363
+          },
+          {
+            "event_ms": 2.9947519302368164,
+            "wall_ms": 3.023283090442419
+          },
+          {
+            "event_ms": 3.308255910873413,
+            "wall_ms": 3.338421229273081
+          },
+          {
+            "event_ms": 3.3165440559387207,
+            "wall_ms": 3.3470611087977886
+          },
+          {
+            "event_ms": 3.293760061264038,
+            "wall_ms": 3.323699813336134
+          }
+        ],
+        "forward_only": [
+          {
+            "event_ms": 2.869760036468506,
+            "wall_ms": 2.902545966207981
+          },
+          {
+            "event_ms": 2.882240056991577,
+            "wall_ms": 2.912689931690693
+          },
+          {
+            "event_ms": 3.142400026321411,
+            "wall_ms": 3.1732027418911457
+          },
+          {
+            "event_ms": 3.1131200790405273,
+            "wall_ms": 3.144819289445877
+          },
+          {
+            "event_ms": 3.143968105316162,
+            "wall_ms": 3.1728832982480526
+          },
+          {
+            "event_ms": 3.125119924545288,
+            "wall_ms": 3.1540999189019203
+          }
+        ]
+      },
+      "order": [
+        [
+          "bf16",
+          "full_mx",
+          "hp_dw",
+          "forward_only"
+        ],
+        [
+          "forward_only",
+          "hp_dw",
+          "full_mx",
+          "bf16"
+        ],
+        [
+          "bf16",
+          "full_mx",
+          "hp_dw",
+          "forward_only"
+        ],
+        [
+          "forward_only",
+          "hp_dw",
+          "full_mx",
+          "bf16"
+        ],
+        [
+          "bf16",
+          "full_mx",
+          "hp_dw",
+          "forward_only"
+        ],
+        [
+          "forward_only",
+          "hp_dw",
+          "full_mx",
+          "bf16"
+        ]
+      ],
+      "median_event_ms": {
+        "bf16": 2.9048160314559937,
+        "full_mx": 2.9913920164108276,
+        "hp_dw": 3.150544047355652,
+        "forward_only": 3.1191200017929077
+      },
+      "timing_note": "Alternating forward/reverse recipe order, synchronized API window; submission gaps included. CPU contention possible; GPU0 has another independent experiment."
+    },
+    {
+      "m": 8192,
+      "k": 2560,
+      "n": 151936,
+      "forward_flops": 6372657725440,
+      "forward_backward_flops": 19117973176320,
+      "bf16_three_gemm_minimum_logical_bytes": 9927524352,
+      "traffic_note": "Logical lower bound only; no measured DRAM/L2 or roofline attainment",
+      "recipes": {
+        "full_mx": {
+          "vs_bf16": {
+            "forward": {
+              "relative_l2": 0.03776672395684366,
+              "max_abs": 0.072265625,
+              "nonfinite_pairs": 0,
+              "reference_l2": 10582.384864569753
+            },
+            "dgrad": {
+              "relative_l2": 0.03761267228896507,
+              "max_abs": 1.6227364540100098e-05,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.35280410018328345
+            },
+            "wgrad": {
+              "relative_l2": 0.037687770980911466,
+              "max_abs": 6.198883056640625e-05,
+              "nonfinite_pairs": 0,
+              "reference_l2": 5.354421094373398
+            }
+          }
+        },
+        "hp_dw": {
+          "vs_bf16": {
+            "forward": {
+              "relative_l2": 0.03776672395684366,
+              "max_abs": 0.072265625,
+              "nonfinite_pairs": 0,
+              "reference_l2": 10582.384864569753
+            },
+            "dgrad": {
+              "relative_l2": 0.03761267228896507,
+              "max_abs": 1.6227364540100098e-05,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.35280410018328345
+            },
+            "wgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 5.354421094373398
+            }
+          }
+        },
+        "forward_only": {
+          "vs_bf16": {
+            "forward": {
+              "relative_l2": 0.03776672395684366,
+              "max_abs": 0.072265625,
+              "nonfinite_pairs": 0,
+              "reference_l2": 10582.384864569753
+            },
+            "dgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.35280410018328345
+            },
+            "wgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 5.354421094373398
+            }
+          }
+        }
+      },
+      "timing_samples": {
+        "bf16": [
+          {
+            "event_ms": 13.491744041442871,
+            "wall_ms": 13.553617987781763
+          },
+          {
+            "event_ms": 12.752351760864258,
+            "wall_ms": 12.78391806408763
+          },
+          {
+            "event_ms": 12.319840431213379,
+            "wall_ms": 12.350666802376509
+          },
+          {
+            "event_ms": 12.745311737060547,
+            "wall_ms": 12.776494026184082
+          },
+          {
+            "event_ms": 12.737567901611328,
+            "wall_ms": 12.767053674906492
+          },
+          {
+            "event_ms": 13.350687980651855,
+            "wall_ms": 13.38257733732462
+          }
+        ],
+        "full_mx": [
+          {
+            "event_ms": 10.374079704284668,
+            "wall_ms": 10.407552123069763
+          },
+          {
+            "event_ms": 9.919743537902832,
+            "wall_ms": 9.95017308741808
+          },
+          {
+            "event_ms": 9.583840370178223,
+            "wall_ms": 9.614330716431141
+          },
+          {
+            "event_ms": 10.101984024047852,
+            "wall_ms": 10.132158175110817
+          },
+          {
+            "event_ms": 10.2706880569458,
+            "wall_ms": 10.301182977855206
+          },
+          {
+            "event_ms": 10.2510404586792,
+            "wall_ms": 10.28671907261014
+          }
+        ],
+        "hp_dw": [
+          {
+            "event_ms": 11.229248046875,
+            "wall_ms": 11.262981221079826
+          },
+          {
+            "event_ms": 10.714400291442871,
+            "wall_ms": 10.745057836174965
+          },
+          {
+            "event_ms": 10.880064010620117,
+            "wall_ms": 10.911618825048208
+          },
+          {
+            "event_ms": 10.842944145202637,
+            "wall_ms": 10.873090010136366
+          },
+          {
+            "event_ms": 10.799839973449707,
+            "wall_ms": 10.832482948899269
+          },
+          {
+            "event_ms": 10.693920135498047,
+            "wall_ms": 10.733761824667454
+          }
+        ],
+        "forward_only": [
+          {
+            "event_ms": 11.942943572998047,
+            "wall_ms": 11.975497007369995
+          },
+          {
+            "event_ms": 11.53593635559082,
+            "wall_ms": 11.567879002541304
+          },
+          {
+            "event_ms": 11.587264060974121,
+            "wall_ms": 11.615782976150513
+          },
+          {
+            "event_ms": 11.404735565185547,
+            "wall_ms": 11.43446983769536
+          },
+          {
+            "event_ms": 11.361344337463379,
+            "wall_ms": 11.397028807550669
+          },
+          {
+            "event_ms": 11.33779239654541,
+            "wall_ms": 11.374310124665499
+          }
+        ]
+      },
+      "order": [
+        [
+          "bf16",
+          "full_mx",
+          "hp_dw",
+          "forward_only"
+        ],
+        [
+          "forward_only",
+          "hp_dw",
+          "full_mx",
+          "bf16"
+        ],
+        [
+          "bf16",
+          "full_mx",
+          "hp_dw",
+          "forward_only"
+        ],
+        [
+          "forward_only",
+          "hp_dw",
+          "full_mx",
+          "bf16"
+        ],
+        [
+          "bf16",
+          "full_mx",
+          "hp_dw",
+          "forward_only"
+        ],
+        [
+          "forward_only",
+          "hp_dw",
+          "full_mx",
+          "bf16"
+        ]
+      ],
+      "median_event_ms": {
+        "bf16": 12.748831748962402,
+        "full_mx": 10.176512241363525,
+        "hp_dw": 10.821392059326172,
+        "forward_only": 11.470335960388184
+      },
+      "timing_note": "Alternating forward/reverse recipe order, synchronized API window; submission gaps included. CPU contention possible; GPU0 has another independent experiment."
+    },
+    {
+      "m": 16384,
+      "k": 2560,
+      "n": 9728,
+      "forward_flops": 816043786240,
+      "forward_backward_flops": 2448131358720,
+      "bf16_three_gemm_minimum_logical_bytes": 1357381632,
+      "traffic_note": "Logical lower bound only; no measured DRAM/L2 or roofline attainment",
+      "recipes": {
+        "full_mx": {
+          "vs_bf16": {
+            "forward": {
+              "relative_l2": 0.0377633902064822,
+              "max_abs": 0.06640625,
+              "nonfinite_pairs": 0,
+              "reference_l2": 3786.7966271391574
+            },
+            "dgrad": {
+              "relative_l2": 0.037599660889650985,
+              "max_abs": 4.5299530029296875e-06,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.1262279991221586
+            },
+            "wgrad": {
+              "relative_l2": 0.03768101962788686,
+              "max_abs": 8.0108642578125e-05,
+              "nonfinite_pairs": 0,
+              "reference_l2": 1.9168405808106495
+            }
+          }
+        },
+        "hp_dw": {
+          "vs_bf16": {
+            "forward": {
+              "relative_l2": 0.0377633902064822,
+              "max_abs": 0.06640625,
+              "nonfinite_pairs": 0,
+              "reference_l2": 3786.7966271391574
+            },
+            "dgrad": {
+              "relative_l2": 0.037599660889650985,
+              "max_abs": 4.5299530029296875e-06,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.1262279991221586
+            },
+            "wgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 1.9168405808106495
+            }
+          }
+        },
+        "forward_only": {
+          "vs_bf16": {
+            "forward": {
+              "relative_l2": 0.0377633902064822,
+              "max_abs": 0.06640625,
+              "nonfinite_pairs": 0,
+              "reference_l2": 3786.7966271391574
+            },
+            "dgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.1262279991221586
+            },
+            "wgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 1.9168405808106495
+            }
+          }
+        }
+      },
+      "timing_samples": {
+        "bf16": [
+          {
+            "event_ms": 1.4643839597702026,
+            "wall_ms": 1.5178332105278969
+          },
+          {
+            "event_ms": 1.4618560075759888,
+            "wall_ms": 1.491656992584467
+          },
+          {
+            "event_ms": 1.4143040180206299,
+            "wall_ms": 1.4432412572205067
+          },
+          {
+            "event_ms": 1.4127360582351685,
+            "wall_ms": 1.4433367177844048
+          },
+          {
+            "event_ms": 1.4120639562606812,
+            "wall_ms": 1.440937165170908
+          },
+          {
+            "event_ms": 1.446112036705017,
+            "wall_ms": 1.4773206785321236
+          }
+        ],
+        "full_mx": [
+          {
+            "event_ms": 1.6299200057983398,
+            "wall_ms": 1.660298090428114
+          },
+          {
+            "event_ms": 1.6240960359573364,
+            "wall_ms": 1.6537378542125225
+          },
+          {
+            "event_ms": 1.6064000129699707,
+            "wall_ms": 1.6354341059923172
+          },
+          {
+            "event_ms": 1.5986239910125732,
+            "wall_ms": 1.6272100619971752
+          },
+          {
+            "event_ms": 1.6184959411621094,
+            "wall_ms": 1.648810226470232
+          },
+          {
+            "event_ms": 1.5923839807510376,
+            "wall_ms": 1.6220258548855782
+          }
+        ],
+        "hp_dw": [
+          {
+            "event_ms": 1.6900479793548584,
+            "wall_ms": 1.7206189222633839
+          },
+          {
+            "event_ms": 1.688704013824463,
+            "wall_ms": 1.7210980877280235
+          },
+          {
+            "event_ms": 1.65939199924469,
+            "wall_ms": 1.6887467354536057
+          },
+          {
+            "event_ms": 1.665120005607605,
+            "wall_ms": 1.6973861493170261
+          },
+          {
+            "event_ms": 1.651520013809204,
+            "wall_ms": 1.6781222075223923
+          },
+          {
+            "event_ms": 1.664512038230896,
+            "wall_ms": 1.6973218880593777
+          }
+        ],
+        "forward_only": [
+          {
+            "event_ms": 1.6414079666137695,
+            "wall_ms": 1.6725542955100536
+          },
+          {
+            "event_ms": 1.6673280000686646,
+            "wall_ms": 1.6962988302111626
+          },
+          {
+            "event_ms": 1.6256959438323975,
+            "wall_ms": 1.6546021215617657
+          },
+          {
+            "event_ms": 1.614527940750122,
+            "wall_ms": 1.64385000243783
+          },
+          {
+            "event_ms": 1.6129599809646606,
+            "wall_ms": 1.6410346142947674
+          },
+          {
+            "event_ms": 1.6522879600524902,
+            "wall_ms": 1.6838819719851017
+          }
+        ]
+      },
+      "order": [
+        [
+          "bf16",
+          "full_mx",
+          "hp_dw",
+          "forward_only"
+        ],
+        [
+          "forward_only",
+          "hp_dw",
+          "full_mx",
+          "bf16"
+        ],
+        [
+          "bf16",
+          "full_mx",
+          "hp_dw",
+          "forward_only"
+        ],
+        [
+          "forward_only",
+          "hp_dw",
+          "full_mx",
+          "bf16"
+        ],
+        [
+          "bf16",
+          "full_mx",
+          "hp_dw",
+          "forward_only"
+        ],
+        [
+          "forward_only",
+          "hp_dw",
+          "full_mx",
+          "bf16"
+        ]
+      ],
+      "median_event_ms": {
+        "bf16": 1.4302080273628235,
+        "full_mx": 1.61244797706604,
+        "hp_dw": 1.6648160219192505,
+        "forward_only": 1.6335519552230835
+      },
+      "timing_note": "Alternating forward/reverse recipe order, synchronized API window; submission gaps included. CPU contention possible; GPU0 has another independent experiment."
+    }
+  ],
+  "recipe": "E4M3/RCEIL/block32/BF16 masters and outputs",
+  "scope": "Synthetic dense projection, includes casts/layout/all backward; not full-model loss parity",
+  "license": "Imports installed TorchAO BSD-3-Clause; no vendored implementation changes",
+  "source_sha256": {
+    "/runs/research-20261208/mxfp8/dense_probe.py": "69306a21da2fa14555a1d87ed10464ea5a005ad0696c7995f079b4d4a7ea2500",
+    "/usr/local/lib/python3.12/dist-packages/torchao/prototype/mx_formats/mx_linear.py": "337f229332bb44ac125c8e5adc9f3dc95fd8a84c05ecd44bae129e853fae21a5",
+    "/usr/local/lib/python3.12/dist-packages/torchao/prototype/mx_formats/mx_tensor.py": "bf9d70d5be9bf00a4f963ce225d53462cfb71cdc99f12aa5823cf89016c9ad64",
+    "/usr/local/lib/python3.12/dist-packages/torchao/prototype/mx_formats/utils.py": "41ecbdb1b62595f8354d4ed430ce5321bac8778cd5963004c9352c4162273efe"
+  },
+  "torch": "2.11.0+cu130",
+  "torchao": "0.17.0+gitd9881220",
+  "cuda_visible_devices": "2",
+  "gpu": "NVIDIA GB200",
+  "capability": [
+    10,
+    0
+  ]
+}

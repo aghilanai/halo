@@ -1,0 +1,89 @@
+{
+  "scope": "Full expert FFN forward/backward; no routing/communication/optimizer. Per-call weight+bias packing, activation padding/copy and output gather included. Stock Halo backward/down projection. Research dependencies not submission compatible.",
+  "counts": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "width": 128,
+  "checks": {
+    "output": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dx": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dgate_weight": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dup_weight": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "ddown_weight": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dgate_bias": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dup_bias": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "ddown_bias": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    }
+  },
+  "exact": true,
+  "timings": {
+    "baseline": {
+      "cuda_ms": [
+        0.9231680035591125,
+        0.8874239921569824,
+        0.8622400164604187
+      ],
+      "median_cuda_ms": 0.8874239921569824,
+      "peak_allocated": 1611776
+    },
+    "candidate": {
+      "cuda_ms": [
+        0.667743980884552,
+        0.6822080016136169,
+        0.6410880088806152
+      ],
+      "median_cuda_ms": 0.667743980884552,
+      "peak_allocated": 1609728
+    }
+  }
+}

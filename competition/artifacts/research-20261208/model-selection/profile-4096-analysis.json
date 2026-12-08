@@ -1,0 +1,281 @@
+{
+  "trace": "/root/halo-runs/research-20261208/model-selection/profile-4096-02/trace/trace-cycle1-rank00.trace.json.gz",
+  "profile_steps": [
+    "ProfilerStep#6",
+    "ProfilerStep#7",
+    "ProfilerStep#8",
+    "ProfilerStep#8",
+    "ProfilerStep#7",
+    "ProfilerStep#6"
+  ],
+  "normalization_steps": 3,
+  "timing_claim": false,
+  "caveat": "Kernel sums overlap and are not additive wall-time shares; profiling and concurrent GPU activity exclude publication throughput claims. Category names do not prove bottlenecks.",
+  "kernel_sum_ms_per_step": 117.27921099999999,
+  "gpu_busy_union_ms_per_step": 116.51096256510417,
+  "span_ms_per_step": 261.26161393229165,
+  "groups": {
+    "Dense MLP GEMM": {
+      "ms_per_step": 40.19473500000002,
+      "calls_total": 972
+    },
+    "Attention kernel": {
+      "ms_per_step": 18.147275333333344,
+      "calls_total": 648
+    },
+    "Attention/other GEMM": {
+      "ms_per_step": 15.840444666666675,
+      "calls_total": 1296
+    },
+    "Adam optimizer": {
+      "ms_per_step": 9.049049,
+      "calls_total": 6
+    },
+    "Gradient norm/clipping": {
+      "ms_per_step": 7.909147666666668,
+      "calls_total": 1158
+    },
+    "Activation norms": {
+      "ms_per_step": 7.522343000000006,
+      "calls_total": 876
+    },
+    "Copies/casts/elementwise (mixed)": {
+      "ms_per_step": 5.58849200000001,
+      "calls_total": 1740
+    },
+    "Vocabulary head GEMM": {
+      "ms_per_step": 5.175733999999999,
+      "calls_total": 9
+    },
+    "MLP activation": {
+      "ms_per_step": 3.2905083333333325,
+      "calls_total": 216
+    },
+    "Other": {
+      "ms_per_step": 2.4334690000000094,
+      "calls_total": 546
+    },
+    "Cross entropy": {
+      "ms_per_step": 0.9192163333333333,
+      "calls_total": 3
+    },
+    "Rotary": {
+      "ms_per_step": 0.7186283333333332,
+      "calls_total": 216
+    },
+    "Metrics entropy/argmax": {
+      "ms_per_step": 0.4901683333333334,
+      "calls_total": 3
+    }
+  },
+  "top_kernels": [
+    {
+      "name": "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_NTT",
+      "ms_per_step": 13.064538333333322
+    },
+    {
+      "name": "nvjet_sm100_tst_128x192_64x7_2x1_2cta_v_bz_NNT",
+      "ms_per_step": 12.461688666666676
+    },
+    {
+      "name": "kernel_cutlass_kernel_flash_attncuteflash_bwd_sm100FlashAttentionBackwardSm100_object_at__tensor000o111012_tensor000_o_101112_tensor000o111012_tensor000_o_101112_tensor000o111012_tensorpt_0",
+      "ms_per_step": 11.877185
+    },
+    {
+      "name": "_adam_bf16_sr_kernel",
+      "ms_per_step": 9.049049
+    },
+    {
+      "name": "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_TNT",
+      "ms_per_step": 8.70919566666667
+    },
+    {
+      "name": "nvjet_sm100_tst_128x192_64x7_2x1_2cta_v_bz_TNT",
+      "ms_per_step": 6.86588633333333
+    },
+    {
+      "name": "void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::TensorListMetadata<1>, at::native::(anonymous namespace)::BinaryOpScalarTensorFunctor<c10::BFloat16, 1, 1, 0>, std::multiplies<float>, c10::BFloat16*, float>(at::native::(anonymous namespace)::TensorListMetadata<1>, at::native::(anonymous namespace)::BinaryOpScalarTensorFunctor<c10::BFloat16, 1, 1, 0>, std::multiplies<float>, c10::BFloat16*, float)",
+      "ms_per_step": 4.505958999999999
+    },
+    {
+      "name": "kernel_cutlass_kernel_flash_attncuteflash_fwd_sm100FlashAttentionForwardSm100_object_at__tensor0000o411121013_tensor000o111012_tensor000o101112_tensorptrbf16_gmem_align16_o_1i64_div8i64_d_0",
+      "ms_per_step": 4.274108666666665
+    },
+    {
+      "name": "nvjet_sm100_tst_128x256_64x6_2x1_2cta_v_bz_NNT",
+      "ms_per_step": 4.24367366666667
+    },
+    {
+      "name": "nvjet_sm100_tst_128x192_64x6_2x1_2cta_v_bz_NTT",
+      "ms_per_step": 4.088719
+    },
+    {
+      "name": "_block_rms_norm_backward_kernel",
+      "ms_per_step": 3.981686333333334
+    },
+    {
+      "name": "void at::native::(anonymous namespace)::multi_tensor_apply_kernel<at::native::(anonymous namespace)::TensorListMetadata<1>, at::native::LpNormFunctor<c10::BFloat16, (at::native::NormType)1, c10::BFloat16, 1, 1, 0>, float*, int>(at::native::(anonymous namespace)::TensorListMetadata<1>, at::native::LpNormFunctor<c10::BFloat16, (at::native::NormType)1, c10::BFloat16, 1, 1, 0>, float*, int)",
+      "ms_per_step": 3.4031886666666673
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<8, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul> >(int, at::native::CUDAFunctor_add<c10::BFloat16>, std::array<char*, 3ul>)",
+      "ms_per_step": 2.5610076666666646
+    },
+    {
+      "name": "_rms_norm_backward_kernel",
+      "ms_per_step": 2.235984333333333
+    },
+    {
+      "name": "nvjet_sm100_tst_128x192_64x7_2x2f_2cta_h_bz_NNT",
+      "ms_per_step": 2.1074699999999997
+    },
+    {
+      "name": "nvjet_sm100_tst_128x192_64x7_2x2f_2cta_h_bz_TNT",
+      "ms_per_step": 2.026253333333334
+    },
+    {
+      "name": "_swiglu_backward_kernel_tiled",
+      "ms_per_step": 1.9960033333333325
+    },
+    {
+      "name": "nvjet_sm100_tst_320x128_64x4_2x2_2cta_h_bz_NNT",
+      "ms_per_step": 1.770091
+    },
+    {
+      "name": "nvjet_sm100_tst_128x256_64x6_2x2f_2cta_h_bz_TNT",
+      "ms_per_step": 1.7283306666666667
+    },
+    {
+      "name": "nvjet_sm100_tst_256x128_64x5_2x2f_2cta_h_bz_NTT",
+      "ms_per_step": 1.6773123333333333
+    },
+    {
+      "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1> >(int, at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, TrivialOffsetCalculator<1, unsigned int>, TrivialOffsetCalculator<1, unsigned int>, at::native::memory::LoadWithCast<1>, at::native::memory::StoreWithCast<1>)",
+      "ms_per_step": 1.5628256666666667
+    },
+    {
+      "name": "_swiglu_forward_kernel_tiled",
+      "ms_per_step": 1.2945049999999994
+    },
+    {
+      "name": "nvjet_sm100_tst_128x160_64x6_4x1_2cta_v_bz_NTT",
+      "ms_per_step": 1.234769333333335
+    },
+    {
+      "name": "nvjet_sm100_tst_128x256_64x6_2x2_2cta_h_bz_TNT",
+      "ms_per_step": 1.2329853333333347
+    },
+    {
+      "name": "kernel_cutlass_kernel_flash_attncuteflash_bwd_postprocessFlashAttentionBackwardPostprocess_object_at__tensorptrf32gmemalign16oi64div41_tensorptrbf16gmemalign16oi64div8i64div81_tensorptri3_0",
+      "ms_per_step": 1.1058533333333334
+    },
+    {
+      "name": "void at::native::reduce_kernel<128, 4, at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::func_wrapper_t<float, at::native::sum_functor<float, float, float>::operator()(at::TensorIterator&)::{lambda(float, float)#1}>, unsigned int, float, 4, 4>)",
+      "ms_per_step": 0.9537689999999994
+    },
+    {
+      "name": "liger_cross_entropy_kernel",
+      "ms_per_step": 0.9192163333333333
+    },
+    {
+      "name": "kernel_cutlass_kernel_flash_attncuteflash_bwd_preprocessFlashAttentionBackwardPreprocess_object_at__tensorptrbf16gmemalign16oi64div81i64div8_tensorptrbf16gmemalign16oi64div81i64div8_None__0",
+      "ms_per_step": 0.8901283333333335
+    },
+    {
+      "name": "void at::native::vectorized_elementwise_kernel<8, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::bfloat16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul>)",
+      "ms_per_step": 0.7794390000000023
+    },
+    {
+      "name": "element_mul_kernel",
+      "ms_per_step": 0.7371030000000001
+    },
+    {
+      "name": "_triton_rope",
+      "ms_per_step": 0.7186283333333332
+    },
+    {
+      "name": "_rms_norm_forward_kernel",
+      "ms_per_step": 0.7183313333333331
+    },
+    {
+      "name": "_block_rms_norm_forward_kernel",
+      "ms_per_step": 0.5752583333333333
+    },
+    {
+      "name": "_forward_kernel",
+      "ms_per_step": 0.5225096666666667
+    },
+    {
+      "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<c10::BFloat16, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4>)",
+      "ms_per_step": 0.4901683333333334
+    }
+  ],
+  "gemm_shapes": [
+    {
+      "op": "aten::mm",
+      "dims": "[[4096, 9728], [9728, 2560]]",
+      "ms_per_step": 14.177327333333322
+    },
+    {
+      "op": "aten::mm",
+      "dims": "[[4096, 2560], [2560, 9728]]",
+      "ms_per_step": 12.95286933333333
+    },
+    {
+      "op": "aten::mm",
+      "dims": "[[9728, 4096], [4096, 2560]]",
+      "ms_per_step": 8.576766666666657
+    },
+    {
+      "op": "aten::mm",
+      "dims": "[[4096, 4096], [4096, 2560]]",
+      "ms_per_step": 6.0811983333333375
+    },
+    {
+      "op": "aten::mm",
+      "dims": "[[2560, 4096], [4096, 9728]]",
+      "ms_per_step": 4.487771666666667
+    },
+    {
+      "op": "aten::mm",
+      "dims": "[[4096, 2560], [2560, 4096]]",
+      "ms_per_step": 4.133723333333332
+    },
+    {
+      "op": "aten::mm",
+      "dims": "[[2560, 4096], [4096, 4096]]",
+      "ms_per_step": 2.0314263333333336
+    },
+    {
+      "op": "aten::mm",
+      "dims": "[[4096, 151936], [151936, 2560]]",
+      "ms_per_step": 1.770091
+    },
+    {
+      "op": "aten::mm",
+      "dims": "[[4096, 2560], [2560, 151936]]",
+      "ms_per_step": 1.7283306666666667
+    },
+    {
+      "op": "aten::mm",
+      "dims": "[[151936, 4096], [4096, 2560]]",
+      "ms_per_step": 1.6773123333333333
+    },
+    {
+      "op": "aten::mm",
+      "dims": "[[1024, 4096], [4096, 2560]]",
+      "ms_per_step": 1.234769333333335
+    },
+    {
+      "op": "aten::mm",
+      "dims": "[[4096, 2560], [2560, 1024]]",
+      "ms_per_step": 1.2329853333333347
+    },
+    {
+      "op": "aten::mm",
+      "dims": "[[4096, 1024], [1024, 2560]]",
+      "ms_per_step": 1.1263419999999995
+    }
+  ],
+  "unattributed_gemm": []
+}

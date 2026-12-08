@@ -1,0 +1,34 @@
+{
+  "syntax_files": [
+    "bench_native_upper-v1-rejected-shape.py",
+    "bench_native_upper.py",
+    "bench_qwen_native.py",
+    "bench_qwen_native_v2.py",
+    "bench_rounded_glu.py",
+    "bootstrap.py",
+    "check_clamp_boundaries.py",
+    "native_glu_api.py",
+    "prepare_rounding_kernel.py",
+    "probe_glu.py",
+    "profile_components.py",
+    "qwen_rounded_kernel.py",
+    "rounded_glu_kernel.py",
+    "summarize.py"
+  ],
+  "syntax_pass": true,
+  "cuda_device_guard": "CUDA_VISIBLE_DEVICES exactly1 in each GPU script",
+  "production_repo_commit": "d1099a05fbbdb2fff704645a3eeed76978b12589",
+  "image": "sha256:6dc97cb23334a740dec46cc5512f06858feb730d49e9daabcfeba2010939b3a4",
+  "gpu": "NVIDIA GB200, GPU-1d95679c-5b5a-7655-0e17-f2eb8a0c5980, 580.178.04, 189471 MiB",
+  "primary_cases_exact": [
+    "ffn128",
+    "ffn2880",
+    "ffn-captured",
+    "native-upper",
+    "edge",
+    "all-empty",
+    "clamp-boundaries",
+    "qwen4096-v2",
+    "qwen16384-v2"
+  ]
+}

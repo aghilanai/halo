@@ -1,0 +1,15 @@
+{
+  "returncode": -2,
+  "models": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "path": "/__modal/volumes/vo-E7JLLiIlPhZ3492JGA7vY8/hf/hub/models--openai--gpt-oss-20b/snapshots/6cee5e81ee83917806bbde320786a8fb61efebee"
+    },
+    {
+      "model": "unsloth/gpt-oss-20b-BF16",
+      "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f",
+      "path": "/__modal/volumes/vo-E7JLLiIlPhZ3492JGA7vY8/hf/hub/models--unsloth--gpt-oss-20b-BF16/snapshots/cc89b3e7fd423253264883a80a4fa5abc619649f"
+    }
+  ]
+}

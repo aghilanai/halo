@@ -1,0 +1,131 @@
+{
+  "scope": "Full expert FFN forward/backward; no routing/communication/optimizer. Per-call weight+bias packing, activation padding/copy and output gather included. Stock Halo backward/down projection. Research dependencies not submission compatible.",
+  "counts": [
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512,
+    512
+  ],
+  "width": 2880,
+  "checks": {
+    "output": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dx": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dgate_weight": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dup_weight": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "ddown_weight": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dgate_bias": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dup_bias": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "ddown_bias": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    }
+  },
+  "exact": true,
+  "timings": {
+    "baseline": {
+      "cuda_ms": [
+        2.4621760845184326,
+        2.464063882827759,
+        2.453632116317749,
+        2.471679925918579,
+        2.456415891647339,
+        2.4675519466400146,
+        2.452064037322998,
+        2.463007926940918,
+        2.4623360633850098,
+        2.4663679599761963
+      ],
+      "median_cuda_ms": 2.462671995162964,
+      "peak_allocated": 3762132992
+    },
+    "candidate": {
+      "cuda_ms": [
+        5.5306878089904785,
+        5.537343978881836,
+        5.5261759757995605,
+        5.518943786621094,
+        5.521664142608643,
+        5.509727954864502,
+        5.528128147125244,
+        5.503392219543457,
+        5.520927906036377,
+        5.167007923126221
+      ],
+      "median_cuda_ms": 5.52129602432251,
+      "peak_allocated": 4291524608
+    }
+  }
+}

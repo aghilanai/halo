@@ -1,0 +1,126 @@
+{
+  "scope": "Local GPU1 GB200 synthetic full-FFN microbench; no model/optimizer/communication; external dependencies; not submission eligible",
+  "results": {
+    "ffn128": {
+      "path": "ffn128.json",
+      "sha256": "5063a61eb51b343b432425e3add1f2fdd7d8751ec37ef0c9d55f9d1c2e9334d7",
+      "exact": true,
+      "median_cuda_ms": {
+        "baseline": 1.2711039781570435,
+        "candidate": 1.3167040348052979
+      },
+      "candidate_latency_change_pct": 3.587437175231667
+    },
+    "ffn2880": {
+      "path": "ffn2880.json",
+      "sha256": "50a9cea07292fba25ca015d33803407ddb9836cab5264ea6faaec542169f7da1",
+      "exact": true,
+      "median_cuda_ms": {
+        "baseline": 2.462671995162964,
+        "candidate": 5.52129602432251
+      },
+      "candidate_latency_change_pct": 124.19940760146363
+    },
+    "ffn-captured": {
+      "path": "ffn-captured.json",
+      "sha256": "babcecb1e0e999143560a8588e73988aa12616cf2f829fae4c2e574bfecddc91",
+      "exact": true,
+      "median_cuda_ms": {
+        "baseline": 6.276512145996094,
+        "candidate": 10.295455932617188
+      },
+      "candidate_latency_change_pct": 64.03148266326313
+    },
+    "native-upper": {
+      "path": "native-upper.json",
+      "sha256": "05c253f2233ce3c3d9b6e3d222c0da7ba5df2eaa64b71b1f04e11cc930a12d02",
+      "exact": true,
+      "median_cuda_ms": {
+        "baseline": 2.4580639600753784,
+        "native_packed": 2.8864001035690308
+      },
+      "candidate_latency_change_pct": 17.425752561805474
+    },
+    "edge": {
+      "path": "edge.json",
+      "sha256": "d5ffbb2aa88938abba7b938d999238cdd49cb80872f7450c3bf2a6c143e2b83d",
+      "exact": true,
+      "median_cuda_ms": {
+        "baseline": 1.3274240493774414,
+        "candidate": 1.33241605758667
+      },
+      "candidate_latency_change_pct": 0.37606733218142896
+    },
+    "all-empty": {
+      "path": "all-empty.json",
+      "sha256": "1960f1b602191c27aeebbe1e311b392c0417b9cf67bb1dd19fa4574d82e91c3f",
+      "exact": true,
+      "median_cuda_ms": {
+        "baseline": 0.8874239921569824,
+        "candidate": 0.667743980884552
+      },
+      "candidate_latency_change_pct": -24.7547973926729
+    },
+    "clamp-boundaries": {
+      "path": "clamp-boundaries.json",
+      "sha256": "09e5a69f17002408da52e932c29d28e70629e6f0fc732e2c988666a35c9807dc",
+      "exact": true
+    },
+    "qwen4096": {
+      "path": "qwen4096.json",
+      "sha256": "9e6bc92bb61dd4ccb51255f9eb530e7373d80a8bd12407a504fe40088128e8a5",
+      "exact": false,
+      "median_cuda_ms": {
+        "baseline": 1.2443040013313293,
+        "native": 1.4975520372390747
+      },
+      "candidate_latency_change_pct": 20.35258551260668
+    },
+    "qwen16384": {
+      "path": "qwen16384.json",
+      "sha256": "0b1c3afb60bbf9008ff2a72098068d0e430fdb3243a323e625fa7aa8b87ea1ba",
+      "exact": false,
+      "median_cuda_ms": {
+        "baseline": 4.603520154953003,
+        "native": 6.270463943481445
+      },
+      "candidate_latency_change_pct": 36.21019855283896
+    },
+    "qwen4096-v2": {
+      "path": "qwen4096-v2.json",
+      "sha256": "dafde1fd3707fb6cecf3dc0e48e754cbd104ecd27f6d64b1986119f17ea99e19",
+      "exact": true,
+      "median_cuda_ms": {
+        "baseline": 1.253119945526123,
+        "native": 1.5240319967269897
+      },
+      "candidate_latency_change_pct": 21.619004004211597
+    },
+    "qwen16384-v2": {
+      "path": "qwen16384-v2.json",
+      "sha256": "e16c8cf23e059fdf41f583115d979cd5e2e6f5e99f17e0507e1fdfb455a30285",
+      "exact": true,
+      "median_cuda_ms": {
+        "baseline": 4.678416013717651,
+        "native": 6.211711883544922
+      },
+      "candidate_latency_change_pct": 32.77382484438047
+    }
+  },
+  "sources_sha256": {
+    "bench_native_upper-v1-rejected-shape.py": "6b7b3426ed0b8dacddb0b914b703406631a16914a9a4e7734e442be897ad8702",
+    "bench_native_upper.py": "09dab1ba64e6dcc6530ef6cc85fc725716c483ddc5ee373df2cba8812ac24e98",
+    "bench_qwen_native.py": "961789aeae52f159d331dc368eb9e49c83c3e3d7b6671742753350d4144dfe51",
+    "bench_qwen_native_v2.py": "b20e9f01a55146dc95b08c722632933c04e74195afc261acd7568dda03b4631f",
+    "bench_rounded_glu.py": "6e75b790a0a0d9ca1cb0fcba97531076f27c8f2c457b1e19f702a4838155519a",
+    "bootstrap.py": "c900c49ae48e8c18190105de3ea2fc19d4041dc62df2d0d029b52cf3c526e7d0",
+    "check_clamp_boundaries.py": "b296fe40dbdfc571935a421c400c380f09332a2695433927d86efcaafe94ce46",
+    "native_glu_api.py": "83fc99b25df890334964eea670435b48d2e72be1daaf00af03bb7a98405413ad",
+    "prepare_rounding_kernel.py": "837fce8a34f80f601c8a3e440c361c1c54d1fb1a73246a2b95d924554df22ee9",
+    "probe_glu.py": "0913c06c5390d404f64ace4cc8224a02c83e558ce1c8053cac5a25b196d1f7c7",
+    "profile_components.py": "03badad7bc235fdf5a051b647776ebd67b38eefc401a3a1fad0c781c3001fed9",
+    "qwen_rounded_kernel.py": "5321a54917c620a3e1cb0157ab06a652f03eb87203f468a50da3bad373c4aed3",
+    "rounded_glu_kernel.py": "4d863a5fe927425dec5ef94ed71aaf5e4359a66775db97df9ac1a3bc8e76a24b",
+    "summarize.py": "6de54940b4af03e56bedae2bddfec73dfac3d71acc724d40449a7dddda30a62f"
+  }
+}

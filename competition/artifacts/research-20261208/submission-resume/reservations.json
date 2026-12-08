@@ -1,0 +1,101 @@
+{
+  "phases": {
+    "preflight": {
+      "gpus": 0,
+      "cpu": 4,
+      "memory_gib": 16,
+      "timeout_s": 600,
+      "reserved_usd": 0.052752
+    },
+    "model": {
+      "gpus": 0,
+      "cpu": 8,
+      "memory_gib": 64,
+      "timeout_s": 1800,
+      "reserved_usd": 0.444384
+    },
+    "data": {
+      "gpus": 0,
+      "cpu": 16,
+      "memory_gib": 128,
+      "timeout_s": 3600,
+      "reserved_usd": 1.777536
+    },
+    "preflight-correction": {
+      "gpus": 0,
+      "cpu": 4,
+      "memory_gib": 16,
+      "timeout_s": 600,
+      "reserved_usd": 0.052752
+    },
+    "preflight-serialization-correction": {
+      "gpus": 0,
+      "cpu": 4,
+      "memory_gib": 16,
+      "timeout_s": 600,
+      "reserved_usd": 0.052752
+    },
+    "official_prepare": {
+      "gpus": 0,
+      "cpu": 16,
+      "memory_gib": 128,
+      "timeout_including_startup_scaledown_s": 7202,
+      "reserved_usd": 3.55605952
+    },
+    "official_ep1": {
+      "gpus": 8,
+      "cpu": 32,
+      "memory_gib": 768,
+      "timeout_including_startup_scaledown_s": 6902,
+      "reserved_usd": 129.56544832
+    },
+    "official_ep2": {
+      "gpus": 2,
+      "cpu": 16,
+      "memory_gib": 384,
+      "timeout_including_startup_scaledown_s": 6902,
+      "reserved_usd": 36.05660016
+    },
+    "official_prepare_startup": {
+      "gpus": 0,
+      "cpu": 16,
+      "memory_gib": 128,
+      "timeout_s": 300,
+      "reserved_usd": 0.148128
+    },
+    "official_prepare_retry_smaller": {
+      "gpus": 0,
+      "cpu": 8,
+      "memory_gib": 64,
+      "timeout_including_startup_scaledown_s": 7502,
+      "reserved_usd": 1.85209376
+    }
+  },
+  "total_resource_reservation_usd": 173.55850576,
+  "reserve_usd": 426.44149424,
+  "note": "One launch per phase; every additional launch requires a new reservation. CPU/memory hard limits; no automatic retries or region surcharge. Billing lag is not used to release reservations.",
+  "superseded_unlaunched": {
+    "submission_matrix": {
+      "gpus": 4,
+      "cpu": 16,
+      "memory_gib": 400,
+      "timeout_s": 17400,
+      "reserved_usd": 163.93584
+    },
+    "gpu_startup": {
+      "gpus": 4,
+      "cpu": 16,
+      "memory_gib": 400,
+      "timeout_s": 300,
+      "reserved_usd": 2.82648
+    },
+    "gpu_scaledown": {
+      "gpus": 4,
+      "cpu": 16,
+      "memory_gib": 400,
+      "timeout_s": 2,
+      "reserved_usd": 0.0188432
+    }
+  },
+  "user_cap_usd": 600
+}

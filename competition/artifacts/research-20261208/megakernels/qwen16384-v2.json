@@ -1,0 +1,80 @@
+{
+  "scope": "Qwen-shaped dense BF16 MLP fused gate/up proof; native packed weights upper bound.\nIncludes saved-activation conversions and returns a packed weight gradient; no model integration.\n",
+  "shape": {
+    "m": 16384,
+    "h": 2560,
+    "i": 9728
+  },
+  "checks": {
+    "output": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dx": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dgate": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "dup": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    },
+    "ddown": {
+      "exact": true,
+      "finite": true,
+      "relative_l2": 0.0,
+      "max_abs": 0.0,
+      "different": 0
+    }
+  },
+  "exact": true,
+  "timings": {
+    "baseline": {
+      "cuda_ms": [
+        4.694272041320801,
+        4.677951812744141,
+        4.678880214691162,
+        4.687456130981445,
+        4.647007942199707,
+        4.552703857421875,
+        4.556352138519287,
+        4.57587194442749,
+        5.242879867553711,
+        5.375840187072754
+      ],
+      "median_cuda_ms": 4.678416013717651,
+      "peak_bytes": 1845822976
+    },
+    "native": {
+      "cuda_ms": [
+        6.242432117462158,
+        6.234816074371338,
+        6.354112148284912,
+        6.209887981414795,
+        6.074336051940918,
+        6.065375804901123,
+        6.0845441818237305,
+        6.084000110626221,
+        6.213535785675049,
+        6.241087913513184
+      ],
+      "median_cuda_ms": 6.211711883544922,
+      "peak_bytes": 2348090880
+    }
+  }
+}

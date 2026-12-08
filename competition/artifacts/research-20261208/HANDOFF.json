@@ -1,0 +1,526 @@
+{
+  "updated_utc": "2026-12-08T07:43:19.771748+00:00",
+  "submission_status": "DEFERRED_BY_USER: no completed public/judged submission; resume only when user returns to submission preparation",
+  "research_status": "ACTIVE: local optimization and profiling on four GB200 GPUs authorized",
+  "authorization": {
+    "modal_total_cap_usd": 600,
+    "local_gpus": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "public_submission_previously_authorized": true,
+    "publishing_now_deferred": true,
+    "terms_and_app_confirmed": true,
+    "additional_reused_work_confirmation": "No additional work to credit, before latest public kernel research; attribute all new reused libraries and code"
+  },
+  "deadline": {
+    "utc": "2026-12-14T07:59:00Z",
+    "America/New_York": "2026-12-14T02:59:00-05:00",
+    "official_wording": "Dec 13 11:59 PM PT"
+  },
+  "source": {
+    "base_commit": "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+    "validated_local_candidate": "d1099a05fbbdb2fff704645a3eeed76978b12589",
+    "private_branch": "halo-perf/gpt-oss-attention-padding",
+    "private_repo": "aghilanai/halo-private",
+    "public_repo": "aghilanai/halo",
+    "public_final_branch": null,
+    "last_rules_tip_read": "d18283633f241412d888c2d9a3c3858698be38bd"
+  },
+  "previous_local_result": {
+    "throughput_gain_percent": 31.036649529338757,
+    "baseline_step_s": 0.6408627255742128,
+    "candidate_step_s": 0.4886934693281849,
+    "conditions": "4 GB200 ARM64; EP1/FSDP2, BF16, ragged UltraChat max1024, batch16/rank; candidate no checkpointing vs original full checkpointing; 3 repeated pairs, timedsteps6-25",
+    "warning": "Not an official reference score. Canonical full-length rows have no padding-removal opportunity."
+  },
+  "modal": {
+    "environment": "halo-submission-20261208",
+    "volume": "halo-submission-20261208",
+    "volume_id": "vo-E7JLLiIlPhZ3492JGA7vY8",
+    "all_task_apps_stopped": true,
+    "gpu_jobs_launched": 0,
+    "last_reported_spend_usd": 0.33630063,
+    "billing_may_lag": true,
+    "image_digest": "sha256:828187917641e74394a435d907de31fb69a8d3d579dc8cf974fc009e16f4040c",
+    "model_caches_complete": [
+      "openai/gpt-oss-20b@6cee5e81ee83917806bbde320786a8fb61efebee",
+      "unsloth/gpt-oss-20b-BF16@cc89b3e7fd423253264883a80a4fa5abc619649f"
+    ],
+    "canonical_preparation": "Interrupted by SIGINT at user request; partial data/provenance retained on Volume; complete=False",
+    "planned_rows": [
+      "gpt-oss-20b-sft-par-ep1",
+      "gpt-oss-20b-sft-ep2"
+    ],
+    "budget_note": "Reservation ledger is conservative worst case, not spending. Old4GPU job superseded never launched. Do not launch any job while submission validation deferred."
+  },
+  "resume_submission_steps": [
+    "Fetch latest competition rules and read changes. Preserve declaredbase; do not silently merge or edit referencekit.",
+    "Choose best verified code/model/track. Existing captured candidate is d1099a05, not any later research revision. Rebuild pinned sourcebundle for actualcandidate.",
+    "Inspect/reserve budget and currentbilling. Use CPU preparation first; modelweights cached. Existing modal_reference.prepare uses exclusive official-prepare.log: choose a fresh attempt log before retry. Preserve interrupted data/logs.",
+    "Verify complete canonical data/all six lengths and source/kit hashes before GPU. Run same official command cleanbase/head, three repeats, batch1 and baseline maxfit at1024..32768; include all slowdowns/failures.",
+    "Use unchanged compare report output; no manual result block if any gate fails or points missing. Archive logs and qualifying numerical evidence.",
+    "Verify a short singlepoint reproduce command in public image on cleanbase/head with public downloads, no credentials or installs, within30minutes.",
+    "Only then complete manifest and SUBMISSION, publish public writeup with attribution/Platforms used/Team lead, set final_review when handingin and push finalpublicbranch; no upstream PR.",
+    "Check public revision and manifests, schema, filesizes/history, secrets, participantteam and prior acknowledgments. Deadline requires publicpushbeforecutoff; privatepush is provenance only."
+  ],
+  "research_findings": [
+    {
+      "candidate": "Qwen dense head MXFP8",
+      "status": "component win only; fulltrainingquality test pending",
+      "detail": "M4096 K2560 N151936 BF16F+B6.480ms vs fullMX5.464, HPdW5.840, forward-only5.976; quantization included. Smallshapes maylose. Prior all-layerGPTOSS MXFP8 failedquality."
+    },
+    {
+      "candidate": "Gemma staged BF16 softcap",
+      "status": "component exact-forward/exact-backward proof only",
+      "detail": "4096x262144 elements:4.0735ms eager vs1.8759ms fused. Scalar BF16 rounding in Torch2.11 tanhback preserved. Not integrated/modelvalidated."
+    },
+    {
+      "candidate": "CuTe fused MoE forward + existing backward",
+      "status": "rejected at tested shapes",
+      "detail": "GPTOSS fullFFN withpercallpacking2.463\u21925.521ms; nativepackedupperbound2.458\u21922.886ms. Qwencorrectednative4.678\u21926.212ms. Latestkernelrequiresresearch-onlyDSL4.8; officiallocalimage4.6.2."
+    },
+    {
+      "candidate": "Qwen4B torch.compile",
+      "status": "rejected",
+      "detail": "Canonicalbatchesmatch; step2loss1.00186\u21929.83457; slower by1.83%. Preservefailedrecordings. No reduce-overhead experiment done."
+    },
+    {
+      "candidate": "NCCL Extensions",
+      "status": "future research only",
+      "detail": "EP alternativeDeepEP; ND forCP; M2N forweight-sync. CurrentpackageNCCL>=2.32.3 vsHalo2.31.2; notdrop-inEP1speedup; finalimageinstallsnothing."
+    }
+  ],
+  "local_paths": {
+    "submission_work": "/root/halo-runs/modal-submission-20261208",
+    "research": "/root/halo-runs/research-20261208",
+    "original_baseline": "/root/repos/tax/halo-original-baseline",
+    "cache": "/root/halo-runs/hf"
+  },
+  "sources": [
+    "https://github.com/whitecircle/halo/blob/competition/README.md",
+    "https://github.com/whitecircle/halo/blob/competition/scripts/benchmarks/reference/rows.yaml",
+    "https://github.com/NVIDIA/nccl-extensions/tree/5d39aa6928d0521fb2a7a714f6284dc1f0544d2a",
+    "https://arxiv.org/abs/2506.08027",
+    "https://github.com/pytorch/pytorch/blob/v2.11.0/aten/src/ATen/native/cuda/BinaryMiscBackwardOpsKernels.cu"
+  ],
+  "copied_artifacts": [
+    {
+      "path": "submission-resume/modal_reference.py",
+      "source": "/root/halo-runs/modal-submission-20261208/modal_reference.py",
+      "bytes": 8453,
+      "sha256": "79905fa5a5c5e7a78927f1b9857012025a0a3082066363355ddb4e99c178f28b"
+    },
+    {
+      "path": "submission-resume/official_prepare.py",
+      "source": "/root/halo-runs/modal-submission-20261208/official_prepare.py",
+      "bytes": 11855,
+      "sha256": "56d20029873304273a444d3e3cde77859979a12e0d76d523ab9a6beaa7558fa3"
+    },
+    {
+      "path": "submission-resume/owned_process.py",
+      "source": "/root/halo-runs/modal-submission-20261208/owned_process.py",
+      "bytes": 6786,
+      "sha256": "d7471f7dbaebf69c38e8901f21cda26673352aa6f4ecde883249a00c89e63dac"
+    },
+    {
+      "path": "submission-resume/test_owned_process.py",
+      "source": "/root/halo-runs/modal-submission-20261208/test_owned_process.py",
+      "bytes": 6307,
+      "sha256": "c6cbfcef4d1b5d0cb811ac011192c24310b9daf2738e6130bb9a34e2b411e336"
+    },
+    {
+      "path": "submission-resume/official-plan.json",
+      "source": "/root/halo-runs/modal-submission-20261208/official-plan.json",
+      "bytes": 553,
+      "sha256": "072ff39876e4820bd1da0785ea33b8969118a1553f07d6e9d624ac782b3cefbc"
+    },
+    {
+      "path": "submission-resume/reservations.json",
+      "source": "/root/halo-runs/modal-submission-20261208/reservations.json",
+      "bytes": 2390,
+      "sha256": "abfdc04b2b3b8f560bad41955a419198f298ac186f56ee02cbc1e45e98534d5c"
+    },
+    {
+      "path": "submission-resume/spending-policy.json",
+      "source": "/root/halo-runs/modal-submission-20261208/spending-policy.json",
+      "bytes": 820,
+      "sha256": "5f568e4ff361320f65980382f5f896c3939a64bb886a3a477d9349946d2953f8"
+    },
+    {
+      "path": "submission-resume/official-full-plan.json",
+      "source": "/root/halo-runs/modal-submission-20261208/official-full-plan.json",
+      "bytes": 6361,
+      "sha256": "ad8849cdadc3ec469795aa49cebbe2db86b5fbca8c4fc20256165e7cf2fbb107"
+    },
+    {
+      "path": "submission-resume/official-prepare-result.json",
+      "source": "/root/halo-runs/modal-submission-20261208/official-prepare-result.json",
+      "bytes": 566,
+      "sha256": "56d96259d573ba3bdbed4ea5fe56156220b4fe32abb9e94f1a98d55261740757"
+    },
+    {
+      "path": "submission-resume/model-result.json",
+      "source": "/root/halo-runs/modal-submission-20261208/model-result.json",
+      "bytes": 771,
+      "sha256": "6a1e47bed9eff2bf07065415a0211a15685b29acf34ad2e4a7c4a3d80fe79c8e"
+    },
+    {
+      "path": "submission-resume/image-manifest.json",
+      "source": "/root/halo-runs/modal-submission-20261208/image-manifest.json",
+      "bytes": 21947,
+      "sha256": "9e2637cad778eae85ed055f984502531cd516bd9c43298d535a85a1ea7613a31"
+    },
+    {
+      "path": "softcap/benchmark_softcap.py",
+      "source": "/root/halo-runs/research-20261208/softcap/benchmark_softcap.py",
+      "bytes": 3633,
+      "sha256": "80e1aff84327d47893cec1e0edc85f73e1d44b7e70ab1477a4df2b9334137832"
+    },
+    {
+      "path": "softcap/benchmark_softcap_v1.py",
+      "source": "/root/halo-runs/research-20261208/softcap/benchmark_softcap_v1.py",
+      "bytes": 3521,
+      "sha256": "9123c156af715b590ac53acd1958699085983171804480739d416a1e8d0a21bb"
+    },
+    {
+      "path": "softcap/results-v1-failed-backward.json",
+      "source": "/root/halo-runs/research-20261208/softcap/results-v1-failed-backward.json",
+      "bytes": 1704,
+      "sha256": "42e86a0870242118827623d9932150e88eb1c1e13f39a42dd7dcb29363f66015"
+    },
+    {
+      "path": "softcap/results.json",
+      "source": "/root/halo-runs/research-20261208/softcap/results.json",
+      "bytes": 1661,
+      "sha256": "c1d5f9741ab0e56ddc4721488556daf709fe5ec23cf0cb47bb57eea1c058da04"
+    },
+    {
+      "path": "mxfp8/Qwen3-8B-config.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/Qwen3-8B-config.json",
+      "bytes": 728,
+      "sha256": "f7c4eadfbbf522470667b797a3c89be2524832d2d599797248dc304fff447c30"
+    },
+    {
+      "path": "mxfp8/Qwen3.5-35B-A3B-config.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/Qwen3.5-35B-A3B-config.json",
+      "bytes": 3544,
+      "sha256": "5e4d7f74fec2f360eb9cfbfcd6ec0c4c76e684d3a11caaed259d9fd9bfbc7944"
+    },
+    {
+      "path": "mxfp8/dense-boundary-01.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/dense-boundary-01.json",
+      "bytes": 16638,
+      "sha256": "bed287f4a6a577e993ed726191025214b536296dd70d40d915d661e7c759d82c"
+    },
+    {
+      "path": "mxfp8/dense-cpu-01.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/dense-cpu-01.json",
+      "bytes": 1005,
+      "sha256": "2f12a9479c14090123bda3c732b1a146d361e1e0b778e752d82d864ea60b6760"
+    },
+    {
+      "path": "mxfp8/dense-gpu-01.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/dense-gpu-01.json",
+      "bytes": 19722,
+      "sha256": "62d2404805a3c95cf84638a0d909eb23c0c155918ea26a353db3cfb84de124ec"
+    },
+    {
+      "path": "mxfp8/dense-gpu-02.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/dense-gpu-02.json",
+      "bytes": 30266,
+      "sha256": "99021b897ed0087f476403d3fffe4a1fdac1d0ddf4a4b633066c76b178346871"
+    },
+    {
+      "path": "mxfp8/dense-oracle-01.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/dense-oracle-01.json",
+      "bytes": 7149,
+      "sha256": "248950b36e4451bab5c9381aa7ae2664ae29d7ce148d39a20abe35ce2c07b62b"
+    },
+    {
+      "path": "mxfp8/dense_boundary.py",
+      "source": "/root/halo-runs/research-20261208/mxfp8/dense_boundary.py",
+      "bytes": 3049,
+      "sha256": "b875f8564495c3807b64e6b78c3e3154c0588653ecc242906d090e26b2e750eb"
+    },
+    {
+      "path": "mxfp8/dense_native.py",
+      "source": "/root/halo-runs/research-20261208/mxfp8/dense_native.py",
+      "bytes": 3494,
+      "sha256": "34899fbca05ed1cc831a33e0396eda29252accd44797b0dceae491f586cdcaeb"
+    },
+    {
+      "path": "mxfp8/dense_probe.py",
+      "source": "/root/halo-runs/research-20261208/mxfp8/dense_probe.py",
+      "bytes": 7666,
+      "sha256": "69306a21da2fa14555a1d87ed10464ea5a005ad0696c7995f079b4d4a7ea2500"
+    },
+    {
+      "path": "mxfp8/grouped-direct-01.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/grouped-direct-01.json",
+      "bytes": 11338,
+      "sha256": "8bdb4f869c44967cc2854f1af9431ce90620ce6c97e2fe65d4add4b7b771e7c9"
+    },
+    {
+      "path": "mxfp8/grouped-direct-empty-01.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/grouped-direct-empty-01.json",
+      "bytes": 6242,
+      "sha256": "d02bdfaa9fa7ab2ac55d879d10e2f7c41a9ecfa9d6a2b5726040b86d29f11c36"
+    },
+    {
+      "path": "mxfp8/grouped-direct-irregular-01.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/grouped-direct-irregular-01.json",
+      "bytes": 6255,
+      "sha256": "5d2f199480d7dc77a3d9ec72031c10d93d4f22158551bf796161378968fee033"
+    },
+    {
+      "path": "mxfp8/grouped-layout-01.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/grouped-layout-01.json",
+      "bytes": 15140,
+      "sha256": "98e1a225641ef6d22a384bd69f628d462138b24b8128e60572c436c633470b38"
+    },
+    {
+      "path": "mxfp8/grouped_direct_probe.py",
+      "source": "/root/halo-runs/research-20261208/mxfp8/grouped_direct_probe.py",
+      "bytes": 6101,
+      "sha256": "1b9d07fd1654b3f0e90b911c2e01b3eaec31f4a0c42031471893845886d7e776"
+    },
+    {
+      "path": "mxfp8/grouped_layout_probe.py",
+      "source": "/root/halo-runs/research-20261208/mxfp8/grouped_layout_probe.py",
+      "bytes": 5080,
+      "sha256": "b9d332e1dd77fee64fc951d53f93e9163245e53b077dab4a96648cc78332c84a"
+    },
+    {
+      "path": "mxfp8/head_training.py",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head_training.py",
+      "bytes": 6700,
+      "sha256": "b226a59f8c171a19c9c1f0c31b542464a47da098109296746daee9fd5869479c"
+    },
+    {
+      "path": "mxfp8/installed_dense.py",
+      "source": "/root/halo-runs/research-20261208/mxfp8/installed_dense.py",
+      "bytes": 8821,
+      "sha256": "337f229332bb44ac125c8e5adc9f3dc95fd8a84c05ecd44bae129e853fae21a5"
+    },
+    {
+      "path": "mxfp8/installed_grouped.py",
+      "source": "/root/halo-runs/research-20261208/mxfp8/installed_grouped.py",
+      "bytes": 40481,
+      "sha256": "194bbb6a8b5b5e73008e98af542a03a82ad54a45ab24977fdae839d5ea783315"
+    },
+    {
+      "path": "mxfp8/profile_dense_native.py",
+      "source": "/root/halo-runs/research-20261208/mxfp8/profile_dense_native.py",
+      "bytes": 2234,
+      "sha256": "3f2d3d0ff6378a2b8928bfc1b4eb350840d893b5dc2b0d236820b54bf948b01e"
+    },
+    {
+      "path": "model-selection/handoff.json",
+      "source": "/root/halo-runs/research-20261208/model-selection/handoff.json",
+      "bytes": 14099,
+      "sha256": "73c9de3e88bcabb4c9d192cc062e4058ad4f46e93975873f73e32d2615b659dd"
+    },
+    {
+      "path": "model-selection/MODEL-SELECTION.txt",
+      "source": "/root/halo-runs/research-20261208/model-selection/MODEL-SELECTION.txt",
+      "bytes": 5695,
+      "sha256": "e8715015a9a42997120dfc1e4174a13cf7c2ea068e92c4d6e0602b02d69bc1d1"
+    },
+    {
+      "path": "model-selection/profile-4096-analysis.json",
+      "source": "/root/halo-runs/research-20261208/model-selection/profile-4096-analysis.json",
+      "bytes": 10344,
+      "sha256": "2fd3cfb2dd9cfa6f8eeeffdd542d08f22f7b02815d75095675f1ff1353371b6b"
+    },
+    {
+      "path": "model-selection/profile-4096-cuda-analysis.json",
+      "source": "/root/halo-runs/research-20261208/model-selection/profile-4096-cuda-analysis.json",
+      "bytes": 9971,
+      "sha256": "e31a18da56a2a63880461929f29a37ac694456dacafcd321569bfed976ec9501"
+    },
+    {
+      "path": "model-selection/profile_qwen.py",
+      "source": "/root/halo-runs/research-20261208/model-selection/profile_qwen.py",
+      "bytes": 1790,
+      "sha256": "52fb9cffc56f570fb2cac9f0295bfe049af17fc873517e9da40ab29e0ea930f5"
+    },
+    {
+      "path": "model-selection/measure-1024-cold/recording.json",
+      "source": "/root/halo-runs/research-20261208/model-selection/measure-1024-cold/recording.json",
+      "bytes": 13502,
+      "sha256": "7d6e9107013c9986b5ab118359a799d89b0ee9f078ce6fcc3dac1e72c407ca6a"
+    },
+    {
+      "path": "model-selection/measure-1024-cold/measure.json",
+      "source": "/root/halo-runs/research-20261208/model-selection/measure-1024-cold/measure.json",
+      "bytes": 2535,
+      "sha256": "79d88e41933026b424696937a3089ad322201a87a52d1f8a8f1e15a936e2e77c"
+    },
+    {
+      "path": "model-selection/measure-1024-cold/launch.json",
+      "source": "/root/halo-runs/research-20261208/model-selection/measure-1024-cold/launch.json",
+      "bytes": 116,
+      "sha256": "c5943dd9892079b74eff96e9a8216baf854bbb088d1646111e4d380a9fe26f22"
+    },
+    {
+      "path": "megakernels/all-empty-counts.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/all-empty-counts.json",
+      "bytes": 10,
+      "sha256": "0770f58fb095d85f8a61555008f68aabd4ada47839f4b88b4ae5fa361ded7668"
+    },
+    {
+      "path": "megakernels/all-empty.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/all-empty.json",
+      "bytes": 1896,
+      "sha256": "1960f1b602191c27aeebbe1e311b392c0417b9cf67bb1dd19fa4574d82e91c3f"
+    },
+    {
+      "path": "megakernels/captured-b16-early-counts.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/captured-b16-early-counts.json",
+      "bytes": 182,
+      "sha256": "5282f044a4983071635469080a46692459b7108fcda3c7d8a80d30937d5e4d6b"
+    },
+    {
+      "path": "megakernels/clamp-boundaries.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/clamp-boundaries.json",
+      "bytes": 2402,
+      "sha256": "09e5a69f17002408da52e932c29d28e70629e6f0fc732e2c988666a35c9807dc"
+    },
+    {
+      "path": "megakernels/components.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/components.json",
+      "bytes": 130,
+      "sha256": "f276b699bcffe803722f29b729dc806106af8dbc799f7a6e76be668d9a2225b5"
+    },
+    {
+      "path": "megakernels/edge-counts.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/edge-counts.json",
+      "bytes": 29,
+      "sha256": "52675ae3faa48c75d87342aa181093ef8830d23f85bcfa1035aeb0a9fe666703"
+    },
+    {
+      "path": "megakernels/edge.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/edge.json",
+      "bytes": 1927,
+      "sha256": "d5ffbb2aa88938abba7b938d999238cdd49cb80872f7450c3bf2a6c143e2b83d"
+    },
+    {
+      "path": "megakernels/ffn-captured.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/ffn-captured.json",
+      "bytes": 2565,
+      "sha256": "babcecb1e0e999143560a8588e73988aa12616cf2f829fae4c2e574bfecddc91"
+    },
+    {
+      "path": "megakernels/ffn128.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/ffn128.json",
+      "bytes": 1997,
+      "sha256": "5063a61eb51b343b432425e3add1f2fdd7d8751ec37ef0c9d55f9d1c2e9334d7"
+    },
+    {
+      "path": "megakernels/ffn2880.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/ffn2880.json",
+      "bytes": 2540,
+      "sha256": "50a9cea07292fba25ca015d33803407ddb9836cab5264ea6faaec542169f7da1"
+    },
+    {
+      "path": "megakernels/native-upper.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/native-upper.json",
+      "bytes": 2602,
+      "sha256": "05c253f2233ce3c3d9b6e3d222c0da7ba5df2eaa64b71b1f04e11cc930a12d02"
+    },
+    {
+      "path": "megakernels/probe128.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/probe128.json",
+      "bytes": 1032,
+      "sha256": "f3e907c0f14fd9a474a379e56c7ed16e43fb20c98502bcca07bfad4d06e48152"
+    },
+    {
+      "path": "megakernels/probe2880.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/probe2880.json",
+      "bytes": 1040,
+      "sha256": "1ab575d871e87e66506fe387f6884d136d7e78aa565f8e3c2aaab22e91f110da"
+    },
+    {
+      "path": "megakernels/qwen16384-v2.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/qwen16384-v2.json",
+      "bytes": 1774,
+      "sha256": "e16c8cf23e059fdf41f583115d979cd5e2e6f5e99f17e0507e1fdfb455a30285"
+    },
+    {
+      "path": "megakernels/qwen16384.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/qwen16384.json",
+      "bytes": 1833,
+      "sha256": "0b1c3afb60bbf9008ff2a72098068d0e430fdb3243a323e625fa7aa8b87ea1ba"
+    },
+    {
+      "path": "megakernels/qwen4096-v2.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/qwen4096-v2.json",
+      "bytes": 1510,
+      "sha256": "dafde1fd3707fb6cecf3dc0e48e754cbd104ecd27f6d64b1986119f17ea99e19"
+    },
+    {
+      "path": "megakernels/qwen4096.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/qwen4096.json",
+      "bytes": 1842,
+      "sha256": "9e6bc92bb61dd4ccb51255f9eb530e7373d80a8bd12407a504fe40088128e8a5"
+    },
+    {
+      "path": "megakernels/rounded-kernel-provenance.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/rounded-kernel-provenance.json",
+      "bytes": 368,
+      "sha256": "76481362d727a953c14de162013fa7f5f02333e59df0c5cd59ae75bf2a235edf"
+    },
+    {
+      "path": "model-selection/measure-4096/recording.json",
+      "source": "/root/halo-runs/research-20261208/model-selection/measure-4096/recording.json",
+      "bytes": 13590,
+      "sha256": "a8c33b08d683a8dda56dd22a8ba536b3a3d1b5ad2cf8b429eb00783e446610d7"
+    },
+    {
+      "path": "model-selection/measure-4096/measure.json",
+      "source": "/root/halo-runs/research-20261208/model-selection/measure-4096/measure.json",
+      "bytes": 2537,
+      "sha256": "b133c510b846c6c69afdeac1dfc61eb22dd128c19beda550bea52af69283f314"
+    },
+    {
+      "path": "model-selection/measure-4096/launch.json",
+      "source": "/root/halo-runs/research-20261208/model-selection/measure-4096/launch.json",
+      "bytes": 116,
+      "sha256": "4edd4966a7c23ad83242ff177c474053b0f3bfea980e29b17fd9f7b72bfc5f4a"
+    },
+    {
+      "path": "model-selection/compile-default-4096/recording.json",
+      "source": "/root/halo-runs/research-20261208/model-selection/compile-default-4096/recording.json",
+      "bytes": 13264,
+      "sha256": "aaaa4abb7e4294db270ab7d823c5ec20712a51dad50e5d007f9418774ef0f28a"
+    },
+    {
+      "path": "megakernels/RESEARCH.txt",
+      "source": "/root/halo-runs/research-20261208/megakernels/RESEARCH.txt",
+      "bytes": 7425,
+      "sha256": "ef6df1a278448280cd4c512ee63ab41d754887cd2054efa40ccfb2ed832feea7"
+    },
+    {
+      "path": "megakernels/RESULT.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/RESULT.json",
+      "bytes": 5049,
+      "sha256": "c6014e0801abef6fa7d2dbf16cce00847a3ed30ace9b5fa5d35e4afc4d025556"
+    },
+    {
+      "path": "megakernels/REPRODUCE.txt",
+      "source": "/root/halo-runs/research-20261208/megakernels/REPRODUCE.txt",
+      "bytes": 2196,
+      "sha256": "b67a7a62d8f9bfd4d1e2488ff1da2fe77eab22daf112448d7ca8ae3936863dc2"
+    },
+    {
+      "path": "megakernels/validation.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/validation.json",
+      "bytes": 969,
+      "sha256": "a8609b1026c84d89b46a6b41b9a632dd53b7398124dc40559fc57e5e3f51b605"
+    }
+  ],
+  "limitations": "Research artifacts include negative/incomplete experiments; none is an additional qualifying score. Rawtraces, modelweights, publicsourceclones and dependencies remain outsidegit; see recordedpaths/pins."
+}

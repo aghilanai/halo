@@ -1,0 +1,52 @@
+{
+  "shape": [
+    2,
+    512,
+    128,
+    128
+  ],
+  "results": {
+    "upstream": {
+      "gate": {
+        "exact": false,
+        "relative_l2": 0.0028364472091197968,
+        "max_abs": 0.03125,
+        "mismatches": 17982
+      },
+      "up": {
+        "exact": false,
+        "relative_l2": 0.002818919951096177,
+        "max_abs": 0.03125,
+        "mismatches": 18135
+      },
+      "activation": {
+        "exact": false,
+        "relative_l2": 0.003973701503127813,
+        "max_abs": 0.125,
+        "mismatches": 32287
+      },
+      "forward_ms": 0.03400000035762787
+    },
+    "rounded": {
+      "gate": {
+        "exact": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "mismatches": 0
+      },
+      "up": {
+        "exact": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "mismatches": 0
+      },
+      "activation": {
+        "exact": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "mismatches": 0
+      },
+      "forward_ms": 0.032864001393318173
+    }
+  }
+}

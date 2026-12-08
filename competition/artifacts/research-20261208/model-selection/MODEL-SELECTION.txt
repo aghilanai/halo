@@ -1,0 +1,31 @@
+Local model-selection handoff, 2026-12-08
+
+No official submission measurement or score. Original37fee, pinned ARM image, one GB200 physicalGPU0, other GPU work permitted concurrently. User deferred official submission work. No repository edits or Modal launches. GPU0 released after completed jobs. Self-contained machine evidence and hashes: handoff.json.
+
+Exact official Qwen/Qwen3-4B-Instruct-2507 checkpoint cdbee75f17c01a7cc42f958dc650907174af0554 is now cached. Both canonical datasets were built through the unchanged original reference kit. The original full-SFT row uses100steps, batch1, noGC, Liger, FA4, BF16 masters and AdamWBF16 stochastic rounding. All100 rows/labels were verified against canonical IDs.
+
+Unprofiled exploratory baselines:
+1024x1:6390.99tokens/s/GPU,160.23ms mean measured step,31.435GiB peak.
+4096x1:22482.06tokens/s/GPU,182.19ms mean measured step,41.100GiB peak.
+These are single launches, not repeated qualification. Official row/config/math were unchanged; ARM hardware and concurrent local jobs make them exploratory only.
+
+4096 profile, active steps7–9, kernel-duration sums per step:
+denseMLP GEMMs40.19ms; attention/other GEMMs15.84ms; FA4 kernels18.15ms; vocabulary-head GEMMs5.18ms; Adam9.05ms; gradientnorm/clipping7.91ms; activationnorm7.52ms; MLPactivation3.29ms; CE0.92ms; entropy/argmax0.49ms. The rest is copies/elementwise/rotary/other. GEMMs were attributed from real aten::mm operand shapes via External IDs, not names alone.
+
+CUDA-only capture agrees on116.24ms kernel sum and115.23ms GPU-busy union; its209.41ms first-to-last activity span still includes profiler overhead. Eager actual steps7/8 were171/169ms, CUDA-only207/209ms, CPU-op profile259/261ms. Therefore the profiled gap is NOT a measured removable CPU budget. Step9 recorder wall includes export and is excluded from throughput interpretation. Kernel sums overlap and cannot be added as wall-time shares.
+
+Logical roofline shapes: MLP4096x2560 times2560x9728:204.01GF and150.47MB minimum BF16 matrix traffic,1355.8F/B. Head4096x2560 times2560x151936:3.186TF and2.044GB minimum matrix traffic,1559.2F/B. These are calculated operand lower bounds, not measured DRAM/L2 counters. MLP's three forward and six backward projections across36layers account for~66.10TF useful work, about1.64PF/s over its40.19ms summed kernels. Head forward+dgrad+wgrad similarly~1.85PF/s. Plain BF16 GEMM replacement is not an obvious bandwidth target. Canonical first100 rows supervise75.8% of shifted positions, limiting ignored-label work savings.
+
+Native torch_compile default/inductor screen REJECTED:
+Same100 rows, labels, order, batch/layout digests, token counts and basecommit exactly. Firstloss exactly1.813846588 both, firstgradnorm25.5 eager versus25.375 compiled. Step2loss1.001858711 versus9.834568977; norm4.90625 versus228. Finalcompiledloss6.197 versus eager1.016. Compiled rate22070.38tokens/s,0.98169x eager,41.822GiB peak. A nonzero mathematical difference appears no later than the first backward/update. Repeated Triton mutation-analysis warnings name _swiglu_forward_kernel_tiled and Function argument index out of range; their causal role is NOT proven. No raw first-gradient or parameter-displacement snapshot was saved, so optimizer/RNG versus compiled-backward cause is unresolved. Do not try reduce-overhead as a performance candidate before this is understood.
+
+A useful next bounded diagnosis would capture eager/compiled preclip raw gradients, postclip gradients, first parameter displacement and optimizer/RNG state on the exact first batch through the production trainer. Preserve all loss/metric/normalizer behavior. No such GPU diagnostic was launched here.
+
+Target ranking:
+1.Qwen3-4B-Instruct-2507, opt-hf: cheapest valid dense target, exact checkpoint/data ready, one-GPU official row. Prioritize resolving compile-safe integration or narrow activationnorm/residual/clipping dispatch overhead after attribution. CE/metric fusion alone has little budget here; do not promise a large win. The native compile screen is a rejected config experiment, not an eligible code gain.
+2.Gemma4-26B-A4B-it, opt-gemma: clear output-head /30,tanh,*30 seam over262144vocab. Parent's standalone exact proof saved~2.2ms at4096; probable small end-to-end gain. Preserve staged BF16 rounding in forward and backward. Existing native RMSNorm, GeGLU and Flex masked attention already optimized; replacing them blindly duplicates prior work. No Gemma download here; exact checkpoint absent from cache.
+3.GPT-OSS20B, opt-gpt-oss: preserve existing verified modular work and cache/test investment. Canonical fullrows make padding optimizations no-ops; biasfusion helps only eligibleEP1. Prior EP2 bias extension was slower. Prior CE/metrics screens had small/unqualified end-to-end gains; no unverified lowprecision or routing-sensitive speed claims.
+
+Deprioritize Qwen3.5-35B-A3B for this deadline: official EP8/fullGC/fp32experts+nonexperts/hybridattention recipe,256experts/top8,40layers,H2048,M512,V248320. Exact checkpoint is not cached; cached122B-FP8 is a different model and precision, not a substitute. Mistral119B conversion needs~450GiB scratch per docs, beyond current local headroom.
+
+Sources: original scripts/benchmarks/reference/rows.yaml and corresponding configYAMLs; halo/trainers/sft.py:76 metric path; halo/model_loading/liger/fused_modules.py:80 native norm; agent-docs/optimization/{torch-compile,liger-kernels,flash-attention,throughput-benchmarks}.md; installed Transformers Gemma4ForConditionalGeneration.forward. Public pinned shape config URLs are in handoff.json. The standalone parent Gemma softcap result is separate evidence, not a Gemma training profile.

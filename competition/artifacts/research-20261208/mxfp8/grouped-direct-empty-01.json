@@ -1,0 +1,228 @@
+{
+  "status": "completed",
+  "cases": [
+    {
+      "m": 4096,
+      "k": 2880,
+      "n": 2880,
+      "counts": [
+        0,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        128,
+        256
+      ],
+      "ledger": {
+        "forward_useful_flops": 67947724800,
+        "forward_backward_useful_flops": 203843174400,
+        "bf16_forward_minimum_logical_bytes": 578027520,
+        "rhs_relayout_read_write_bytes_per_call": 1061683200,
+        "mx_forward_quant_payload_bytes": 285880320,
+        "warning": "Logical volumes only; no DRAM counters/roofline attainment. Actual quant+scale-swizzle+backward traffic higher; no training-step claim."
+      },
+      "vs_same_recipe": {
+        "forward": {
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "nonfinite_pairs": 0,
+          "reference_l2": 1029.0793784677157
+        },
+        "dgrad": {
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "nonfinite_pairs": 0,
+          "reference_l2": 0.034325133984953356
+        },
+        "wgrad": {
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "nonfinite_pairs": 0,
+          "reference_l2": 0.552938442154496
+        }
+      },
+      "vs_bf16": {
+        "forward": {
+          "relative_l2": 0.03768956154725866,
+          "max_abs": 0.0625,
+          "nonfinite_pairs": 0,
+          "reference_l2": 1030.0358212065976
+        },
+        "dgrad": {
+          "relative_l2": 0.03754310822371515,
+          "max_abs": 2.0265579223632812e-06,
+          "nonfinite_pairs": 0,
+          "reference_l2": 0.03433965969146545
+        },
+        "wgrad": {
+          "relative_l2": 0.0,
+          "max_abs": 0.0,
+          "nonfinite_pairs": 0,
+          "reference_l2": 0.552938442154496
+        }
+      },
+      "exact_same_recipe": [
+        true,
+        true,
+        true
+      ],
+      "timing": {
+        "bf16": [
+          {
+            "event_ms": 0.47868800163269043,
+            "wall_ms": 0.5385628901422024
+          },
+          {
+            "event_ms": 0.4745280146598816,
+            "wall_ms": 0.5102120339870453
+          },
+          {
+            "event_ms": 0.4700480103492737,
+            "wall_ms": 0.497699249535799
+          },
+          {
+            "event_ms": 0.4684799909591675,
+            "wall_ms": 0.49542682245373726
+          },
+          {
+            "event_ms": 0.46483200788497925,
+            "wall_ms": 0.48880279064178467
+          },
+          {
+            "event_ms": 0.504863977432251,
+            "wall_ms": 0.529794953763485
+          },
+          {
+            "event_ms": 0.4663040041923523,
+            "wall_ms": 0.4904349334537983
+          },
+          {
+            "event_ms": 0.4681920111179352,
+            "wall_ms": 0.49350690096616745
+          }
+        ],
+        "old_mx": [
+          {
+            "event_ms": 1.6676160097122192,
+            "wall_ms": 1.6948273405432701
+          },
+          {
+            "event_ms": 1.671231985092163,
+            "wall_ms": 1.6958178021013737
+          },
+          {
+            "event_ms": 1.6693120002746582,
+            "wall_ms": 1.6946019604802132
+          },
+          {
+            "event_ms": 1.6773120164871216,
+            "wall_ms": 1.7029228620231152
+          },
+          {
+            "event_ms": 1.6676160097122192,
+            "wall_ms": 1.6919472254812717
+          },
+          {
+            "event_ms": 1.6741119623184204,
+            "wall_ms": 1.698122825473547
+          },
+          {
+            "event_ms": 1.6692800521850586,
+            "wall_ms": 1.6942191869020462
+          },
+          {
+            "event_ms": 1.6804800033569336,
+            "wall_ms": 1.7073708586394787
+          }
+        ],
+        "direct_mx": [
+          {
+            "event_ms": 1.1407999992370605,
+            "wall_ms": 1.1674631386995316
+          },
+          {
+            "event_ms": 1.1390080451965332,
+            "wall_ms": 1.1653201654553413
+          },
+          {
+            "event_ms": 1.145151972770691,
+            "wall_ms": 1.171560026705265
+          },
+          {
+            "event_ms": 1.1478400230407715,
+            "wall_ms": 1.1716871522367
+          },
+          {
+            "event_ms": 1.0907520055770874,
+            "wall_ms": 1.11843878403306
+          },
+          {
+            "event_ms": 1.083359956741333,
+            "wall_ms": 1.1094468645751476
+          },
+          {
+            "event_ms": 1.1132160425186157,
+            "wall_ms": 1.1372868902981281
+          },
+          {
+            "event_ms": 1.1287039518356323,
+            "wall_ms": 1.160678919404745
+          }
+        ]
+      },
+      "median_ms": {
+        "bf16": 0.4692640006542206,
+        "old_mx": 1.6702719926834106,
+        "direct_mx": 1.1338559985160828
+      }
+    }
+  ],
+  "source_sha256": "1b9d07fd1654b3f0e90b911c2e01b3eaec31f4a0c42031471893845886d7e776",
+  "old_adapter": {
+    "torch": "2.11.0+cu130",
+    "torchao": "0.17.0+gitd9881220",
+    "ao_source": "/usr/local/lib/python3.12/dist-packages/torchao/prototype/moe_training/scaled_grouped_mm.py",
+    "ao_sha256": "194bbb6a8b5b5e73008e98af542a03a82ad54a45ab24977fdae839d5ea783315",
+    "native_kernels_available": true,
+    "adapter_sha256": "d89c6a564df56190fcf152cd280661e02a81062ab5d4fff3abbe8c19edffe806",
+    "license": "TorchAO BSD-3-Clause; imported implementation, no vendored modification",
+    "scale_calculation_mode": "RCEIL",
+    "block_size": 32,
+    "masters_outputs": "BF16",
+    "recipe_notes": {
+      "mx_all": "MX forward,dX,dW",
+      "mx_wgrad_bf16": "MX forward,dX;BF16 dW",
+      "mx_forward_only": "MX forward;BF16 dX,dW from original operands; explicit STE recipe"
+    }
+  },
+  "cuda_visible_devices": "2",
+  "gpu": "NVIDIA GB200",
+  "scope": "Same mathematical RCEIL HP-dW recipe, swapped native weight quantizer orientations; no BF16 RHS transpose. No training quality improvement is implied.",
+  "all_bf16_payloads_exact": true
+}

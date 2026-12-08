@@ -1,0 +1,12 @@
+{
+  "upstream": "https://github.com/pytorch/ao",
+  "installed_version": "0.17.0",
+  "installed_commit_prefix": "d9881220",
+  "license": "BSD-3-Clause",
+  "copied_upstream_sources": [
+    "installed_dense.py",
+    "installed_grouped.py"
+  ],
+  "role": "Read-only snapshots of installed APIs for reproducibility; not original participant code",
+  "prototypes": "Other files call or adapt these APIs; attribution required for any eventual integrated submission"
+}

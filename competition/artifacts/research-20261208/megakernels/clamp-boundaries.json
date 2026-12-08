@@ -1,0 +1,121 @@
+{
+  "checks": {
+    "clamp_exact": {
+      "0": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "1": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "2": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "3": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "4": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "5": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "6": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "7": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      }
+    },
+    "bias_rounding_tie": {
+      "0": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "1": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "2": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "3": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "4": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "5": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "6": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      },
+      "7": {
+        "exact": true,
+        "finite": true,
+        "relative_l2": 0.0,
+        "max_abs": 0.0,
+        "different": 0
+      }
+    }
+  },
+  "exact": true
+}

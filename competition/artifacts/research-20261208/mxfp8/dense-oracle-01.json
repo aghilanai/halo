@@ -1,0 +1,222 @@
+{
+  "status": "completed",
+  "cases": [
+    {
+      "m": 128,
+      "k": 2560,
+      "n": 151936,
+      "forward_flops": 99572776960,
+      "forward_backward_flops": 298718330880,
+      "bf16_three_gemm_minimum_logical_bytes": 2452389888,
+      "traffic_note": "Logical lower bound only; no measured DRAM/L2 or roofline attainment",
+      "recipes": {
+        "full_mx": {
+          "vs_bf16": {
+            "forward": {
+              "relative_l2": 0.037739591830185396,
+              "max_abs": 0.06201171875,
+              "nonfinite_pairs": 0,
+              "reference_l2": 1323.272798192988
+            },
+            "dgrad": {
+              "relative_l2": 0.037623571480297456,
+              "max_abs": 1.3828277587890625e-05,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.04406673953994884
+            },
+            "wgrad": {
+              "relative_l2": 0.037675915908022925,
+              "max_abs": 8.821487426757812e-06,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.6694597783278641
+            }
+          },
+          "vs_same_recipe_emulation": {
+            "forward": {
+              "relative_l2": 6.071983087838216e-06,
+              "max_abs": 0.00390625,
+              "nonfinite_pairs": 0,
+              "reference_l2": 1321.601041350982
+            },
+            "dgrad": {
+              "relative_l2": 0.000315101039476628,
+              "max_abs": 9.5367431640625e-07,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.044029132060918685
+            },
+            "wgrad": {
+              "relative_l2": 9.361011253249451e-07,
+              "max_abs": 2.384185791015625e-07,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.6691111145976526
+            }
+          }
+        },
+        "hp_dw": {
+          "vs_bf16": {
+            "forward": {
+              "relative_l2": 0.037739591830185396,
+              "max_abs": 0.06201171875,
+              "nonfinite_pairs": 0,
+              "reference_l2": 1323.272798192988
+            },
+            "dgrad": {
+              "relative_l2": 0.037623571480297456,
+              "max_abs": 1.3828277587890625e-05,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.04406673953994884
+            },
+            "wgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.6694597783278641
+            }
+          },
+          "vs_same_recipe_emulation": {
+            "forward": {
+              "relative_l2": 6.071983087838216e-06,
+              "max_abs": 0.00390625,
+              "nonfinite_pairs": 0,
+              "reference_l2": 1321.601041350982
+            },
+            "dgrad": {
+              "relative_l2": 0.000315101039476628,
+              "max_abs": 9.5367431640625e-07,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.044029132060918685
+            },
+            "wgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.6694597783278641
+            }
+          }
+        },
+        "forward_only": {
+          "vs_bf16": {
+            "forward": {
+              "relative_l2": 0.037739591830185396,
+              "max_abs": 0.06201171875,
+              "nonfinite_pairs": 0,
+              "reference_l2": 1323.272798192988
+            },
+            "dgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.04406673953994884
+            },
+            "wgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.6694597783278641
+            }
+          },
+          "vs_same_recipe_emulation": {
+            "forward": {
+              "relative_l2": 6.071983087838216e-06,
+              "max_abs": 0.00390625,
+              "nonfinite_pairs": 0,
+              "reference_l2": 1321.601041350982
+            },
+            "dgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.04406673953994884
+            },
+            "wgrad": {
+              "relative_l2": 0.0,
+              "max_abs": 0.0,
+              "nonfinite_pairs": 0,
+              "reference_l2": 0.6694597783278641
+            }
+          }
+        }
+      },
+      "timing_samples": {
+        "bf16": [
+          {
+            "event_ms": 0.47116801142692566,
+            "wall_ms": 0.5390760488808155
+          },
+          {
+            "event_ms": 0.4697279930114746,
+            "wall_ms": 0.49392320215702057
+          }
+        ],
+        "full_mx": [
+          {
+            "event_ms": 1.3346879482269287,
+            "wall_ms": 1.3608401641249657
+          },
+          {
+            "event_ms": 1.3148479461669922,
+            "wall_ms": 1.3396558351814747
+          }
+        ],
+        "hp_dw": [
+          {
+            "event_ms": 1.2900160551071167,
+            "wall_ms": 1.3148891739547253
+          },
+          {
+            "event_ms": 1.2563199996948242,
+            "wall_ms": 1.281800214201212
+          }
+        ],
+        "forward_only": [
+          {
+            "event_ms": 0.8416000008583069,
+            "wall_ms": 0.8682608604431152
+          },
+          {
+            "event_ms": 0.8249279856681824,
+            "wall_ms": 0.850629061460495
+          }
+        ]
+      },
+      "order": [
+        [
+          "bf16",
+          "full_mx",
+          "hp_dw",
+          "forward_only"
+        ],
+        [
+          "forward_only",
+          "hp_dw",
+          "full_mx",
+          "bf16"
+        ]
+      ],
+      "median_event_ms": {
+        "bf16": 0.47044800221920013,
+        "full_mx": 1.3247679471969604,
+        "hp_dw": 1.2731680274009705,
+        "forward_only": 0.8332639932632446
+      },
+      "timing_note": "Alternating forward/reverse recipe order, synchronized API window; submission gaps included. CPU contention possible; GPU0 has another independent experiment."
+    }
+  ],
+  "recipe": "E4M3/RCEIL/block32/BF16 masters and outputs",
+  "scope": "Synthetic dense projection, includes casts/layout/all backward; not full-model loss parity",
+  "license": "Imports installed TorchAO BSD-3-Clause; no vendored implementation changes",
+  "source_sha256": {
+    "/runs/research-20261208/mxfp8/dense_probe.py": "69306a21da2fa14555a1d87ed10464ea5a005ad0696c7995f079b4d4a7ea2500",
+    "/usr/local/lib/python3.12/dist-packages/torchao/prototype/mx_formats/mx_linear.py": "337f229332bb44ac125c8e5adc9f3dc95fd8a84c05ecd44bae129e853fae21a5",
+    "/usr/local/lib/python3.12/dist-packages/torchao/prototype/mx_formats/mx_tensor.py": "bf9d70d5be9bf00a4f963ce225d53462cfb71cdc99f12aa5823cf89016c9ad64",
+    "/usr/local/lib/python3.12/dist-packages/torchao/prototype/mx_formats/utils.py": "41ecbdb1b62595f8354d4ed430ce5321bac8778cd5963004c9352c4162273efe"
+  },
+  "torch": "2.11.0+cu130",
+  "torchao": "0.17.0+gitd9881220",
+  "cuda_visible_devices": "2",
+  "gpu": "NVIDIA GB200",
+  "capability": [
+    10,
+    0
+  ]
+}

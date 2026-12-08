@@ -1,0 +1,298 @@
+{
+  "scope": "Local ARM64 GB200 exploratory model-selection research only. Official submission work deferred by user. No Modal jobs, no publication score, no production/repository edits. GPU0 only; other GPUs may concurrently run. GPU0 released after completed jobs.",
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "base_commit": "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+  "image": "sha256:6dc97cb23334a740dec46cc5512f06858feb730d49e9daabcfeba2010939b3a4",
+  "gpu_uuid": "GPU-d8b3a6f6-d7da-271e-fd3b-16407415bb64",
+  "reference_row": "qwen3-4b-sft-1gpu",
+  "reference_math": "Immutable original config/data, fullBF16 SFT/noGC/Liger/FA4/AdamWBF16 SR; native row100steps. Compile screen adds only native compile settings and output path.",
+  "measurements": {
+    "measure-1024-cold": {
+      "recording": "/root/halo-runs/research-20261208/model-selection/measure-1024-cold/recording.json",
+      "steps": 100,
+      "rate_tokens_s_gpu": 6390.98773423759,
+      "mean_measured_step_ms": 160.22562436073235,
+      "peak_allocated_gib": 31.4346661567688,
+      "time_to_first_step_s": 42.56405997276306,
+      "first3_losses": [
+        2.115499973297119,
+        1.2328176498413086,
+        0.9264622330665588
+      ],
+      "first3_grad_norms": [
+        49.5,
+        11.625,
+        7.96875
+      ],
+      "last_loss": 0.9989805221557617,
+      "finite_losses_norms": true,
+      "data_verification": {
+        "rows_checked": 100,
+        "rows_missing": 0,
+        "label_mismatches": 0,
+        "first_label_mismatches": [],
+        "result": "exact match"
+      }
+    },
+    "measure-4096": {
+      "recording": "/root/halo-runs/research-20261208/model-selection/measure-4096/recording.json",
+      "steps": 100,
+      "rate_tokens_s_gpu": 22482.062863913216,
+      "mean_measured_step_ms": 182.18968716499054,
+      "peak_allocated_gib": 41.09950017929077,
+      "time_to_first_step_s": 27.45577049255371,
+      "first3_losses": [
+        1.8138465881347656,
+        1.0018587112426758,
+        0.9044592380523682
+      ],
+      "first3_grad_norms": [
+        25.5,
+        4.90625,
+        4.3125
+      ],
+      "last_loss": 1.016392707824707,
+      "finite_losses_norms": true,
+      "data_verification": {
+        "rows_checked": 100,
+        "rows_missing": 0,
+        "label_mismatches": 0,
+        "first_label_mismatches": [],
+        "result": "exact match"
+      }
+    },
+    "compile-default-4096": {
+      "recording": "/root/halo-runs/research-20261208/model-selection/compile-default-4096/recording.json",
+      "steps": 100,
+      "rate_tokens_s_gpu": 22070.38481585466,
+      "mean_measured_step_ms": 185.58806446625997,
+      "peak_allocated_gib": 41.82215642929077,
+      "time_to_first_step_s": 74.37532782554626,
+      "first3_losses": [
+        1.8138465881347656,
+        9.834568977355957,
+        8.861443519592285
+      ],
+      "first3_grad_norms": [
+        25.375,
+        228.0,
+        95.0
+      ],
+      "last_loss": 6.197022914886475,
+      "finite_losses_norms": true,
+      "data_verification": {
+        "rows_checked": 100,
+        "rows_missing": 0,
+        "label_mismatches": 0,
+        "first_label_mismatches": [],
+        "result": "exact match"
+      }
+    }
+  },
+  "compile_verdict": {
+    "status": "rejected_numerical_divergence",
+    "matched_evidence": {
+      "batch_digests": true,
+      "layout_digests": true,
+      "order_verification": true,
+      "tokens_per_step_list": true,
+      "samples_per_step_list": true,
+      "halo_commit": true
+    },
+    "first_loss_exact": true,
+    "step2_loss_baseline": 1.0018587112426758,
+    "step2_loss_compiled": 9.834568977355957,
+    "throughput_ratio_descriptive_only": 0.9816885999051558,
+    "warnings": "Repeated torch higher-order Triton mutation-analysis CompilationError/IndexError Function argument index out of range naming _swiglu_forward_kernel_tiled; warnings are NOT proven cause.",
+    "hypotheses": [
+      "Compiled backward or custom Triton mutation/alias integration changes first gradient; initial scalar loss identity does not prove tensor/gradient identity.",
+      "First optimizer update or its RNG/state interaction could differ. No saved raw gradients/updates in this screen, so cause unresolved."
+    ],
+    "next_bounded_diagnostic": "Same initial real checkpoint and canonical first batch: compare eager vs native compile raw gradients before clipping, clipped gradients, first parameter displacement and optimizer/RNG state; actual production trainer/optimizer, no forced guards. No further GPU diagnostic launched.",
+    "reduce_overhead": "Not attempted after default mode failed loss equivalence."
+  },
+  "profiles": {
+    "active_steps": [
+      7,
+      8,
+      9
+    ],
+    "CPU_shape_attribution": "/root/halo-runs/research-20261208/model-selection/profile-4096-analysis.json",
+    "CUDA_only": "/root/halo-runs/research-20261208/model-selection/profile-4096-cuda-analysis.json",
+    "kernel_groups_ms_per_step": {
+      "Dense MLP GEMM": {
+        "ms_per_step": 40.19473500000002,
+        "calls_total": 972
+      },
+      "Attention kernel": {
+        "ms_per_step": 18.147275333333344,
+        "calls_total": 648
+      },
+      "Attention/other GEMM": {
+        "ms_per_step": 15.840444666666675,
+        "calls_total": 1296
+      },
+      "Adam optimizer": {
+        "ms_per_step": 9.049049,
+        "calls_total": 6
+      },
+      "Gradient norm/clipping": {
+        "ms_per_step": 7.909147666666668,
+        "calls_total": 1158
+      },
+      "Activation norms": {
+        "ms_per_step": 7.522343000000006,
+        "calls_total": 876
+      },
+      "Copies/casts/elementwise (mixed)": {
+        "ms_per_step": 5.58849200000001,
+        "calls_total": 1740
+      },
+      "Vocabulary head GEMM": {
+        "ms_per_step": 5.175733999999999,
+        "calls_total": 9
+      },
+      "MLP activation": {
+        "ms_per_step": 3.2905083333333325,
+        "calls_total": 216
+      },
+      "Other": {
+        "ms_per_step": 2.4334690000000094,
+        "calls_total": 546
+      },
+      "Cross entropy": {
+        "ms_per_step": 0.9192163333333333,
+        "calls_total": 3
+      },
+      "Rotary": {
+        "ms_per_step": 0.7186283333333332,
+        "calls_total": 216
+      },
+      "Metrics entropy/argmax": {
+        "ms_per_step": 0.4901683333333334,
+        "calls_total": 3
+      }
+    },
+    "cuda_only_kernel_sum_ms": 116.23814666666667,
+    "cuda_only_busy_union_ms": 115.22830045572917,
+    "cuda_only_span_ms": 209.412078125,
+    "profiling_overhead": {
+      "eager_steps7_8_ms": [
+        171.108182054013,
+        169.37316302210093
+      ],
+      "cuda_only_steps7_8_ms": [
+        207.43007212877274,
+        209.4593639485538
+      ],
+      "cpu_profile_steps7_8_ms": [
+        258.86056991294026,
+        260.66567096859217
+      ]
+    },
+    "caveats": [
+      "Kernel sums overlap; not additive wall-time shares.",
+      "Step9 recorder includes export; exclude from latency interpretation.",
+      "CPU-op profiling increases span; CUDA-only still adds overhead. No observed activity is not proof of removable CPU time.",
+      "First profile attempt failed before training due external profile.py shadowing stdlib profile; renamed profile_qwen.py. Failed log preserved."
+    ]
+  },
+  "roofline_shape_estimates": {
+    "qwen_mlp_forward": {
+      "M": 4096,
+      "K": 2560,
+      "N": 9728,
+      "BF16_ideal_input_output_bytes": 150470656,
+      "flops": 204010946560,
+      "ideal_arithmetic_intensity_flop_per_byte": 1355.8188153310105,
+      "caveat": "Logical lower-bound matrix traffic only, not measured DRAM/L2"
+    },
+    "qwen_head_forward": {
+      "M": 4096,
+      "K": 2560,
+      "N": 151936,
+      "BF16_ideal_input_output_bytes": 2043543552,
+      "flops": 3186328862720,
+      "ideal_arithmetic_intensity_flop_per_byte": 1559.2174972740684,
+      "caveat": "Logical lower-bound matrix traffic only, not measured DRAM/L2"
+    }
+  },
+  "target_ranking": [
+    {
+      "rank": 1,
+      "model": "Qwen3-4B-Instruct-2507",
+      "track": "opt-hf",
+      "reason": "Exact checkpoint now cached; 1GPU official row and dense gradients make targeted optimization inexpensive to validate. MLP GEMMs40.19ms +attention18.15ms dominate; CE0.92ms/metrics0.49ms are small. Compile must be fixed/diagnosed before use.",
+      "candidate": "Narrow compile-safe integration/graph capture only after raw-gradient diagnosis; alternatively exact norm/residual or clipping fusion if fresh microbench evidence supports it. BF16 GEMMs already strong; do not promise large gain."
+    },
+    {
+      "rank": 2,
+      "model": "google/gemma-4-26B-A4B-it",
+      "track": "opt-gemma",
+      "reason": "Concrete unfused full-vocabulary /30,tanh,*30 head seam; parent standalone exact proof ~2.2ms saving at4096. Existing norms/GeGLU/Flex attention already optimized.",
+      "candidate": "Staged-BF16-rounding softcap autograd fusion; end-to-end gain likely small, require profile before52GB download/EP2 qualification.",
+      "cached": false
+    },
+    {
+      "rank": 3,
+      "model": "openai/gpt-oss-20b / pinned BF16 mirror",
+      "track": "opt-gpt-oss",
+      "reason": "Highest existing evidence/cache reuse; existing bias fusion relevant EP1. Canonical fullrows make padding opts no-ops; EP2 fusion extension was slower and fullmodel CE/metrics gains small or unqualified.",
+      "candidate": "Retain verified modular kernels; avoid recycling rejected routing-sensitive or lowprecision claims."
+    }
+  ],
+  "deprioritized": [
+    {
+      "model": "Qwen3.5-35B-A3B",
+      "why": "Official EP8,fp32experts/nonexpert params,reentrantGC,hybridlinear attention; public checkpoint not cached. Cached122B-FP8 is different model/precision and not a substitute. Larger validation and download burden; existing GLU/GDNnorm/FA are already optimized."
+    },
+    {
+      "model": "Mistral Small4",
+      "why": "119B conversion/download/storage and8GPU qualification disproportionate; docs report~450GiB disk required."
+    }
+  ],
+  "public_shape_sources": [
+    "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507/raw/cdbee75f17c01a7cc42f958dc650907174af0554/config.json",
+    "https://huggingface.co/google/gemma-4-26B-A4B-it/resolve/4d7ae4984b7db7de8f8457170b3f1a419ee76d52/config.json",
+    "https://huggingface.co/Qwen/Qwen3.5-35B-A3B/resolve/59d61f3ce65a6d9863b86d2e96597125219dc754/config.json"
+  ],
+  "artifact_sha256": {
+    "analyze_trace.py": "6a3bed2c7e1e8c6489f3be59d2ee397601e8a53247b7f2c1aadffb352ea7ed76",
+    "checkpoint.json": "27acecd529c94c23300fceb0fb1e4c9ecc7487259ab7d83247fa7cd5cd615d26",
+    "compile-default-4096/config.yaml": "98186877e89ce12433a27191221d7fd99530cb7592a2d227359cfd7cce59f7c3",
+    "compile-default-4096/provenance.json": "acd0348e3e8aaf9c6041f1c16a78a3054dd0752252d9f73fb1b8e59227c762f2",
+    "compile-default-4096/recording.json": "aaaa4abb7e4294db270ab7d823c5ec20712a51dad50e5d007f9418774ef0f28a",
+    "compile-default-4096.log": "332fbf4f0e6e2fa0d067a8606f0b27767d8ed8af2fe875182f78e9ed3c14a80e",
+    "compile_screen.py": "6f2426bf9b2a8b75891a3c8ec3038724d9c595f939956a0644cd3f018649f4ff",
+    "container.sh": "7c14f6b069ae5c4bc7859f1e492a7d0969aceccf4dbd969ef838d4409ebcaeae",
+    "measure-1024-cold/config.yaml": "33414e4f4c638557e1c347f045d10cc016dffba865e642af8c1a0a121334a8e9",
+    "measure-1024-cold/launch.json": "c5943dd9892079b74eff96e9a8216baf854bbb088d1646111e4d380a9fe26f22",
+    "measure-1024-cold/measure.json": "79d88e41933026b424696937a3089ad322201a87a52d1f8a8f1e15a936e2e77c",
+    "measure-1024-cold/recording.json": "7d6e9107013c9986b5ab118359a799d89b0ee9f078ce6fcc3dac1e72c407ca6a",
+    "measure-1024-cold.log": "7ebfa40e1999e6efbee1399c1290fbf5faf1f0457299b7d5a10d9d7420632967",
+    "measure-4096/config.yaml": "87fe06069140e9a0a59fc590e8a858f3437b88faea879081b0edd0f0ea10258b",
+    "measure-4096/launch.json": "4edd4966a7c23ad83242ff177c474053b0f3bfea980e29b17fd9f7b72bfc5f4a",
+    "measure-4096/measure.json": "b133c510b846c6c69afdeac1dfc61eb22dd128c19beda550bea52af69283f314",
+    "measure-4096/recording.json": "a8c33b08d683a8dda56dd22a8ba536b3a3d1b5ad2cf8b429eb00783e446610d7",
+    "measure-4096.log": "ef687cc7284edf426093f586b5de4c0f9942b318c182b2d7102058fa65c7b169",
+    "prepare.log": "4d54f11e7168ad8e97e88891059a130fe693b42e49b9c46d83243f8552f7d169",
+    "prepare.py": "531a6b4f1e0fd664ae3eb40500681b70cedd9c22f505a4a085361294a953a9fb",
+    "profile-4096-02/config.yaml": "cc024e94915b63e36339347bee921976b7fe0991201c94e7697b3bda32c47c5d",
+    "profile-4096-02/provenance.json": "1f5c8ea6b36a43d71522e8bea9d24eb58283b33520f033eb234b8c90ea56559f",
+    "profile-4096-02/recording.json": "866d7cad8c2da38b4ef0aaa5cd25a1d0b8073c559e093a469ec16ba8e13fc721",
+    "profile-4096-02/trace/trace-cycle1-rank00.trace.json.gz": "67b0ef1bd6761a9bcb97e211ee92b48be8e2744340d0c83ea5341396272b40f4",
+    "profile-4096-02.log": "0c8cfbb6fec0c75f2da2e3e794807f984027dc1c0be38709ddd8ca7aaf66a310",
+    "profile-4096-analysis.json": "2fd3cfb2dd9cfa6f8eeeffdd542d08f22f7b02815d75095675f1ff1353371b6b",
+    "profile-4096-cuda/config.yaml": "fd1a879ebc176725e869bf5a94831d5820883bfc50182cf92681c0e48eb19226",
+    "profile-4096-cuda/provenance.json": "437b278cfadfba0973683fdde47a7ae29f473d6d1079bdef63fd03e253465f6e",
+    "profile-4096-cuda/recording.json": "1ea15de60e0a6e0e49aa3f1d0d5d5cee3a9db76539597556eec432a5a1442720",
+    "profile-4096-cuda/trace/trace-cycle1-rank00.trace.json.gz": "7cb38344e4e634fcd1494edd1251fe8b54858d12f215a3720b1dc640341facb9",
+    "profile-4096-cuda-analysis.json": "e31a18da56a2a63880461929f29a37ac694456dacafcd321569bfed976ec9501",
+    "profile-4096-cuda.log": "c6e1f88638e62d9b4f48252dba15a496faea2e99d3f5870785ae86f25e5cdf76",
+    "profile-4096.log": "15d6f0840eb318e9c8b1092fe895cac0871849f5543a24e26f3e8599719019e9",
+    "profile_qwen.py": "52fb9cffc56f570fb2cac9f0295bfe049af17fc873517e9da40ab29e0ea930f5",
+    "profile_qwen_cuda.py": "5179a8688e0ab19d962a581024e3d4fbfe3b64aa31ae93122dd98c4141f2d687",
+    "summarize.py": "77a15eb54269062caa8d328988f56d06cd366030f56eaf6b484153680600e797"
+  }
+}
