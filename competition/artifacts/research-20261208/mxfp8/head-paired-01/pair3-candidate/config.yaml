@@ -1,0 +1,36 @@
+# Qwen3-4B full SFT on one GPU, gradient checkpointing off, Liger on as the single-GPU dense table measures it.
+# Derived from examples/sft/qwen3/qwen3-4b-ultrachat.yaml; launched with PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True.
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+model_revision: cdbee75f17c01a7cc42f958dc650907174af0554
+assistant_message_template: "<|im_start|>assistant\n"
+use_liger_kernel: true
+use_peft: false
+learning_rate: 2.0e-05
+gradient_checkpointing: false
+max_length: 4096
+train_on_completions_only: true
+remove_unused_columns: false
+
+# --- Protocol: the same in every reference config (agent-docs/optimization/reference-benchmarks.md) ---
+dataset: /runs/research-20261208/model-selection/reference/data/qwen3-4b-sft-1gpu/s4096/halo
+per_device_train_batch_size: 1
+per_device_eval_batch_size: 1
+gradient_accumulation_steps: 1
+max_steps: 100
+train_sampling_strategy: sequential
+average_tokens_across_devices: true
+optim: adamw_torch_fused
+lr_scheduler_type: constant
+warmup_steps: 0
+weight_decay: 0.0
+max_grad_norm: 1.0
+seed: 42
+data_seed: 42
+save_strategy: "no"
+eval_strategy: "no"
+output_dir: /runs/research-20261208/mxfp8/head-paired-01/pair3-candidate/output
+logging_steps: 1
+logging_first_step: true
+report_to: none
+dataloader_num_workers: 2
+enable_efficiency_metrics: true

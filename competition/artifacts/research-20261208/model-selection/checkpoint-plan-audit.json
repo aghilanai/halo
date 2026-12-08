@@ -1,0 +1,114 @@
+{
+  "scope": "Source-only checkpoint planner opportunity audit; no GPU jobs, compilation, implementation or measured new speedup.",
+  "sources": {
+    "planner": {
+      "path": "/root/repos/tax/halo-attention-padding/halo/models/gradient_checkpointing_plan.py",
+      "sha256": "8002e18d9f7837a711e340d0ded3c8dc7a45f04b1afa44ae62f586a6ba99b811",
+      "base_identical": true
+    },
+    "callback": {
+      "path": "/root/repos/tax/halo-attention-padding/halo/callbacks/gradient_checkpointing_plan.py",
+      "sha256": "b6f0760e9fbc7b5d9434c10ae14cb2d54af43b98ee3753f5d39dc71730723f8f",
+      "base_identical": true
+    },
+    "fsdp": {
+      "path": "/root/repos/tax/halo-attention-padding/halo/distributed/fsdp.py",
+      "sha256": "d16c228562f13cd6a792a916d78204d1133bd3d5bb02dff5c98909fb7f116124",
+      "base_identical": true
+    },
+    "arguments": {
+      "path": "/root/repos/tax/halo-attention-padding/halo/configs/script_arguments.py",
+      "sha256": "269cb3a88b80c6b9d5240d17094f376c67871e3b5ee2bd2862b68d2f69697781",
+      "base_identical": true
+    },
+    "sft": {
+      "path": "/root/repos/tax/halo-attention-padding/scripts/training/sft.py",
+      "sha256": "c7993124094f818c9aac7ce1f7f6d57ebea58fbca20106e9ec3bdaa748ab822c",
+      "base_identical": false
+    },
+    "canonical_data": {
+      "path": "/root/repos/tax/halo-attention-padding/scripts/benchmarks/reference/data.py",
+      "sha256": "6612ccef1a3e1f726aaf0b6d9534cae97c51023ac8757ce21a0f581508c74ef8",
+      "base_identical": true
+    },
+    "row": {
+      "path": "/root/repos/tax/halo-attention-padding/scripts/benchmarks/reference/configs/gpt-oss-20b-sft-par-ep1.yaml",
+      "sha256": "647859653f73042b40e42d4285ad7615ffb94b56bfcda7357b84c4a0c4329d19",
+      "base_identical": true
+    },
+    "docs": {
+      "path": "/root/repos/tax/halo-attention-padding/agent-docs/training-methods/callbacks.md",
+      "sha256": "682af1592e5e106d0f39e6e810223e8aba0c5ba05528c4d4cbfb3df68f68c314",
+      "base_identical": true
+    },
+    "aux": {
+      "path": "/root/repos/tax/halo-attention-padding/halo/models/moe/router_aux_gradient.py",
+      "sha256": "aa553ccb2fbaad8097b5b8bfa3a4f079b67ea5c17bb8c8f1510e6d28c8314baa",
+      "base_identical": true
+    }
+  },
+  "source_commits": {
+    "/root/repos/tax/halo-attention-padding": "18a61ffbcc863b215175be394727d24f7a7c76ec",
+    "/root/repos/tax/halo-original-baseline": "37fee13fca39a47b7ee4d3b357ec468f66b514ff"
+  },
+  "source_pointers": {
+    "default_off": "arguments:279",
+    "packed_eligibility": "planner:68; sft:174",
+    "canonical_full_rows": "canonical_data:115,140",
+    "probe": "callback:54,85,153",
+    "memory_prediction": "planner:127",
+    "policy_frontier": "planner:138",
+    "memory_budget": "planner:150",
+    "preserved_scoped_functions": "planner:199",
+    "fsdp_grouping": "fsdp:46,221",
+    "documentation": "docs:126",
+    "aux_carrier": "aux:81"
+  },
+  "stock_behavior": {
+    "measure_step": 2,
+    "applied_from_step": 3,
+    "checkpointed_counts_gptoss24": [
+      0,
+      3,
+      6,
+      8,
+      12,
+      24
+    ],
+    "memory_fraction_ep1": 0.85,
+    "memory_fraction_ep_gt1": 0.75,
+    "model": "Largest measured layer activation delta applied uniformly; rank-max peaks/recompute/fragmentation, rank-min checkpoint input; nonallocator usage deducted.",
+    "safety": "Scoped checkpoint functions retained, only layer flags changed; rank agreement and unfinished-run conservative restart floor.",
+    "limitations": [
+      "One measured step, no ongoing replanning.",
+      "Only packed metadata accepted, not independently proven fixed geometry.",
+      "Coarse checkpoint-count frontier; conservative largest-layer approximation."
+    ],
+    "official_ep1": "Full reentrant checkpointing, plan omitted/default off, canonical full-length rows; no kit/config edits proposed."
+  },
+  "canonical_metadata_evidence": {
+    "path": "/root/halo-runs/research-20261208/model-selection/reference/data/qwen3-4b-sft-1gpu/s1024/halo/metadata.json",
+    "sha256": "b0021773c486b9c99eafb2fd97b74f09e8264251ba3f5fcdb055def4f31af34b",
+    "packed": false,
+    "qualification": "Actual Qwen canonical artifact demonstrates shared reference writer behavior; GPTOSS source uses same writer. No GPTOSS metadata artifact was separately read in this audit."
+  },
+  "opportunities": [
+    {
+      "hypothesis": "Prove fixed collated token geometry independently of document packing, admitting canonical rows without changing masks, labels, data or auxiliary batch composition.",
+      "status": "New capability, not implemented."
+    },
+    {
+      "hypothesis": "Finer checkpoint masks and per-layer activation/lifetime estimates avoid fallback from >12 needed checkpointed GPTOSS layers directly to all24.",
+      "status": "New algorithm candidate; requires memory and correctness validation."
+    }
+  ],
+  "activation_caveat": "Existing auto is opt-in and off in the official command. Improving auto alone is inert there. Merely enabling an existing flag or changing its default is not an algorithmic improvement. Any new general activation must be explicit and compared under identical base/head commands.",
+  "quality_requirements": [
+    "Preserve production configure_moe_balancing and actual router aux keep/inject coverage for selected layers.",
+    "Keep native precision, sinks, routing, row composition, normalization, optimizer and clipping.",
+    "Deterministic raw gradients, first/final updates, losses, aux contribution, and checkpoint resume validation.",
+    "Retain rank consensus, reserve/fragmentation accounting, and source-bound restart provenance."
+  ],
+  "gain_assessment": "No new speedup measured. Removing substantial whole-layer recomputation can plausibly offer10\u201320%, but improvement over existing auto may be much smaller. Existing docs report25.5% for packed dense8192 and within0.4% of best fixed policy for two other tested workloads; those are upstream claims, not this audit measurements.",
+  "fsdp_assessment": "Stock grouping is2 layers without forward resharding and1 with resharding, with mixed-dtype/call-count guards. Prior project grouping4 screen lost1.8% and increased memory; prior copy microkernel improvement did not survive full-model timing. Revisit only with fresh specific trace evidence, not generic wider buckets."
+}

@@ -1,0 +1,58 @@
+{
+  "status": "exploratory_screen",
+  "loss_checks": {
+    "step1_loss": {
+      "head": [
+        1.8180805444717407
+      ],
+      "band": [
+        1.795708122253418,
+        1.8319850540161133
+      ],
+      "outside": [],
+      "pass": true
+    },
+    "loss_band": {
+      "pass": true,
+      "outside": []
+    },
+    "loss_mean": {
+      "pass": true,
+      "outside": []
+    }
+  },
+  "exact_inputs": {
+    "batch_digests": true,
+    "layout_digests": true,
+    "tokens_per_step_list": true,
+    "samples_per_step_list": true,
+    "order_verification": true,
+    "data_verification": true
+  },
+  "all_screen_checks_passed": true,
+  "baseline_first_loss": 1.8138465881347656,
+  "candidate_first_loss": 1.8180805444717407,
+  "baseline_mean2plus": 1.069098245615911,
+  "candidate_mean2plus": 1.0709978065105399,
+  "max_relative_loss_delta": 0.005989139483901225,
+  "norm_ratio_range": [
+    0.9748427672955975,
+    1.0594594594594595
+  ],
+  "all_norms_finite_positive": true,
+  "tokens_per_second": {
+    "baseline": 21938.309803306547,
+    "candidate": 23680.399282687344
+  },
+  "throughput_ratio": 1.0794085549433816,
+  "memory_gib": {
+    "baseline": 41.10047674179077,
+    "candidate": 41.10047674179077
+  },
+  "coverage": {
+    "baseline": 100,
+    "candidate": 100,
+    "candidate_fallback": 0
+  },
+  "warning": "Single ordered pair on shared node; no officialrepeat/noisegate, no verified throughput win. Shape/count invariants checkedbywrapper; original stock losses/rowchecks used unchanged."
+}

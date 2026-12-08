@@ -1,0 +1,36 @@
+LP-FA4 compatibility audit, 2026-12-08. Source-only; no GPU launch, installation, repository edit or Modal work.
+
+Conclusion: do not benchmark this release as Qwen causal GQA or GPT-OSS training. The public MXFP8 implementation has genuine forward/backward, but explicitly supports noncausal head-dimension128 MHA only. Extending causal/GQA/local/sink semantics is kernel development, not a lightweight Python backport. Removing guards would not validate those paths.
+
+Public source pin: facebookresearch/ads_model_kernel_library commit cdd7f669d582069651a7a1ce8522470efa08ee81, lp_fa4 subtree. Tree contains64files/~2.35MB. Only selected source/docs/license files were copied to this external directory. No public code was integrated into Halo.
+
+Installed immutable ARM image: torch2.11.0+cu130, flash-attn-4 4.0.0b37, CUTLASS DSL4.6.2, Quack0.6.4, TVM-FFI0.1.12, cuda-bindings13.3.1, torch-c-dlpack-ext0.1.5. CPU inspection left CUDA uninitialized. Installed flash_attn/cute/interface.py has no MXFP8 implementation/API or block-scale tensors. Its FP8 input path uses optional per-batch/KV-head descales and raises NotImplementedError at line861 when requires_grad is true. That path is ordinary FP8 forward, not end-to-end MXFP8 training.
+
+Upstream requirements: Python3.12/Linux/CUDA13/SM10x. Tested direct pins are torch2.13.0, CUTLASS DSL4.6.1, Quack0.6.2, TVM-FFI0.1.13.post3, cuda-bindings13.3.1, torch-c-dlpack-ext0.1.5. Package metadata pins CUTLASS/Quack and leaves torch unversioned; tested version mismatch alone does not prove a compiler incompatibility. We did not install, downgrade or claim4.6.2 compile compatibility because the semantic guards already exclude the target.
+
+Public high-level API:
+Mxfp8VarlenMeta.from_lengths
+quantize_mxfp8_varlen
+mxfp8_flash_attn_varlen_forward
+mxfp8_flash_attn_varlen_backward
+Packed BF16/FP32 input shape(tokens,heads,128), separate128-token padded scale storage, RCEIL default, dual contraction orientations. Backward defaults to BF16 dQ/dK/dV compatibility outputs; optional output_mxfp8_dkv returns quantized dK/dV plus scales. dQ accumulation defaults FP32; optional FP16 mode has additional precision assumptions. This is real lowprecision backward, not an inference-only claim.
+
+Hard exclusions confirmed in actual source:
+- cute/mxfp8.py:403–444 high-level forward has no causal/window/sink options; validates K/V head count equal Q.
+- cute/interface.py:981–1027 internal blockscaled forward requiresD128/MHA and rejects causal, window, packedGQA, sinks, custom masks/scores, softcap and auxiliary data.
+- cute/interface.py:1030–1089 external-scale path repeats those refusals.
+- cute/interface.py:2274 onward rejects causal/local/deterministic FP8 backward.
+- cute/flash_bwd_sm100.py:126–135 kernel constructor itself asserts equal Q/KV head ratio1 and noncausal/nonlocal/nondeterministic operation.
+Qwen3-4B's actual head geometry is32Q/8KV,D128 and causal attention. GPT-OSS additionally usesD64 and sliding-window/sink behavior. None is admitted by this MXFP8 release. Repeating K/V to MHA would still leave causality unsupported and would change memory/work; it is not a valid drop-in comparison.
+
+The upstream benchmark prequantizes outside the timed kernel window and commonly returns quantized dK/dV. Any future target-compatible benchmark must include Q/K/V and dO quantization plus necessary gradient dequantization, preserve causal/GQA behavior, and compare actual BF16 outputs/raw dQ/dK/dV (including zero/extreme scales and ragged boundaries) before training. No target-shape speedup or quality result is claimed here. The blog's GB300 recommendation-workload results do not establish Qwen SFT quality.
+
+License: Meta-authored LP-FA4 is Apache2.0; vendored FA4 runtime retains BSD3-Clause LICENSE and AUTHORS, based on upstream6a94f8b906cf5ab944385d64707f9387f3dd6be9. Keep these notices and record public upstream reuse/builds_on if any future integration occurs. No proprietary source was accessed.
+
+Practical alternative: retain installed BF16 causal FA4. Qwen4k measured attention kernels~18.15ms/step, while activationnorm~7.52ms and rotary~0.72ms span all layers. A precision-preserving Q/K norm+RoPE fusion could remove an intermediate and launch overhead, but those norms already use Liger, and backward must preserve shared norm-weight reduction and rounding. The logical forward intermediate traffic ceiling is~3.02GB over36layers at4k, before cache effects; this is a modest opportunity, not a promised large gain. Do not remove document masks, change GQA, demote sinks or switch to noncausal kernels for speed.
+
+Evidence URLs:
+https://pytorch.org/blog/low-precision-flash-attention-4-end-to-end-block-scaled-attention-for-blackwell/
+https://github.com/facebookresearch/ads_model_kernel_library/tree/cdd7f669d582069651a7a1ce8522470efa08ee81/lp_fa4
+https://github.com/facebookresearch/ads_model_kernel_library/blob/cdd7f669d582069651a7a1ce8522470efa08ee81/lp_fa4/src/lp_fa4/cute/interface.py
+https://github.com/facebookresearch/ads_model_kernel_library/blob/cdd7f669d582069651a7a1ce8522470efa08ee81/lp_fa4/src/lp_fa4/cute/flash_bwd_sm100.py

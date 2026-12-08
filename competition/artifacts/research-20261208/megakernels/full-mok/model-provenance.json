@@ -1,0 +1,10 @@
+{
+  "model": "Qwen/Qwen3-30B-A3B",
+  "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+  "config_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B/resolve/ad44e777bcd18fa416d9da3bd8f70d33ebb85d39/config.json",
+  "config_sha256": "2850ddb3bf7aecad20b611e2d44f3077fc8193f4827c93beddd4c02ad63c2297",
+  "license": "Apache-2.0 (model card)",
+  "halo_family": "qwen3_moe",
+  "halo_reference_row": null,
+  "scope": "Native architecture; synthetic weights/activations and fixed routing, no checkpoint download"
+}

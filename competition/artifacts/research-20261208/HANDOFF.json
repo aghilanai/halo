@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-08T07:43:19.771748+00:00",
+  "updated_utc": "2026-12-08T08:00:37.907013+00:00",
   "submission_status": "DEFERRED_BY_USER: no completed public/judged submission; resume only when user returns to submission preparation",
-  "research_status": "ACTIVE: local optimization and profiling on four GB200 GPUs authorized",
+  "research_status": "Local research checkpoint complete. All GPU experiments idle. Continue optimization when work resumes; official submission tasks remain deferred.",
   "authorization": {
     "modal_total_cap_usd": 600,
     "local_gpus": [
@@ -69,8 +69,8 @@
   "research_findings": [
     {
       "candidate": "Qwen dense head MXFP8",
-      "status": "component win only; fulltrainingquality test pending",
-      "detail": "M4096 K2560 N151936 BF16F+B6.480ms vs fullMX5.464, HPdW5.840, forward-only5.976; quantization included. Smallshapes maylose. Prior all-layerGPTOSS MXFP8 failedquality."
+      "status": "No verified end-to-end speedup; retain as research only",
+      "detail": "Qwen3-4B pinned official checkpoint, local ARM GB200 GPU2, canonical4096 batch1, three100-step pairs after discarded warmups. Original loss/data/source gates pass; no long-run quality proof. Throughput ratios0.9688466,1.0128979,1.0726757; raw median rate ratio1.0207671, original noise margin10.0316%, noise-adjusted speedup1.0. Gradient norm ratio observed0.8022..2.2; finite does not establish gradient parity. No production promotion."
     },
     {
       "candidate": "Gemma staged BF16 softcap",
@@ -91,6 +91,16 @@
       "candidate": "NCCL Extensions",
       "status": "future research only",
       "detail": "EP alternativeDeepEP; ND forCP; M2N forweight-sync. CurrentpackageNCCL>=2.32.3 vsHalo2.31.2; notdrop-inEP1speedup; finalimageinstallsnothing."
+    },
+    {
+      "candidate": "Low-precision FlashAttention4 public MXFP8",
+      "status": "Not usable for target semantics at inspected revision",
+      "detail": "Public API rejects causal/GQA/local/sink targets needed here; source audit retained, no GPU experiment launched."
+    },
+    {
+      "candidate": "Full CuTeMoK training schedule",
+      "status": "Prepared, not launched",
+      "detail": "Pinned Qwen3-30B-A3B one-layer BF16 balanced/skew fullF+B harness. Exact command and remaining validation in megakernels/full-mok/CHECKPOINT.json and PLAN.txt."
     }
   ],
   "local_paths": {
@@ -520,7 +530,294 @@
       "source": "/root/halo-runs/research-20261208/megakernels/validation.json",
       "bytes": 969,
       "sha256": "a8609b1026c84d89b46a6b41b9a632dd53b7398124dc40559fc57e5e3f51b605"
+    },
+    {
+      "path": "attention/audit.json",
+      "source": "/root/halo-runs/research-20261208/attention/audit.json",
+      "bytes": 2590,
+      "sha256": "78d9010cc2548ef2f5721868d646ac85d3e178cb567607490971286975cd122b"
+    },
+    {
+      "path": "attention/FA4-MXFP8-AUDIT.txt",
+      "source": "/root/halo-runs/research-20261208/attention/FA4-MXFP8-AUDIT.txt",
+      "bytes": 5134,
+      "sha256": "3b4bb23bf9bda04e4e0424aa39aa847f54f62fac4f5e6009854fdca627c5ee35"
+    },
+    {
+      "path": "model-selection/checkpoint-plan-audit.json",
+      "source": "/root/halo-runs/research-20261208/model-selection/checkpoint-plan-audit.json",
+      "bytes": 6320,
+      "sha256": "44594f9e34e26a29fb05c268acf7954f383c2e93cc54b064947fba51cf8dc548"
+    },
+    {
+      "path": "model-selection/head-screen-independent-audit.json",
+      "source": "/root/halo-runs/research-20261208/model-selection/head-screen-independent-audit.json",
+      "bytes": 1613,
+      "sha256": "e3a7341df4003cb96a60778f4aad683fc4044809c7648cf900c477a69b2e9977"
+    },
+    {
+      "path": "mxfp8/head-screen-01/screen-audit.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-screen-01/screen-audit.json",
+      "bytes": 1507,
+      "sha256": "ac15a8dbaf3fd26f8427e244535c7516f585a41e43079235ea83b3945953c81a"
+    },
+    {
+      "path": "mxfp8/run_head_paired.py",
+      "source": "/root/halo-runs/research-20261208/mxfp8/run_head_paired.py",
+      "bytes": 6034,
+      "sha256": "d8a39118f33127497ad4c90756cdd2fca7d0c56f626202257582f000b6c1c95a"
+    },
+    {
+      "path": "mxfp8/audit_head_paired.py",
+      "source": "/root/halo-runs/research-20261208/mxfp8/audit_head_paired.py",
+      "bytes": 6754,
+      "sha256": "76f22b4b9ae6ce44720066043383b0976f2da5ac8ff49a293775b4f792b40ce1"
+    },
+    {
+      "path": "megakernels/full-mok/CHECKPOINT.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/full-mok/CHECKPOINT.json",
+      "bytes": 2488,
+      "sha256": "29d9ef2c8cd9d4e3806632052d1c7ac91c4c1f73b4e78ea89dbe8b19134d9690"
+    },
+    {
+      "path": "megakernels/full-mok/PLAN.txt",
+      "source": "/root/halo-runs/research-20261208/megakernels/full-mok/PLAN.txt",
+      "bytes": 3454,
+      "sha256": "2c391bf63c3ad9480320228516eda1632b863b25681b09c65ce2b02fee40d0cf"
+    },
+    {
+      "path": "megakernels/full-mok/bench_full_mok.py",
+      "source": "/root/halo-runs/research-20261208/megakernels/full-mok/bench_full_mok.py",
+      "bytes": 9669,
+      "sha256": "24b6a83bd43ca70ec77a710e9237cfbe61ad71a19d7d8874a7e5258f30302bad"
+    },
+    {
+      "path": "megakernels/full-mok/model-provenance.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/full-mok/model-provenance.json",
+      "bytes": 510,
+      "sha256": "4042266d2b61baab18b67a13bd704f69fb49af20c9ae2433b531c0df4a3c529c"
+    },
+    {
+      "path": "megakernels/full-mok/qwen3-30b-config.json",
+      "source": "/root/halo-runs/research-20261208/megakernels/full-mok/qwen3-30b-config.json",
+      "bytes": 963,
+      "sha256": "2850ddb3bf7aecad20b611e2d44f3077fc8193f4827c93beddd4c02ad63c2297"
+    },
+    {
+      "path": "mxfp8/head-paired-01/driver.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/driver.json",
+      "bytes": 23573,
+      "sha256": "6af49da8d72ac1a58b85e736029e6f870e7be001fb01ad25d77257042da3bd65"
+    },
+    {
+      "path": "mxfp8/head-paired-01/paired-audit.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/paired-audit.json",
+      "bytes": 16134,
+      "sha256": "5e2d932b70cbfca985e00e1c8da042fbf488fad8e9922ea9cdf735b23dd01590"
+    },
+    {
+      "path": "mxfp8/head-paired-01/source-manifest.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/source-manifest.json",
+      "bytes": 379309,
+      "sha256": "84b45c82bddc2d49401a7c7698d9235a4ca707a77750d6f9bf7db615c199dab8"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair1-baseline/config.yaml",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair1-baseline/config.yaml",
+      "bytes": 1306,
+      "sha256": "ed068709e5e6a26b0962741ea42a3db8d7530c48c1b32f769b653457d807ab84"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair1-baseline/head-observation.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair1-baseline/head-observation.json",
+      "bytes": 27173,
+      "sha256": "305b132a068c99354d7366c5b4239c208d63838c47743e2e4b1d9bf562488d69"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair1-baseline/recording.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair1-baseline/recording.json",
+      "bytes": 13575,
+      "sha256": "080fe04105197b7b84b128a0febfe2d0d65a168cc1c53e881a7ff179d356a005"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair1-baseline/runtime-provenance.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair1-baseline/runtime-provenance.json",
+      "bytes": 5996,
+      "sha256": "f5dc21ba7c6fc93a82eb60e1c488749ac2b3110e549d8cd6caff25f1c3b8dae0"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair1-candidate/config.yaml",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair1-candidate/config.yaml",
+      "bytes": 1307,
+      "sha256": "86ec06d69574c3b3bc6b7f183cab37b16cef4451e44040c8e043c9550e18b04b"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair1-candidate/head-observation.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair1-candidate/head-observation.json",
+      "bytes": 27175,
+      "sha256": "9e9d0634774cd56fdd203caba4d4d86cbc00529727c9c6ce127f4643432b71a9"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair1-candidate/recording.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair1-candidate/recording.json",
+      "bytes": 13607,
+      "sha256": "65ef153dbe673cafe596ea3cec93ea7258d2260ca24ab5121b72964f45c1dad2"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair1-candidate/runtime-provenance.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair1-candidate/runtime-provenance.json",
+      "bytes": 5998,
+      "sha256": "693612a2e30a73c265eb96d43340aa125e61d77cc262bbda2b6279bf3f587112"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair2-baseline/config.yaml",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair2-baseline/config.yaml",
+      "bytes": 1306,
+      "sha256": "6c0e4cc0bbcf9562ec031089019481cb401eb74d9a1a336034ee1dd8f44b791a"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair2-baseline/head-observation.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair2-baseline/head-observation.json",
+      "bytes": 27173,
+      "sha256": "709fd9dace0e03b0caf94a344d7086c6ed0933e38bcee8f6346ead23ac307434"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair2-baseline/recording.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair2-baseline/recording.json",
+      "bytes": 13621,
+      "sha256": "97d3a5551cceeb2e4c647d4a705f6aa9e3caac9994839c4abf76b0edcfeb458b"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair2-baseline/runtime-provenance.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair2-baseline/runtime-provenance.json",
+      "bytes": 5996,
+      "sha256": "77a12e4f42f505ea97d13e9dd1627ce90a4bb2d5ee82d5ebbc05abac99bd5c7e"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair2-candidate/config.yaml",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair2-candidate/config.yaml",
+      "bytes": 1307,
+      "sha256": "083e935fe7bd4728cb69bcd192e513e5f7c9191ddbe869a15435683e95952659"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair2-candidate/head-observation.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair2-candidate/head-observation.json",
+      "bytes": 27175,
+      "sha256": "4e241678540d05d3bb0cd4dd80cef872b0ebff5daf239feb750683b0020ab973"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair2-candidate/recording.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair2-candidate/recording.json",
+      "bytes": 13584,
+      "sha256": "893b7d77f89d3a9feba51331cfd050976a21d82c66bb36af5cae49c32e863950"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair2-candidate/runtime-provenance.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair2-candidate/runtime-provenance.json",
+      "bytes": 5998,
+      "sha256": "881f6f017b3940000a3c95106bffb2cfcb90d96c760045eb564ca64a0cfe24ac"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair3-baseline/config.yaml",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair3-baseline/config.yaml",
+      "bytes": 1306,
+      "sha256": "ec8b17a34df268d23c5d03b3715cd59c346c4ad181c22403f60d473001591468"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair3-baseline/head-observation.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair3-baseline/head-observation.json",
+      "bytes": 27173,
+      "sha256": "02ff94c0695082525e660f287adaa92c7835e53f350e4eee732947339d72611a"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair3-baseline/recording.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair3-baseline/recording.json",
+      "bytes": 13602,
+      "sha256": "17c93bbf31cd5b6c601f26d99a628cfb9ce8a5add135fdbe847d50e227896527"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair3-baseline/runtime-provenance.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair3-baseline/runtime-provenance.json",
+      "bytes": 5996,
+      "sha256": "bebf7ba6b99ee6c14caa905cf6ea3efe76f15bde29154048c0a044510901929b"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair3-candidate/config.yaml",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair3-candidate/config.yaml",
+      "bytes": 1307,
+      "sha256": "3545639958534cb1d3cf6e8548c7d7589790f8860e7974db90f856fbe647c92f"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair3-candidate/head-observation.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair3-candidate/head-observation.json",
+      "bytes": 27175,
+      "sha256": "d5996fd2fc0c85b4ef91904a8565fc4ae4f7a9e0485f43fbc698b5586e023f3b"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair3-candidate/recording.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair3-candidate/recording.json",
+      "bytes": 13596,
+      "sha256": "e71e7320451bf1aad3a1c95264f56aa8ae059989d7d31f4ccc0b056097cd1d10"
+    },
+    {
+      "path": "mxfp8/head-paired-01/pair3-candidate/runtime-provenance.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/pair3-candidate/runtime-provenance.json",
+      "bytes": 5998,
+      "sha256": "4d5b9366f696c9e35ac4a248670745569180e45fc6d74d87bd3c371f3c0e892f"
+    },
+    {
+      "path": "mxfp8/head-paired-01/warmup-baseline/config.yaml",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/warmup-baseline/config.yaml",
+      "bytes": 1307,
+      "sha256": "aa0bdcdfd80777ff8a692f770e8f15f7f36579ce20368e51783452e93a97a2db"
+    },
+    {
+      "path": "mxfp8/head-paired-01/warmup-baseline/head-observation.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/warmup-baseline/head-observation.json",
+      "bytes": 27175,
+      "sha256": "13136696ba3d3c9939914910d55e8b1db0f0a911cd657d93ee6e8f26aefda787"
+    },
+    {
+      "path": "mxfp8/head-paired-01/warmup-baseline/recording.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/warmup-baseline/recording.json",
+      "bytes": 13591,
+      "sha256": "75717afb3beab095de83fc0f20b09e3fe78e3dee4dce4fc8c14288d979a9ec80"
+    },
+    {
+      "path": "mxfp8/head-paired-01/warmup-baseline/runtime-provenance.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/warmup-baseline/runtime-provenance.json",
+      "bytes": 5997,
+      "sha256": "3e158b615b8f48d054c67d85c56d909fe4d99b7104409c35192ad468a5c67f18"
+    },
+    {
+      "path": "mxfp8/head-paired-01/warmup-candidate/config.yaml",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/warmup-candidate/config.yaml",
+      "bytes": 1308,
+      "sha256": "a3259047bffb5686bc4ce33cade1f467733ca108ba50900018555c0db05f3c03"
+    },
+    {
+      "path": "mxfp8/head-paired-01/warmup-candidate/head-observation.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/warmup-candidate/head-observation.json",
+      "bytes": 27177,
+      "sha256": "397c56de44ff7ea24fb2ef8e044f5b549f1ab9353acacd73ba54334920c46a92"
+    },
+    {
+      "path": "mxfp8/head-paired-01/warmup-candidate/recording.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/warmup-candidate/recording.json",
+      "bytes": 13604,
+      "sha256": "7911468b9a678a8723d2cab764d8f6d59708c64b3062ac34da925b2d1ccf866c"
+    },
+    {
+      "path": "mxfp8/head-paired-01/warmup-candidate/runtime-provenance.json",
+      "source": "/root/halo-runs/research-20261208/mxfp8/head-paired-01/warmup-candidate/runtime-provenance.json",
+      "bytes": 5999,
+      "sha256": "9e0651c063aa80bf0b5e4961fc6d87cf9e1fa5c55d3325947ad577df035c91ac"
     }
   ],
-  "limitations": "Research artifacts include negative/incomplete experiments; none is an additional qualifying score. Rawtraces, modelweights, publicsourceclones and dependencies remain outsidegit; see recordedpaths/pins."
+  "limitations": "Research artifacts include negative/incomplete experiments; none is an additional qualifying score. Rawtraces, modelweights, publicsourceclones and dependencies remain outsidegit; see recordedpaths/pins.",
+  "next_local_experiments": [
+    "Run prepared full CuTeMoK balanced/skew expert-layer test; it has not been launched or rejected.",
+    "Evaluate large-shape dense MXFP8 only with model-level trajectory checks and isolated timings.",
+    "Consider checkpoint eligibility and fine layer-count frontier; stock auto already exists, and default-off is an official-command activation limitation."
+  ]
 }

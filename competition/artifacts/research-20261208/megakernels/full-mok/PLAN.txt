@@ -1,0 +1,21 @@
+Full CuTeMoK training experiment; not a reference-score run
+
+Model: Qwen/Qwen3-30B-A3B, configuration revision ad44e777bcd18fa416d9da3bd8f70d33ebb85d39.
+H2048, expert I768,128 experts,top8,ordinarySiLU,no shared experts. Halo qwen3_moe family supports this model, but no exact stock reference row exists. This would be opt-hf, not opt-gpt-oss. OLMoE is not used because its family is absent from the pinned Halo matrix.
+
+Scope: one synthetic expert layer, BF16, single-rank NCCL on physicalGPU1 only. Full schedule/dispatch/MLP/combine and full input/router-weight/expert-weight backward. Both paths use identical x, weights, upstream gradient, expert choices and normalized FP32 route coefficients. Router linear/top-k construction, auxiliary objective, attention, optimizer and model state are excluded from both timers.
+
+Baseline: actual EPQwen3MoELayer._dispatch_compute_combine, EP1/ETP1; original Halo source mounted read-only. Candidate: public cutemok_prepare/forward/backward, has_shared=False, BF16, unchanged upstream kernels. Native-layout upper bound converts weights once outside timing and returns native gradients. Conversion-inclusive variant converts all3 weights and gradients on every call, matching existing Halo representation. No checkpoint or optimizer integration is claimed.
+
+Cases: T4096, balanced128experts, then one hot expert selected by every token plus remaining7 routes spread over127experts; every token has8 distinct experts. Source row counts and all raw CUDA/wall iterations retained. First2 calls per path discarded,5 timed calls, no threshold-based result filtering. Halo and MoK plan warming precedes timing. A separate CPU+CUDA trace follows timing.
+
+Numerical checks: exact bits plus relativeL1/L2/maxAbs/finite for output,dX,dRouteWeights,dGate,dUp,dDown; candidate exact repeat comparison. Nonfinite aborts before timing. Non-bitwise results may be timed as engineering evidence but do not pass the existing full-model correctness gates. No new tolerance is introduced. BF16 does not imply equivalent rounding/reduction order.
+
+Dependencies: external DSL4.8cu13 and pinned cuDNNFrontend e11bc993 source overlay only. Official image's DSL4.6.2 cannot run this code unchanged. A backport is considered only after a substantial complete-layer win. No production/repository/reference-kit changes.
+
+Launch only after parent's GPU/CPU timing hold is released:
+docker run --rm --gpus all --ipc=host -v /root/halo-runs/research-20261208/megakernels:/research -v /root/repos/tax/halo-attention-padding:/workspace:ro -e CUDA_VISIBLE_DEVICES=1 -e PYTHONDONTWRITEBYTECODE=1 --entrypoint timeout halo:arm64-blackwell-dev 420 python /research/full-mok/bench_full_mok.py --tokens 4096 --iterations 5 --profile --output /research/full-mok/run01.json
+
+The420s bound includes all plan compilation and tests. CUDA_VISIBLE_DEVICES=1 is asserted inside the script and local logical device0 is selected. No other GPU is used. Output path must not already exist; failed attempts remain preserved.
+
+Checkpoint status2026-12-08: PREPARED, NOT LAUNCHED. Parent explicitly deferred this next experiment. GPU1 has stayed idle; no fullMoK initialization, compilation or benchmark was executed. AST validation and independent read-only API/gradient-ownership review completed. Actual image import/constructor and GPU checks remain pending. The earlier forward-only GLU rejections do not reject this materially different fullMoK experiment.

@@ -1,0 +1,29 @@
+{
+  "independent_screen_checks": {
+    "batch_digests": true,
+    "layout_digests": true,
+    "tokens_per_step_list": true,
+    "samples_per_step_list": true,
+    "order_verification": true,
+    "data_verification": true,
+    "halo_commit": true,
+    "steps100": true,
+    "finite": true,
+    "first_loss_floor": true,
+    "perstep_loss_floor": true,
+    "mean_loss_floor": true,
+    "baseline_coverage": true,
+    "candidate_coverage": true
+  },
+  "passed": true,
+  "mean_loss_relative_delta": 0.0017767879635182116,
+  "max_perstep_loss_relative_delta": 0.005989139483901118,
+  "scope": "One exploratory pair; fixed original numerical floors only, not official repeat/noise judging. Direct denominator tensors not captured; unchanged production code + guard + exact rows only. No verified throughput gain.",
+  "inputs_sha256": {
+    "/root/halo-runs/research-20261208/mxfp8/head-screen-01/predeclared.json": "46dff9135b572065feae35f60ab14afc26cc233814d1c626107a37d0fb0462dc",
+    "/root/halo-runs/research-20261208/mxfp8/head-screen-01/baseline/recording.json": "2a08d45f2257c3b3a21a47dfb5e2358172e0cb276ce0d212694acce7dce26bcd",
+    "/root/halo-runs/research-20261208/mxfp8/head-screen-01/candidate/recording.json": "1d4d14217322199dd4c8e4c2db206889afed5ccfffdd6484822a3fc96ae49579",
+    "/root/halo-runs/research-20261208/mxfp8/head-screen-01/baseline/head-observation.json": "1cff2d852c6d620e34277841a73fe0224242434399aa90e2bcc6a708131a632e",
+    "/root/halo-runs/research-20261208/mxfp8/head-screen-01/candidate/head-observation.json": "49c03ddf33333151affd7c1d173a09ab24e5eccc4c15fada5832df4470ec1889"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "status": "prepared_not_launched",
+  "reason": "Parent/user checkpoint and defer instruction; GPU hold remains until explicit release",
+  "model": {
+    "model": "Qwen/Qwen3-30B-A3B",
+    "revision": "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39",
+    "config_url": "https://huggingface.co/Qwen/Qwen3-30B-A3B/resolve/ad44e777bcd18fa416d9da3bd8f70d33ebb85d39/config.json",
+    "config_sha256": "2850ddb3bf7aecad20b611e2d44f3077fc8193f4827c93beddd4c02ad63c2297",
+    "license": "Apache-2.0 (model card)",
+    "halo_family": "qwen3_moe",
+    "halo_reference_row": null,
+    "scope": "Native architecture; synthetic weights/activations and fixed routing, no checkpoint download"
+  },
+  "halo_commit": "d1099a05fbbdb2fff704645a3eeed76978b12589",
+  "cudnn_source_commit": "e11bc99321d0dda29e37e3b35385912c2e58f755",
+  "image_id": "sha256:6dc97cb23334a740dec46cc5512f06858feb730d49e9daabcfeba2010939b3a4",
+  "research_dependencies": {
+    "cutlass_dsl": "4.8.0 cu13",
+    "cudnn_frontend_extension": "1.34.0",
+    "python_source": "pinned1.35dev overlay"
+  },
+  "device_authorization": "GPU1 only after parent releases hold; no multiGPU authorization",
+  "validation_done": [
+    "Python AST parse",
+    "Pinned primary model config and source support review",
+    "Independent API/layout/gradient ownership review by benchmark_rules"
+  ],
+  "validation_pending": [
+    "CPU image imports and actual Qwen3/Halo constructor binding",
+    "Single-rank NCCL CuTeMoK prepare compilation",
+    "Finite and exact replay/copy-consistency checks",
+    "Full output/dX/dRouter/all3dW comparison against Halo; no tolerance relaxed",
+    "Balanced/skew warmed full forward+backward timings",
+    "Separate profiler trace proving full persistent forward/backward launches",
+    "Only after a meaningful measured win: investigate minimal DSL4.6.2 backport and full-model correctness gates"
+  ],
+  "sha256": {
+    "full-mok/bench_full_mok.py": "24b6a83bd43ca70ec77a710e9237cfbe61ad71a19d7d8874a7e5258f30302bad",
+    "full-mok/PLAN.txt": "2c391bf63c3ad9480320228516eda1632b863b25681b09c65ce2b02fee40d0cf",
+    "full-mok/model-provenance.json": "4042266d2b61baab18b67a13bd704f69fb49af20c9ae2433b531c0df4a3c529c",
+    "full-mok/qwen3-30b-config.json": "2850ddb3bf7aecad20b611e2d44f3077fc8193f4827c93beddd4c02ad63c2297",
+    "bootstrap.py": "c900c49ae48e8c18190105de3ea2fc19d4041dc62df2d0d029b52cf3c526e7d0",
+    "loaded-dependencies.txt": "e324ddebe2a9f9a488297a3cd0fae11a86281c4f283c6f44863b0afd8b93f67a"
+  }
+}

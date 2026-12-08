@@ -1,0 +1,1569 @@
+{
+  "status": "completed",
+  "role": "candidate",
+  "config": {
+    "model_name_or_path": "Qwen/Qwen3-4B-Instruct-2507",
+    "model_revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "assistant_message_template": "<|im_start|>assistant\n",
+    "use_liger_kernel": true,
+    "use_peft": false,
+    "learning_rate": 2e-05,
+    "gradient_checkpointing": false,
+    "max_length": 4096,
+    "train_on_completions_only": true,
+    "remove_unused_columns": false,
+    "dataset": "/runs/research-20261208/model-selection/reference/data/qwen3-4b-sft-1gpu/s4096/halo",
+    "per_device_train_batch_size": 1,
+    "per_device_eval_batch_size": 1,
+    "gradient_accumulation_steps": 1,
+    "max_steps": 100,
+    "train_sampling_strategy": "sequential",
+    "average_tokens_across_devices": true,
+    "optim": "adamw_torch_fused",
+    "lr_scheduler_type": "constant",
+    "warmup_steps": 0,
+    "weight_decay": 0.0,
+    "max_grad_norm": 1.0,
+    "seed": 42,
+    "data_seed": 42,
+    "save_strategy": "no",
+    "eval_strategy": "no",
+    "output_dir": "/runs/research-20261208/mxfp8/head-paired-01/pair1-candidate/output",
+    "logging_steps": 1,
+    "logging_first_step": true,
+    "report_to": "none",
+    "dataloader_num_workers": 2,
+    "enable_efficiency_metrics": true
+  },
+  "cuda_visible_devices": "2",
+  "gpu": "NVIDIA GB200",
+  "gpu_uuid": "2fa22e01-bd0b-13d2-adcb-dc8f5d13cd76",
+  "native": {
+    "torch": "2.11.0+cu130",
+    "torchao": "0.17.0+gitd9881220",
+    "recipe": "RCEIL/E4M3/block32/BF16 masters and output",
+    "source_sha256": {
+      "/usr/local/lib/python3.12/dist-packages/torchao/prototype/mx_formats/mx_linear.py": "337f229332bb44ac125c8e5adc9f3dc95fd8a84c05ecd44bae129e853fae21a5",
+      "/usr/local/lib/python3.12/dist-packages/torchao/prototype/mx_formats/mx_tensor.py": "bf9d70d5be9bf00a4f963ce225d53462cfb71cdc99f12aa5823cf89016c9ad64",
+      "/usr/local/lib/python3.12/dist-packages/torchao/prototype/mx_formats/utils.py": "41ecbdb1b62595f8354d4ed430ce5321bac8778cd5963004c9352c4162273efe",
+      "/runs/research-20261208/mxfp8/dense_native.py": "34899fbca05ed1cc831a33e0396eda29252accd44797b0dceae491f586cdcaeb"
+    }
+  },
+  "source_sha256": {
+    "/runs/research-20261208/mxfp8/head_training.py": "b226a59f8c171a19c9c1f0c31b542464a47da098109296746daee9fd5869479c",
+    "/runs/research-20261208/mxfp8/head-paired-01/pair1-candidate/config.yaml": "86ec06d69574c3b3bc6b7f183cab37b16cef4451e44040c8e043c9550e18b04b",
+    "scripts/benchmarks/reference/recording.py": "16f0219325679e378c1dd8e7b9c495f4e874fce2b499f6d552c6ff5c43579ec8",
+    "scripts/training/sft.py": "22b192b0451d3c5f1e7ab726921b18398146df791138309a5cb014b233a57ec6"
+  },
+  "scope": "Exploratory single-GPU canonical100-step head-only screen; shared-node timing, no official score.",
+  "observation": {
+    "enabled": true,
+    "calls": [
+      {
+        "step": 1,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 2,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 3,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 4,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 5,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 6,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 7,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 8,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 9,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 10,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 11,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 12,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 13,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 14,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 15,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 16,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 17,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 18,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 19,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 20,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 21,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 22,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 23,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 24,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 25,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 26,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 27,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 28,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 29,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 30,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 31,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 32,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 33,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 34,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 35,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 36,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 37,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 38,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 39,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 40,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 41,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 42,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 43,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 44,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 45,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 46,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 47,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 48,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 49,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 50,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 51,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 52,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 53,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 54,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 55,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 56,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 57,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 58,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 59,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 60,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 61,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 62,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 63,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 64,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 65,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 66,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 67,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 68,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 69,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 70,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 71,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 72,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 73,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 74,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 75,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 76,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 77,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 78,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 79,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 80,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 81,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 82,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 83,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 84,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 85,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 86,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 87,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 88,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 89,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 90,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 91,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 92,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 93,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 94,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 95,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 96,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 97,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 98,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 99,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      },
+      {
+        "step": 100,
+        "shape": [
+          1,
+          4096,
+          2560
+        ],
+        "stride": [
+          10485760,
+          2560,
+          1
+        ],
+        "supported": true,
+        "training": true
+      }
+    ],
+    "applied": 100,
+    "fallback": 0,
+    "baseline": 0,
+    "original_causal_shift_guard": true,
+    "tied_weight_identity_preserved": true
+  }
+}
