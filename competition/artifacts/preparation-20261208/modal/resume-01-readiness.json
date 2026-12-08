@@ -1,0 +1,35 @@
+{
+  "status": "cpu_validated_reserved",
+  "attempt": "resume-01",
+  "reservation": {
+    "gpus": 0,
+    "cpu": 8,
+    "memory_gib": 64,
+    "timeout_including_startup_scaledown_s": 7502,
+    "reserved_usd": 1.8554946666666667,
+    "purpose": "Resume cached official canonical data, no GPU launch",
+    "rates_source": "readiness-billing-01.json"
+  },
+  "total_reservations_usd": 175.41400042666666,
+  "user_cap_usd": 600,
+  "environment_actual_metered_usd": 0.28772923,
+  "conservative_prior_metered_usd": 0.33630063,
+  "billing_may_lag": true,
+  "active_apps_observed": [],
+  "image": "public.ecr.aws/whitecircle/halo@sha256:828187917641e74394a435d907de31fb69a8d3d579dc8cf974fc009e16f4040c",
+  "base": "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+  "head": "d1099a05fbbdb2fff704645a3eeed76978b12589",
+  "cpu_tests": [
+    "valid cache skipped",
+    "only missing lengths passed to unchanged compare.py data",
+    "corrupt cache fails closed",
+    "failed builder preserves previous preparation record"
+  ],
+  "source_sha256": {
+    "resume_cpu_worker.py": "6c80f8dd7579d3bdc7c73d5b3528adda346e7b23ba155429be7773a42de5274a",
+    "modal_resume_cpu.py": "b3f6a1da7d87cb332f2be4a2742f4e582c3942e8410d277128fa9035992f15c0",
+    "test_resume_cpu.py": "709d7d7bb84a8e363d45a692df694ed028e85ba7c92b26e2c1b315265695f90f",
+    "official_prepare.py": "56d20029873304273a444d3e3cde77859979a12e0d76d523ab9a6beaa7558fa3"
+  },
+  "plan": "Preserve old global log and previous incomplete report; unique preparation-attempts/resume-01. Offline model shard presence validation; exact cached per-length canonical hashes and build records validated via original require_data. Original complete schema written only after both rows/sixlengths pass. GPU phases await parent decision; EP2 likely no active current optimization."
+}

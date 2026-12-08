@@ -1,0 +1,143 @@
+{
+  "updated_utc": "2026-12-08T15:47:07.856526+00:00",
+  "purpose": "Submission validation CPU preparation only",
+  "status": "resume03_building_missing_canonical_lengths",
+  "app_id": "ap-tcbaRFTu9TeUEmb3nuUw4w",
+  "modal_environment": "halo-submission-20261208",
+  "volume": "halo-submission-20261208",
+  "local_exec_session": 36035,
+  "source_image": {
+    "base_commit": "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+    "candidate_code_commit": "d1099a05fbbdb2fff704645a3eeed76978b12589",
+    "image": "public.ecr.aws/whitecircle/halo@sha256:828187917641e74394a435d907de31fb69a8d3d579dc8cf974fc009e16f4040c",
+    "platform": "linux/amd64"
+  },
+  "budget": {
+    "user_cap_usd": 600,
+    "operating_cap_usd": 550,
+    "reserve_margin_usd": 50,
+    "current_attempt_reserved_usd": 1.8554946666666667,
+    "all_conservative_reservations_usd": 179.12498976,
+    "unreserved_usd": 420.87501024,
+    "last_environment_billing_usd": 0.28772923,
+    "prior_higher_reported_spend_usd": 0.33630063,
+    "billing_may_lag": true,
+    "environment_budget_api": "Unavailable on workspace; local reservations and hard remote timeouts enforce limits"
+  },
+  "bounds": {
+    "gpus": 0,
+    "cpu_hard": 8,
+    "memory_gib_hard": 64,
+    "container_timeout_s": 7200,
+    "startup_timeout_s": 300,
+    "canonical_worker_deadline_s": 6500,
+    "worker_subprocess_timeout_s": 6600,
+    "client_absolute_deadline_s": 7500,
+    "retries": 0,
+    "max_containers": 1
+  },
+  "completed_before_resume": {
+    "gpt-oss-20b-sft-par-ep1": [
+      1024,
+      2048
+    ]
+  },
+  "cache_claim": "Both pinned standard HF index-referenced model shard sets verified present/nonempty offline; aggregate shard bytes recorded. No duplicate original-format download. Canonical worker independently revalidates per-length hashes before reuse.",
+  "failures_preserved": [
+    {
+      "attempt": "resume01",
+      "status": "stopped before worker execution",
+      "reason": "Remote module import tried to hash absent sibling worker file; v2 uses literal frozen hash."
+    },
+    {
+      "attempt": "resume02",
+      "status": "stopped before worker execution",
+      "reason": "HF offline snapshot completeness included intentionally excluded original/model.safetensors; v3 validates standard HF index-referenced shards directly, no duplicate download."
+    }
+  ],
+  "paths": {
+    "remote_attempt": "/submission/preparation-attempts/resume-03",
+    "remote_current_preparation": "/submission/official-reference/official-preparation.json",
+    "local_log": "/root/halo-runs/modal-submission-20261208/resume-03-launch.log",
+    "local_result_expected": "/root/halo-runs/modal-submission-20261208/resume-resume-03-result.json",
+    "budget_ledger": "/root/halo-runs/modal-submission-20261208/reservations.json",
+    "new_plan": "/root/halo-runs/modal-submission-20261208/official-plan-v2.json"
+  },
+  "cancel_owned_job_command": "modal app stop ap-tcbaRFTu9TeUEmb3nuUw4w --env halo-submission-20261208 --yes",
+  "resume_instructions": [
+    "Inspect app state and retrieve current attempt logs/audit/progress first; do not launch a duplicate worker.",
+    "Allow healthy preparation to finish within the existing reservation. Do not stop unrelated jobs.",
+    "If this attempt terminates incomplete, preserve all logs/results and reserve a new unique attempt before any CPU retry. Current wrapper uses an exclusive attempt directory and exclusive log.",
+    "Retry with modal run --env halo-submission-20261208 modal_resume_cpu_v3.py --attempt <fresh-id>; unchanged worker validates and reuses completed lengths, fails on corrupt cache, invokes original compare.py data only for missing lengths.",
+    "Require complete=True, exact base/source/kit/model pins, both full schemas and canonical hashes before using prepared data. GPU plan selects only EP1, pending separate parent clearance; no GPU launch authorized by this artifact."
+  ],
+  "source_sha256": {
+    "modal_resume_cpu_v3.py": "8aa017583ae7160d1033b4de65743e7f02ce192bb273f35b27611e4b09e820a2",
+    "resume_cpu_worker.py": "6c80f8dd7579d3bdc7c73d5b3528adda346e7b23ba155429be7773a42de5274a",
+    "official_prepare.py": "56d20029873304273a444d3e3cde77859979a12e0d76d523ab9a6beaa7558fa3",
+    "test_resume_cpu.py": "709d7d7bb84a8e363d45a692df694ed028e85ba7c92b26e2c1b315265695f90f",
+    "official-plan-v2.json": "81e31cea8f2dcf02fbfd8cd0d969e264b953545e63d3cd86f36274db80fcfbf1"
+  },
+  "health_observation": {
+    "preflight_passed": true,
+    "cached_lengths_verified": {
+      "gpt-oss-20b-sft-par-ep1": [
+        "1024",
+        "2048"
+      ]
+    },
+    "unchanged_commands": [
+      {
+        "command": [
+          "/usr/bin/python",
+          "-B",
+          "scripts/benchmarks/reference/compare.py",
+          "data",
+          "gpt-oss-20b-sft-par-ep1",
+          "--root",
+          "/submission/official-reference",
+          "--seq",
+          "4096",
+          "--seq",
+          "8192",
+          "--seq",
+          "16384",
+          "--seq",
+          "32768"
+        ],
+        "log": "/submission/preparation-attempts/resume-03/gpt-oss-20b-sft-par-ep1.log",
+        "missing_lengths": [
+          4096,
+          8192,
+          16384,
+          32768
+        ],
+        "row": "gpt-oss-20b-sft-par-ep1",
+        "started": 1796744680.5944479
+      }
+    ],
+    "builder_observation": "Native stock tokenization started with6CPU workers; no GPU. Existing1024/2048 datasets reused."
+  },
+  "preflight": {
+    "models_offline": [
+      {
+        "model": "openai/gpt-oss-20b",
+        "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+        "shards": 3,
+        "shard_bytes": 13761316904,
+        "index_total_size": 13761264768
+      },
+      {
+        "model": "unsloth/gpt-oss-20b-BF16",
+        "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f",
+        "shards": 9,
+        "shard_bytes": 41829561328,
+        "index_total_size": 41829514368
+      }
+    ],
+    "image": "public.ecr.aws/whitecircle/halo@sha256:828187917641e74394a435d907de31fb69a8d3d579dc8cf974fc009e16f4040c",
+    "worker_sha256": "6c80f8dd7579d3bdc7c73d5b3528adda346e7b23ba155429be7773a42de5274a",
+    "attempt": "resume-03",
+    "gpu_requested": false
+  }
+}

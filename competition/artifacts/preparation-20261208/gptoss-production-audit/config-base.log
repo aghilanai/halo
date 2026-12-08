@@ -1,0 +1,6 @@
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing` is deprecated and will be removed in v6. Use `activation_checkpointing` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+/usr/local/lib/python3.12/dist-packages/transformers/training_args.py:1541: FutureWarning: `gradient_checkpointing_kwargs` is deprecated and will be removed in v6. Use `activation_checkpointing_kwargs` instead.
+  warnings.warn(f"`{old}` is deprecated and will be removed in v6. Use `{new}` instead.", FutureWarning)
+[INFO|training_args.py:1845] 2026-12-08 15:45:31,206 >> PyTorch: setting up devices
+{"status": "passed", "scope": "Common actual YAML keys/types and dataclass construction; use_cpu=True diagnostic override only; no training proof", "types": ["SFTScriptArguments", "SFTConfig", "ModelArguments", "ParallelismArguments"], "gradient_checkpointing": true, "max_length": 1024, "new_key_absent": true}

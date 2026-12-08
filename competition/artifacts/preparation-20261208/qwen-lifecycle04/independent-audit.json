@@ -1,0 +1,75 @@
+{
+  "status": "passed",
+  "checks": {
+    "status_passed": true,
+    "four_steps": true,
+    "eager_replay_exact": true,
+    "graph_exact": true,
+    "all_reported_numeric_metrics_exact_zero": true,
+    "nonvacuous_11_parameter_coverage": true,
+    "input_output_dy_storage_contracts": true,
+    "all_optimizer_scalar_states_exact": true,
+    "all_three_causal_checks_exact": true,
+    "actual_deterministic_fa4_observed": true,
+    "capture_4_calls": true,
+    "eager_8_actual_step_calls": true,
+    "graph_steps_replay_without_python_fa4_calls": true,
+    "frozen_script_sha": true
+  },
+  "checked_numerical_metric_count": 464,
+  "actual_fa4_call_phases": {
+    "graph_capture": 4,
+    "eager_a_step1": 1,
+    "eager_b_step1": 1,
+    "eager_a_step2": 1,
+    "eager_b_step2": 1,
+    "eager_a_step3": 1,
+    "eager_b_step3": 1,
+    "eager_a_step4": 1,
+    "eager_b_step4": 1,
+    "eager_a_causal_original": 1,
+    "eager_a_causal_perturbed": 1,
+    "eager_b_causal_original": 1,
+    "eager_b_causal_perturbed": 1
+  },
+  "capture_seconds": 8.620515494141728,
+  "scope": "Independent CPU audit of persisted per-tensor GPU comparison metrics and coverage, with source pins. No raw tensor dumps available to independently recompute arithmetic.",
+  "result": "Deterministic eagerA/A and graphA/B exact over4updates of one actual full-size Qwen3DecoderLayer (11parameter tensors), same changinginputs/positions, BF16LigerFA4, stockclip1 and namedAdamWBF16SR; accumulation1 only.",
+  "writeup_qualification": "Validated deterministic single-layer lifecycle and causal isolation, not an official/fullmodel performance result. NormalFA4 fullmodel100step stockloss screen separately passed; isolated repeated performance still pending. No claim of bit-exact normalFA4 fullmodel training.",
+  "limitations": [
+    "Random initial layerweights ratherthan fullpretrainedmodel.",
+    "No FSDP,GC,cache,variablegeometry,accumulation>1,dropout or resume coverage.",
+    "Previous normalFA4 differences are not proven solely attributable to nondeterminism; deterministic control removes them here.",
+    "Failedlifecycle03 observeraliases preserved; no numericalgates relaxed."
+  ],
+  "execution": {
+    "exit_code": 0,
+    "physical_gpu": 0,
+    "gpu_uuid": "GPU-d8b3a6f6-d7da-271e-fd3b-16407415bb64",
+    "preflight_compute_apps_empty": true,
+    "preflight_gpu0_used_mib": 0,
+    "preflight_gpu0_free_mib": 188730,
+    "postflight_compute_apps_empty": true,
+    "external_collision_observed": false,
+    "additional_gpu_jobs_launched": 0,
+    "command": [
+      "/root/halo-runs/research-20261208/model-selection/container.sh",
+      "env",
+      "FLASH_ATTENTION_DETERMINISTIC=1",
+      "timeout",
+      "180",
+      "python",
+      "/runs/research-20261208/cudagraph/probe_layer_lifecycle04.py",
+      "--output",
+      "/runs/research-20261208/cudagraph/lifecycle04-01"
+    ],
+    "image": "sha256:6dc97cb23334a740dec46cc5512f06858feb730d49e9daabcfeba2010939b3a4"
+  },
+  "source_sha256": {
+    "/root/halo-runs/research-20261208/cudagraph/lifecycle04-01/results.json": "e7495b9b3a78db47ecf64ce7392d3c838e19be2248be55a4dd069c6996d6a5b0",
+    "/root/halo-runs/research-20261208/cudagraph/lifecycle04-plan.json": "3336a12037c516193ee47a71759d82e820bbefde8090339a3b584f4cff1dcdc7",
+    "/root/halo-runs/research-20261208/cudagraph/probe_layer_lifecycle04.py": "5c091706dce6f6bdc7f9b2c63db4f9a96a961aa0580c6bc5e58af0ce3b60e915",
+    "/root/halo-runs/research-20261208/cudagraph/lifecycle04-cpu.json": "bf68561e9b38daf0bf02bda23e76b749fee1d902787f92e0c14a57afbc57d0c9",
+    "/root/halo-runs/research-20261208/cudagraph/lifecycle04-01.log": "ce2b4dcbf9a99ee2b8f9e38239bd0a32051aeb7aa401ae55cbe94bacba69b687"
+  }
+}

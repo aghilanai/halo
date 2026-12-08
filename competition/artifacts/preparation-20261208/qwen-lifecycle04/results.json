@@ -1,0 +1,3910 @@
+{
+  "scope": "Deterministic FA4 eager A/A and graph A/B lifecycle control; no tolerance relaxation.\nRandom weights, actual Qwen3-4B decoder geometry, B1/S4096, four AdamWBF16SR updates.\nAccumulation1 only; CPU preparation is available without initializing CUDA.\n",
+  "status": "passed",
+  "source_sha256": "5c091706dce6f6bdc7f9b2c63db4f9a96a961aa0580c6bc5e58af0ce3b60e915",
+  "torch": "2.11.0+cu130",
+  "FA4_deterministic": true,
+  "steps": [
+    {
+      "step": 1,
+      "contracts": {
+        "eager_a": {
+          "inputs_unmutated": true,
+          "dy_unmutated": true,
+          "output_unmutated_by_backward": true,
+          "parameter_identity_stable": true
+        },
+        "eager_b": {
+          "inputs_unmutated": true,
+          "dy_unmutated": true,
+          "output_unmutated_by_backward": true,
+          "parameter_identity_stable": true
+        },
+        "graph": {
+          "inputs_unmutated": true,
+          "dy_unmutated": true,
+          "output_unmutated_by_backward": true,
+          "parameter_identity_stable": true
+        }
+      },
+      "eager_replay": {
+        "output": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dx": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "norm": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "parameters": {
+          "layer.self_attn.q_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.v_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.o_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.q_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.gate_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.up_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.down_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.input_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.post_attention_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          }
+        },
+        "passed_exact": true
+      },
+      "graph_vs_eager": {
+        "output": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dx": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "norm": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "parameters": {
+          "layer.self_attn.q_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.v_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.o_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.q_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.gate_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.up_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.down_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.input_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.post_attention_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          }
+        },
+        "passed_exact": true
+      }
+    },
+    {
+      "step": 2,
+      "contracts": {
+        "eager_a": {
+          "inputs_unmutated": true,
+          "dy_unmutated": true,
+          "output_unmutated_by_backward": true,
+          "parameter_identity_stable": true
+        },
+        "eager_b": {
+          "inputs_unmutated": true,
+          "dy_unmutated": true,
+          "output_unmutated_by_backward": true,
+          "parameter_identity_stable": true
+        },
+        "graph": {
+          "inputs_unmutated": true,
+          "dy_unmutated": true,
+          "output_unmutated_by_backward": true,
+          "parameter_identity_stable": true
+        }
+      },
+      "eager_replay": {
+        "output": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dx": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "norm": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "parameters": {
+          "layer.self_attn.q_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.v_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.o_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.q_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.gate_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.up_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.down_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.input_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.post_attention_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          }
+        },
+        "passed_exact": true
+      },
+      "graph_vs_eager": {
+        "output": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dx": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "norm": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "parameters": {
+          "layer.self_attn.q_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.v_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.o_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.q_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.gate_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.up_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.down_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.input_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.post_attention_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          }
+        },
+        "passed_exact": true
+      }
+    },
+    {
+      "step": 3,
+      "contracts": {
+        "eager_a": {
+          "inputs_unmutated": true,
+          "dy_unmutated": true,
+          "output_unmutated_by_backward": true,
+          "parameter_identity_stable": true
+        },
+        "eager_b": {
+          "inputs_unmutated": true,
+          "dy_unmutated": true,
+          "output_unmutated_by_backward": true,
+          "parameter_identity_stable": true
+        },
+        "graph": {
+          "inputs_unmutated": true,
+          "dy_unmutated": true,
+          "output_unmutated_by_backward": true,
+          "parameter_identity_stable": true
+        }
+      },
+      "eager_replay": {
+        "output": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dx": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "norm": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "parameters": {
+          "layer.self_attn.q_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.v_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.o_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.q_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.gate_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.up_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.down_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.input_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.post_attention_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          }
+        },
+        "passed_exact": true
+      },
+      "graph_vs_eager": {
+        "output": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dx": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "norm": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "parameters": {
+          "layer.self_attn.q_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.v_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.o_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.q_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.gate_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.up_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.down_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.input_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.post_attention_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          }
+        },
+        "passed_exact": true
+      }
+    },
+    {
+      "step": 4,
+      "contracts": {
+        "eager_a": {
+          "inputs_unmutated": true,
+          "dy_unmutated": true,
+          "output_unmutated_by_backward": true,
+          "parameter_identity_stable": true
+        },
+        "eager_b": {
+          "inputs_unmutated": true,
+          "dy_unmutated": true,
+          "output_unmutated_by_backward": true,
+          "parameter_identity_stable": true
+        },
+        "graph": {
+          "inputs_unmutated": true,
+          "dy_unmutated": true,
+          "output_unmutated_by_backward": true,
+          "parameter_identity_stable": true
+        }
+      },
+      "eager_replay": {
+        "output": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dx": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "norm": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "parameters": {
+          "layer.self_attn.q_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.v_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.o_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.q_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.gate_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.up_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.down_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.input_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.post_attention_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          }
+        },
+        "passed_exact": true
+      },
+      "graph_vs_eager": {
+        "output": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "dx": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "norm": {
+          "exact": true,
+          "finite": true,
+          "max_abs": 0.0,
+          "relative_l2": 0.0
+        },
+        "parameters": {
+          "layer.self_attn.q_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.v_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.o_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.q_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.self_attn.k_norm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.gate_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.up_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.mlp.down_proj.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.input_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          },
+          "layer.post_attention_layernorm.weight": {
+            "raw_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "clipped_gradient": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "weight": {
+              "exact": true,
+              "finite": true,
+              "max_abs": 0.0,
+              "relative_l2": 0.0
+            },
+            "state_keys_equal": true,
+            "tensor_state": {
+              "exp_avg_sq": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              },
+              "exp_avg": {
+                "exact": true,
+                "finite": true,
+                "max_abs": 0.0,
+                "relative_l2": 0.0
+              }
+            },
+            "scalar_state_equal": {
+              "step": true
+            }
+          }
+        },
+        "passed_exact": true
+      }
+    }
+  ],
+  "causal": {
+    "eager_a": {
+      "prefix_exact": true,
+      "future_input_gradient_max_abs": 0.0,
+      "passed": true
+    },
+    "eager_b": {
+      "prefix_exact": true,
+      "future_input_gradient_max_abs": 0.0,
+      "passed": true
+    },
+    "graph": {
+      "prefix_exact": true,
+      "future_input_gradient_max_abs": 0.0,
+      "passed": true
+    }
+  },
+  "precision": "BF16 real Liger/FA4; real named Halo AdamWBF16 stochastic rounding",
+  "acceptance": "Exact finite outputs/input/raw/clipped gradients/norm/weights/all optimizer state; A/A must pass first. No numerical tolerance.",
+  "limitations": "Random weights, one actual full-size decoder, accumulation1/noGC/noFSDP; no full-model quality or timing claim.",
+  "capture_seconds": 8.620515494141728,
+  "attention_calls": [
+    {
+      "phase": "graph_capture",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "graph_capture",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "graph_capture",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "graph_capture",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "eager_a_step1",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "eager_b_step1",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "eager_a_step2",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "eager_b_step2",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "eager_a_step3",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "eager_b_step3",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "eager_a_step4",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "eager_b_step4",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "eager_a_causal_original",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "eager_a_causal_perturbed",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "eager_b_causal_original",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    },
+    {
+      "phase": "eager_b_causal_perturbed",
+      "entry": "flash_attn_varlen_func",
+      "deterministic": true,
+      "causal": true,
+      "q_shape": [
+        4096,
+        32,
+        128
+      ],
+      "kv_shape": [
+        4096,
+        8,
+        128
+      ]
+    }
+  ],
+  "all_exact_gates_passed": true,
+  "all_causal_gates_passed": true
+}

@@ -1,0 +1,38 @@
+{
+  "prepare_command": [
+    "python",
+    "-B",
+    "/submission/official_prepare.py",
+    "prepare",
+    "--checkout",
+    "/submission/official-base",
+    "--root",
+    "/submission/official-reference",
+    "--all-lengths",
+    "--timeout",
+    "6400"
+  ],
+  "base": "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+  "head": "d1099a05fbbdb2fff704645a3eeed76978b12589",
+  "rows": [
+    "gpt-oss-20b-sft-par-ep1",
+    "gpt-oss-20b-sft-ep2"
+  ],
+  "repeats": 3,
+  "complete_sweeps_intended": true,
+  "hard_user_cap_usd": 600,
+  "no_automatic_retry": true,
+  "version": 2,
+  "operating_cap_usd": 550,
+  "selected_gpu_rows": [
+    "gpt-oss-20b-sft-par-ep1"
+  ],
+  "excluded_gpu_rows": {
+    "gpt-oss-20b-sft-ep2": "Current production bias fusion requires EP1/ETP1; full canonical rows provide no padding work to remove. Excluded before any GPU measurement."
+  },
+  "gpu_launch_authorized": false,
+  "preparation_note": "Original unchanged stock canonical data preparation retains both requested rows and all six lengths; no measured point omitted. Canonical EP1 can measure fusion only; padding gains need separately declared ragged full-matrix validation.",
+  "future_custom_ragged_matrix": "Not configured or launched; requires parent review and separate budget reservation.",
+  "source_code_commit": "d1099a05fbbdb2fff704645a3eeed76978b12589",
+  "artifact_checkout_head": "300fad7a (artifact checkpoint only; production code remains d1099a05)"
+}

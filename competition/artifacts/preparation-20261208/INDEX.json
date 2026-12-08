@@ -1,0 +1,234 @@
+{
+  "updated_utc": "2026-12-08T15:47:47.776495+00:00",
+  "scope": "Submission-preparation audit and research evidence; no eligible GPU benchmark or official score. Snapshot status may precede completion of bounded jobs.",
+  "files": [
+    {
+      "path": "validate_package.py",
+      "source": "/root/halo-runs/submission-20261208/validate_package.py",
+      "bytes": 3052,
+      "sha256": "8179c16130a524cd7dadcebc9b4c6504ef432edf84ef1393d0058917c10366a1"
+    },
+    {
+      "path": "manifest-template.yaml",
+      "source": "/root/halo-runs/submission-20261208/manifest-template.yaml",
+      "bytes": 12219,
+      "sha256": "eaee044aaf372b52b2940e9efd102bc85b938d3990d34f681ea9cb4661a28262"
+    },
+    {
+      "path": "package-validation.json",
+      "source": "/root/halo-runs/submission-20261208/package-validation.json",
+      "bytes": 20420,
+      "sha256": "eed25f96020978614407132ab224e591941ea840121b13d9cd5800e657d77a4a"
+    },
+    {
+      "path": "qwen-lifecycle04/independent-audit.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/lifecycle04-01/independent-audit.json",
+      "bytes": 3696,
+      "sha256": "dcf8d19bba166ba6901e23aa71d3eceae8945a4579197433a1b1750fe437944a"
+    },
+    {
+      "path": "qwen-lifecycle04/results.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/lifecycle04-01/results.json",
+      "bytes": 106056,
+      "sha256": "e7495b9b3a78db47ecf64ce7392d3c838e19be2248be55a4dd069c6996d6a5b0"
+    },
+    {
+      "path": "modal/CPU-RESUME-STATUS.json",
+      "source": "/root/halo-runs/modal-submission-20261208/CPU-RESUME-STATUS.json",
+      "bytes": 6181,
+      "sha256": "6f8c4347f28ae1f2b8a2d3234a91d38ab8d6a196e3ffcdb3db2117e1c8efd1ef"
+    },
+    {
+      "path": "modal/official-plan-v2.json",
+      "source": "/root/halo-runs/modal-submission-20261208/official-plan-v2.json",
+      "bytes": 1443,
+      "sha256": "81e31cea8f2dcf02fbfd8cd0d969e264b953545e63d3cd86f36274db80fcfbf1"
+    },
+    {
+      "path": "modal/resume-01-readiness.json",
+      "source": "/root/halo-runs/modal-submission-20261208/resume-01-readiness.json",
+      "bytes": 1806,
+      "sha256": "476ad4c33e4216e13801469828883012588756cecf0a5062df5561b97a1eea68"
+    },
+    {
+      "path": "modal/resume-02-import-validation.json",
+      "source": "/root/halo-runs/modal-submission-20261208/resume-02-import-validation.json",
+      "bytes": 219,
+      "sha256": "904601810fd986761bb28fb20ce1e8a62d6471226c8f9978f4cad67f5519df14"
+    },
+    {
+      "path": "modal/resume-03-import-validation.json",
+      "source": "/root/halo-runs/modal-submission-20261208/resume-03-import-validation.json",
+      "bytes": 324,
+      "sha256": "be2843576fd0dc5025bae402b67b91aee1d0502ab7699179d61ccf3ec8e6cafe"
+    },
+    {
+      "path": "modal/resume-03-preflight.json",
+      "source": "/root/halo-runs/modal-submission-20261208/resume-03-preflight.json",
+      "bytes": 698,
+      "sha256": "4c828c0a6504d3e1f5360bc8b6a44a49ae431de6964a3a40671a1c3d9e394f7f"
+    },
+    {
+      "path": "modal/resume-03-progress.json",
+      "source": "/root/halo-runs/modal-submission-20261208/resume-03-progress.json",
+      "bytes": 2402,
+      "sha256": "76953d00d7471cbb1a8e4c3b6728be77664ae2b3182451d77a3921d0564797c4"
+    },
+    {
+      "path": "modal/reservations.json",
+      "source": "/root/halo-runs/modal-submission-20261208/reservations.json",
+      "bytes": 3403,
+      "sha256": "1edd99b85e22b35e7e24970db5b45d55c3d76a8988000cdbaff7fdb044a76167"
+    },
+    {
+      "path": "modal/spending-policy.json",
+      "source": "/root/halo-runs/modal-submission-20261208/spending-policy.json",
+      "bytes": 820,
+      "sha256": "5f568e4ff361320f65980382f5f896c3939a64bb886a3a477d9349946d2953f8"
+    },
+    {
+      "path": "modal/modal_resume_cpu.py",
+      "source": "/root/halo-runs/modal-submission-20261208/modal_resume_cpu.py",
+      "bytes": 4206,
+      "sha256": "b3f6a1da7d87cb332f2be4a2742f4e582c3942e8410d277128fa9035992f15c0"
+    },
+    {
+      "path": "modal/modal_resume_cpu_v2.py",
+      "source": "/root/halo-runs/modal-submission-20261208/modal_resume_cpu_v2.py",
+      "bytes": 4205,
+      "sha256": "7d1c85a4d3df96d48649f86c86f374d59c20ccca2297d59fef05fa995d4539ef"
+    },
+    {
+      "path": "modal/modal_resume_cpu_v3.py",
+      "source": "/root/halo-runs/modal-submission-20261208/modal_resume_cpu_v3.py",
+      "bytes": 4176,
+      "sha256": "8aa017583ae7160d1033b4de65743e7f02ce192bb273f35b27611e4b09e820a2"
+    },
+    {
+      "path": "modal/resume_cpu_worker.py",
+      "source": "/root/halo-runs/modal-submission-20261208/resume_cpu_worker.py",
+      "bytes": 4228,
+      "sha256": "6c80f8dd7579d3bdc7c73d5b3528adda346e7b23ba155429be7773a42de5274a"
+    },
+    {
+      "path": "modal/test_resume_cpu.py",
+      "source": "/root/halo-runs/modal-submission-20261208/test_resume_cpu.py",
+      "bytes": 2923,
+      "sha256": "709d7d7bb84a8e363d45a692df694ed028e85ba7c92b26e2c1b315265695f90f"
+    },
+    {
+      "path": "gptoss-production-audit/FINDINGS.txt",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/FINDINGS.txt",
+      "bytes": 5691,
+      "sha256": "86fcc23657ae7fa89d202c609a5707bea2b05ec71ad4d24a03f3f115462c30b8"
+    },
+    {
+      "path": "gptoss-production-audit/base-ep-grad-scoring.log",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/base-ep-grad-scoring.log",
+      "bytes": 41923,
+      "sha256": "076a574eb469900897f4cf946955168745b863ba90d5c161eb662abaa03dca18"
+    },
+    {
+      "path": "gptoss-production-audit/base-pp-family-roster.log",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/base-pp-family-roster.log",
+      "bytes": 36783,
+      "sha256": "466b071084144ac2799a595d8e698a93853358dc8ee8ebf15f8f3a4b9b896e2b"
+    },
+    {
+      "path": "gptoss-production-audit/base-rss-firststep.log",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/base-rss-firststep.log",
+      "bytes": 37694,
+      "sha256": "8241676b8b41acd2db3eb6b7ae6c2a4848ac424532114401e3c64a18c4194bed"
+    },
+    {
+      "path": "gptoss-production-audit/base-tiny-family-roster.log",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/base-tiny-family-roster.log",
+      "bytes": 208725,
+      "sha256": "f9134e673aefbac0db704262fdfe807fdd6abee17dbc91268f1050c9c7b3b2b0"
+    },
+    {
+      "path": "gptoss-production-audit/build_ledger.py",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/build_ledger.py",
+      "bytes": 8006,
+      "sha256": "ca2b2fcd352cab9ed7bd5086265b7d9262772d271df6ea899ea7d2e4c52b3ef8"
+    },
+    {
+      "path": "gptoss-production-audit/changed-python-files.txt",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/changed-python-files.txt",
+      "bytes": 615,
+      "sha256": "bd509f171c9edb46a3d0c56813fbd76e7a12cc572d5b7d8a3ced54e806da00b9"
+    },
+    {
+      "path": "gptoss-production-audit/config-base.log",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/config-base.log",
+      "bytes": 1014,
+      "sha256": "350bb9c4e772a86dd8053d7dee58abfad3d11dbb04d879035d8081b0482d0d81"
+    },
+    {
+      "path": "gptoss-production-audit/config-head.log",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/config-head.log",
+      "bytes": 1014,
+      "sha256": "e7a23dda357d868ef0fc689d353a6dbf443d438edbce1ba2997f583b9ab4d06e"
+    },
+    {
+      "path": "gptoss-production-audit/cpu-tests.log",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/cpu-tests.log",
+      "bytes": 331499,
+      "sha256": "848037ff96d4cf37edc6712b21ff6529677180715c3c02992c63da1de93c15f8"
+    },
+    {
+      "path": "gptoss-production-audit/evidence-ledger.json",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/evidence-ledger.json",
+      "bytes": 74494,
+      "sha256": "51cd15c9aac6a19f141be56037efdda8c37f7fe4054c8d91987fba17a1bc5b88"
+    },
+    {
+      "path": "gptoss-production-audit/gpu-manifest-tests.log",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/gpu-manifest-tests.log",
+      "bytes": 578,
+      "sha256": "8cd04d926bfb3d93b4b36bbd8a3634d7c34e7257971816e98ed2f413914f56ff"
+    },
+    {
+      "path": "gptoss-production-audit/gpu-tests.log",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/gpu-tests.log",
+      "bytes": 2456,
+      "sha256": "680a68628ee6b76f69a48ad9c5125cc29f74c74bedf1ad8ee0fbcd083b7c1b4b"
+    },
+    {
+      "path": "gptoss-production-audit/ledger-build.log",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/ledger-build.log",
+      "bytes": 913,
+      "sha256": "785a3a3d50503d6a0089c386870770c206a060e990a9e572d755389249788072"
+    },
+    {
+      "path": "gptoss-production-audit/messages-fixed.log",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/messages-fixed.log",
+      "bytes": 588,
+      "sha256": "35dfa7e90d04a8cb28c195c8d0743367a61abdba0848f939db6fdd87e9649e12"
+    },
+    {
+      "path": "gptoss-production-audit/messages-focus.log",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/messages-focus.log",
+      "bytes": 2005,
+      "sha256": "6ee19773debb1683d25a07d44b67a4e157ea546b3d7303d051bd24123feca91c"
+    },
+    {
+      "path": "gptoss-production-audit/parse_shared_config.py",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/parse_shared_config.py",
+      "bytes": 1101,
+      "sha256": "9113d99c61d28d09c869cca717aa86b67d8bc3f9bf5d511c28f033b5f3197d0f"
+    },
+    {
+      "path": "gptoss-production-audit/ruff.log",
+      "source": "/root/halo-runs/submission-20261208/gptoss-production-audit/ruff.log",
+      "bytes": 46,
+      "sha256": "a1810519e3303d83feed4a24a60e2d6622251eaa15778ae20bce4cd312511362"
+    },
+    {
+      "path": "READINESS.json",
+      "source": "preparation status authored in this checkout",
+      "bytes": 1590,
+      "sha256": "cbd05a4e75213fed58b6a74f03ea8e982894eaafa951c739ee9413ea7ab4352f"
+    }
+  ]
+}

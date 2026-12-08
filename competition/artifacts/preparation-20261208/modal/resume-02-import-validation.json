@@ -1,0 +1,5 @@
+{
+  "status": "passed",
+  "case": "Remote-style module import with no sibling worker source; literal frozen worker SHA validated",
+  "script_sha256": "7d1c85a4d3df96d48649f86c86f374d59c20ccca2297d59fef05fa995d4539ef"
+}

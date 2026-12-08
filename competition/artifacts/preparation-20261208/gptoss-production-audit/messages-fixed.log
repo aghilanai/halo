@@ -1,0 +1,13 @@
+All checks passed!
+1 file already formatted
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+rootdir: /workspace
+configfile: pyproject.toml
+plugins: platformdirs-4.13.5, anyio-4.15.1, typeguard-4.5.1, rerunfailures-16.1, xdist-3.8.0, hypothesis-6.130.8, flakefinder-1.1.0, shard-0.1.2
+collected 3 items
+Running 3 items in this shard
+
+tests/cpu/conventions/test_messages_name_symbols.py ...                  [100%]
+
+============================== 3 passed in 3.28s ===============================

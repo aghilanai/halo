@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-08T15:16:15.663609+00:00",
-  "submission_status": "DEFERRED_BY_USER: no completed public/judged submission; resume only when user returns to submission preparation",
-  "research_status": "Independent local experiments continued. GPU verification now awaiting a quiet GPU: unrelated attention-sinks pytest processes use all4GPUs; three independent starts interruptedGPUtiming; latestPID781028 reserves about142GiBeach; do not kill unrelated work or use Modal as fallback.",
+  "updated_utc": "2026-12-08T15:48:22.126898+00:00",
+  "submission_status": "PREPARATION_RESUMED_BY_USER: write-up, compact summary, attribution, common ragged workload and evidence audit prepared; no completed public/judged submission.",
+  "research_status": "GPTOSS evidence re-audited. Qwen deterministic actual-layer lifecycle passed; isolated paired-04 queue running on GPU3 after all heavy CPU checks cleared. No new research feature promoted to production.",
   "authorization": {
     "modal_total_cap_usd": 600,
     "local_gpus": [
@@ -13,7 +13,9 @@
     "public_submission_previously_authorized": true,
     "publishing_now_deferred": true,
     "terms_and_app_confirmed": true,
-    "additional_reused_work_confirmation": "No additional work to credit, before latest public kernel research; attribute all new reused libraries and code"
+    "additional_reused_work_confirmation": "No additional work to credit, before latest public kernel research; attribute all new reused libraries and code",
+    "preparation_resumed": true,
+    "publishing_note": "Current user request is preparation; eligible results, final public hosting/push and final_review remain pending."
   },
   "deadline": {
     "utc": "2026-12-14T07:59:00Z",
@@ -40,7 +42,7 @@
     "environment": "halo-submission-20261208",
     "volume": "halo-submission-20261208",
     "volume_id": "vo-E7JLLiIlPhZ3492JGA7vY8",
-    "all_task_apps_stopped": true,
+    "all_task_apps_stopped": false,
     "gpu_jobs_launched": 0,
     "last_reported_spend_usd": 0.33630063,
     "billing_may_lag": true,
@@ -49,12 +51,12 @@
       "openai/gpt-oss-20b@6cee5e81ee83917806bbde320786a8fb61efebee",
       "unsloth/gpt-oss-20b-BF16@cc89b3e7fd423253264883a80a4fa5abc619649f"
     ],
-    "canonical_preparation": "Interrupted by SIGINT at user request; partial data/provenance retained on Volume; complete=False",
+    "canonical_preparation": "Bounded CPU-only resume03 active after clean-source and pinned-model-shard checks. EP1 1024/2048 reused by hash; missing lengths built through unchanged stock CLI.",
     "planned_rows": [
-      "gpt-oss-20b-sft-par-ep1",
-      "gpt-oss-20b-sft-ep2"
+      "gpt-oss-20b-sft-par-ep1"
     ],
-    "budget_note": "Reservation ledger is conservative worst case, not spending. Old4GPU job superseded never launched. Do not launch any job while submission validation deferred."
+    "budget_note": "Total authorization600USD. Conservative reservations are not spending; inspect preparation-20261208/modal/CPU-RESUME-STATUS.json and current remote state before launching. Earlier200USD plan retained as history only.",
+    "custom_workload": "4GPU ragged EP1/FSDP2 required to measure padding changes; no target-platform GPU launch yet. EP2 removed from selected GPU plan because all production optimizations bypass it."
   },
   "resume_submission_steps": [
     "Fetch latest competition rules and read changes. Preserve declaredbase; do not silently merge or edit referencekit.",
@@ -1706,9 +1708,11 @@
   ],
   "limitations": "Research artifacts include negative/incomplete experiments; none is an additional qualifying score. Rawtraces, modelweights, publicsourceclones and dependencies remain outsidegit; see recordedpaths/pins.",
   "next_local_experiments": [
-    "Resume full isolated graph three-pair queue into freshdirectory after allGPUjobs clear; paired01/02/03 allinterrupted by externalGPU jobs; thirdattempt continuousmonitor detectedPID781028 before acceptingresults; nonehas a completedpairedscore.",
-    "Run deterministicFA4 eagerA/eagerB/graph raw-gradient and optimizer lifecycle controls prepared by benchmark_rules.",
-    "Run actual-gradient shadowoptimizer test to diagnose clipping trajectory norm spikes before anypromotion.",
-    "Only after correctness and repeated gain consider productionintegration and a secondrepresentative shape. Officialbenchmark/manifest/writeup remain deferred."
-  ]
+    "Complete isolated Qwen graph paired-04 queue and retain all outcomes; no production promotion from a single pair.",
+    "Deterministic single-layer Qwen eager A/A and graph A/B lifecycle04 passed14checks and464exact finite numerical comparisons; full-model training remains non-bitwise.",
+    "Run the prepared shadow optimizer test before considering dense deferred clipping.",
+    "Complete eligible B200 base/candidate benchmark coverage and clean-image reproduce command before official result fields or final review."
+  ],
+  "preparation_artifacts": "competition/artifacts/preparation-20261208/INDEX.json",
+  "preparation_writeup": "competition/WRITEUP.md"
 }

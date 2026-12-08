@@ -1,0 +1,39 @@
+{
+  "updated_utc": "2026-12-08T15:48:22.126898+00:00",
+  "status": "prepared_private_package_not_final_submission",
+  "production_change": "GPTOSS bias fusion, right-padding expert compaction and exact-word FA4 repadding",
+  "baseline": "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+  "measured_candidate": "9631d7fc524046c4230e051975260ffb39f7310e",
+  "production_candidate": "d1099a05fbbdb2fff704645a3eeed76978b12589",
+  "public_branch_intended": "halo-perf/gpt-oss-attention-padding",
+  "ready": [
+    "Technical write-up and one-page summary",
+    "Manifest schema, attribution and separated exploratory results",
+    "Pinned ragged-data staging helper and common base/candidate config",
+    "Recorded local12launches and443independent raw-evidence checks",
+    "40feature CPU tests and3GPU suites pass; broader failures classified against original baseline"
+  ],
+  "not_ready": [
+    "Eligible x86 B200 performance and required sequence/batch coverage",
+    "Clean public-image reproduction under30minute budget",
+    "Resolve module-private helper imports from gptoss_bias_glu into fused_glu before final code review; requires a scoped owning-module change and regression checks",
+    "Public write-up hosting and final public push",
+    "Final review designation"
+  ],
+  "excluded_from_claim": [
+    "MXFP8",
+    "CuTeMoK",
+    "Qwen CUDA graphs",
+    "Dense deferred clipping",
+    "cuDNN attention and softcap component results"
+  ],
+  "gpu_authorization": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "modal_total_cap_usd": 600,
+  "official_result_claimed": false,
+  "final_review": false
+}

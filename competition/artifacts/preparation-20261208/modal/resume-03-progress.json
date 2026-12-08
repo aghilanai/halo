@@ -1,0 +1,83 @@
+{
+  "attempt": "resume-03",
+  "cached": {
+    "gpt-oss-20b-sft-par-ep1": {
+      "1024": {
+        "build": {
+          "data_parallel_size": 8,
+          "dataset": {
+            "config": null,
+            "id": "HuggingFaceH4/ultrachat_200k",
+            "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+            "split": "train_sft"
+          },
+          "model": {
+            "id": "unsloth/gpt-oss-20b-BF16",
+            "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+          },
+          "row": "gpt-oss-20b-sft-par-ep1",
+          "rows": 6400,
+          "seq": 1024,
+          "sha256": "5df81b4555e49ea22b779664080ac871f624b1ec4dccc0d16bfdcd8faffd29b1"
+        },
+        "bytes": 123047314,
+        "canonical_sha256": "5df81b4555e49ea22b779664080ac871f624b1ec4dccc0d16bfdcd8faffd29b1",
+        "files": 54
+      },
+      "2048": {
+        "build": {
+          "data_parallel_size": 8,
+          "dataset": {
+            "config": null,
+            "id": "HuggingFaceH4/ultrachat_200k",
+            "revision": "8049631c405ae6576f93f445c6b8166f76f5505a",
+            "split": "train_sft"
+          },
+          "model": {
+            "id": "unsloth/gpt-oss-20b-BF16",
+            "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+          },
+          "row": "gpt-oss-20b-sft-par-ep1",
+          "rows": 6400,
+          "seq": 2048,
+          "sha256": "c4c6beff7dd5c1df9d19acab166e9dde90acde55c3e8720cc1344eb995eff72e"
+        },
+        "bytes": 245566070,
+        "canonical_sha256": "c4c6beff7dd5c1df9d19acab166e9dde90acde55c3e8720cc1344eb995eff72e",
+        "files": 54
+      }
+    }
+  },
+  "commands": [
+    {
+      "command": [
+        "/usr/bin/python",
+        "-B",
+        "scripts/benchmarks/reference/compare.py",
+        "data",
+        "gpt-oss-20b-sft-par-ep1",
+        "--root",
+        "/submission/official-reference",
+        "--seq",
+        "4096",
+        "--seq",
+        "8192",
+        "--seq",
+        "16384",
+        "--seq",
+        "32768"
+      ],
+      "log": "/submission/preparation-attempts/resume-03/gpt-oss-20b-sft-par-ep1.log",
+      "missing_lengths": [
+        4096,
+        8192,
+        16384,
+        32768
+      ],
+      "row": "gpt-oss-20b-sft-par-ep1",
+      "started": 1796744680.5944479
+    }
+  ],
+  "timing_eligible": false,
+  "worker_sha256": "6c80f8dd7579d3bdc7c73d5b3528adda346e7b23ba155429be7773a42de5274a"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "tests": [
+    "module import without sibling worker",
+    "offline pinned snapshot path; no snapshot_download completeness check or model download",
+    "all index-referenced standard HF shards required"
+  ],
+  "script_sha256": "8aa017583ae7160d1033b4de65743e7f02ce192bb273f35b27611e4b09e820a2"
+}

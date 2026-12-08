@@ -1,0 +1,11 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+rootdir: /workspace
+configfile: pyproject.toml
+plugins: platformdirs-4.13.5, anyio-4.15.1, typeguard-4.5.1, rerunfailures-16.1, xdist-3.8.0, hypothesis-6.130.8, flakefinder-1.1.0, shard-0.1.2
+collected 1842 items / 1839 deselected / 3 selected
+Running 3 items in this shard
+
+tests/gpu/test_suite.py ...                                              [100%]
+
+===================== 3 passed, 1839 deselected in 48.21s ======================

@@ -1,0 +1,33 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.0.3, pluggy-1.6.0
+rootdir: /workspace
+configfile: pyproject.toml
+plugins: platformdirs-4.13.5, anyio-4.15.1, typeguard-4.5.1, rerunfailures-16.1, xdist-3.8.0, hypothesis-6.130.8, flakefinder-1.1.0, shard-0.1.2
+collected 3 items
+Running 3 items in this shard
+
+tests/cpu/conventions/test_messages_name_symbols.py .F
+
+=================================== FAILURES ===================================
+_________________ test_no_message_names_a_package_file_by_path _________________
+
+    def test_no_message_names_a_package_file_by_path():
+        found = [
+            f"{module.relative_to(REPO_ROOT)}:{line}: {path}"
+            for module in _MODULES
+            for line, path in _package_paths(module, _INDEX)
+        ]
+>       assert not found, (
+            f"these strings name a file of {PACKAGE}/ by path, which a move leaves stale; name the function, "
+            "class or constant the reader acts on instead:\n  " + "\n  ".join(found)
+        )
+E       AssertionError: these strings name a file of halo/ by path, which a move leaves stale; name the function, class or constant the reader acts on instead:
+E           scripts/benchmarks/gptoss_grouped_gemm.py:228: halo/kernels/grouped_mm.py
+E           scripts/benchmarks/gptoss_grouped_gemm.py:229: halo/kernels/moe_permute.py
+E       assert not ['scripts/benchmarks/gptoss_grouped_gemm.py:228: halo/kernels/grouped_mm.py', 'scripts/benchmarks/gptoss_grouped_gemm.py:229: halo/kernels/moe_permute.py']
+
+tests/cpu/conventions/test_messages_name_symbols.py:78: AssertionError
+=========================== short test summary info ============================
+FAILED tests/cpu/conventions/test_messages_name_symbols.py::test_no_message_names_a_package_file_by_path
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+========================= 1 failed, 1 passed in 3.13s ==========================

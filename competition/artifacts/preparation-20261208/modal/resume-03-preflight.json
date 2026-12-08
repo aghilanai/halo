@@ -1,0 +1,22 @@
+{
+  "models_offline": [
+    {
+      "model": "openai/gpt-oss-20b",
+      "revision": "6cee5e81ee83917806bbde320786a8fb61efebee",
+      "shards": 3,
+      "shard_bytes": 13761316904,
+      "index_total_size": 13761264768
+    },
+    {
+      "model": "unsloth/gpt-oss-20b-BF16",
+      "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f",
+      "shards": 9,
+      "shard_bytes": 41829561328,
+      "index_total_size": 41829514368
+    }
+  ],
+  "image": "public.ecr.aws/whitecircle/halo@sha256:828187917641e74394a435d907de31fb69a8d3d579dc8cf974fc009e16f4040c",
+  "worker_sha256": "6c80f8dd7579d3bdc7c73d5b3528adda346e7b23ba155429be7773a42de5274a",
+  "attempt": "resume-03",
+  "gpu_requested": false
+}

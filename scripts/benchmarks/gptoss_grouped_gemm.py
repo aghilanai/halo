@@ -6,6 +6,7 @@ Run in the image with CUDA_VISIBLE_DEVICES=2; this is not an SFT score.
 import argparse
 import hashlib
 import importlib.metadata
+import inspect
 import json
 import math
 import os
@@ -222,11 +223,13 @@ def main():
         "excludes": ["GLU", "packing", "routing/sort", "communication", "optimizer", "model/checkpoint loading"],
         "image_caller_supplied": args.image,
         "code_sha256": {
-            name: hashlib.sha256((Path(__file__).resolve().parents[2] / name).read_bytes()).hexdigest()
-            for name in (
-                "scripts/benchmarks/gptoss_grouped_gemm.py",
-                "halo/kernels/grouped_mm.py",
-                "halo/kernels/moe_permute.py",
+            path.relative_to(Path(__file__).resolve().parents[2]).as_posix(): hashlib.sha256(
+                path.read_bytes()
+            ).hexdigest()
+            for path in (
+                Path(__file__).resolve(),
+                Path(inspect.getfile(grouped_mm)).resolve(),
+                Path(inspect.getfile(MoEExpertBiasGather)).resolve(),
             )
         },
         "gpu_timer_scope": "CUDA event interval includes host submission gaps; not summed kernel duration",
