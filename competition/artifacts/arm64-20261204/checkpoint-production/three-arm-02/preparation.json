@@ -1,0 +1,27 @@
+{
+  "passed": true,
+  "cases": [
+    "warmup-original",
+    "warmup-full",
+    "warmup-off",
+    "round-1-original",
+    "round-1-full",
+    "round-1-off",
+    "round-2-off",
+    "round-2-full",
+    "round-2-original",
+    "round-3-full",
+    "round-3-original",
+    "round-3-off"
+  ],
+  "only_changes": [
+    "output_dir",
+    "gradient_checkpointing",
+    "gradient_checkpointing_kwargs",
+    "gptoss_expert_unpadding(original omitted)"
+  ],
+  "cuda_initialized": false,
+  "global_batch": 64,
+  "microbatch": 16,
+  "steps": 25
+}

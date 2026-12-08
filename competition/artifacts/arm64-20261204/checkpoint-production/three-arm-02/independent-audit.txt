@@ -1,0 +1,18 @@
+Actualoriginal37fee/fullGC vs9631/allthree/fullGC vs9631/allthree/noGC; threewarmups discarded,3measurementsperarm,first5stepsexcluded. Raw numericaldeltas retained; timing alone doesnotestablish equivalence.
+Completed 12/12; raw audits pass=True.
+
+warmup-original: 0.640109343s; 71642.526 cluster tokens/s; 92.01416GiB; discarded warmup=True.
+warmup-full: 0.574676764s; 79799.729 cluster tokens/s; 92.01158GiB; discarded warmup=True.
+warmup-off: 0.491121472s; 93376.186 cluster tokens/s; 142.81147GiB; discarded warmup=True.
+round-1-original: 0.641253241s; 71514.726 cluster tokens/s; 92.01459GiB; discarded warmup=False.
+round-1-full: 0.574055059s; 79886.153 cluster tokens/s; 92.01319GiB; discarded warmup=False.
+round-1-off: 0.486181329s; 94324.992 cluster tokens/s; 142.81115GiB; discarded warmup=False.
+round-2-off: 0.491285455s; 93345.019 cluster tokens/s; 142.80943GiB; discarded warmup=False.
+round-2-full: 0.573292874s; 79992.360 cluster tokens/s; 92.01357GiB; discarded warmup=False.
+round-2-original: 0.641072013s; 71534.943 cluster tokens/s; 92.01377GiB; discarded warmup=False.
+round-3-full: 0.571972200s; 80177.061 cluster tokens/s; 92.01400GiB; discarded warmup=False.
+round-3-original: 0.640262922s; 71625.341 cluster tokens/s; 92.01404GiB; discarded warmup=False.
+round-3-off: 0.488613624s; 93855.447 cluster tokens/s; 142.81295GiB; discarded warmup=False.
+three_native_opts: n=3; throughput ratio median=1.11822777, mean=1.11822724, range=[1.11705878,1.11939518].
+checkpoint_increment: n=3; throughput ratio median=1.17060223, mean=1.17275637, range=[1.16692417,1.18074271].
+total_vs_original: n=3; throughput ratio median=1.31036650, mean=1.31140417, range=[1.30488702,1.31895900].

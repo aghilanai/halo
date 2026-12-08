@@ -1,0 +1,2640 @@
+{
+  "rank": 2,
+  "data_parallel_rank": 2,
+  "data_parallel_size": 4,
+  "normalization": {
+    "average_tokens_across_devices": true,
+    "model_accepts_loss_kwargs": true,
+    "custom_compute_loss_func": false,
+    "loss_shifts_labels": true,
+    "gradient_accumulation_steps": 1,
+    "per_device_train_batch_size": 16
+  },
+  "steps": [
+    [
+      {
+        "rows": [
+          {
+            "tokens": "1c3c5cdbae20abbe",
+            "labels": "358ce10fa246a544",
+            "attended": 674,
+            "targets": 510
+          },
+          {
+            "tokens": "205b7fa09a3be62c",
+            "labels": "4690a6a44b17647e",
+            "attended": 868,
+            "targets": 775
+          },
+          {
+            "tokens": "d7beac82934e3a49",
+            "labels": "7530e1081a720c23",
+            "attended": 182,
+            "targets": 57
+          },
+          {
+            "tokens": "f9e452ae99aabee4",
+            "labels": "974c1845ccc90d41",
+            "attended": 632,
+            "targets": 507
+          },
+          {
+            "tokens": "0e220ac9c8cd6295",
+            "labels": "63850befa49f9ae1",
+            "attended": 1021,
+            "targets": 910
+          },
+          {
+            "tokens": "72e24f71eeb5250f",
+            "labels": "5b65bb7f3127ae4e",
+            "attended": 690,
+            "targets": 483
+          },
+          {
+            "tokens": "40583ff00c9ce7dd",
+            "labels": "e82c068c9a71fb52",
+            "attended": 948,
+            "targets": 697
+          },
+          {
+            "tokens": "532356778c9965a8",
+            "labels": "6c0ccb2ad3ec3aa6",
+            "attended": 695,
+            "targets": 556
+          },
+          {
+            "tokens": "327771a84414b23a",
+            "labels": "4d20e390d5ed311d",
+            "attended": 623,
+            "targets": 264
+          },
+          {
+            "tokens": "fd61e01b751d7bd3",
+            "labels": "8f20d0f1429e4a81",
+            "attended": 723,
+            "targets": 601
+          },
+          {
+            "tokens": "b68270f8c047361c",
+            "labels": "4076f36c6c1a8823",
+            "attended": 941,
+            "targets": 251
+          },
+          {
+            "tokens": "759d9f4519beed1a",
+            "labels": "4cc1319de7350939",
+            "attended": 993,
+            "targets": 365
+          },
+          {
+            "tokens": "75db5f465822d3fb",
+            "labels": "2fb705d0527acade",
+            "attended": 886,
+            "targets": 755
+          },
+          {
+            "tokens": "11c314593f6bf105",
+            "labels": "92e1567d096ff584",
+            "attended": 819,
+            "targets": 681
+          },
+          {
+            "tokens": "e84265ef0a9fa918",
+            "labels": "35894dc3c06d93d8",
+            "attended": 694,
+            "targets": 557
+          },
+          {
+            "tokens": "a27c39da00e5a5f2",
+            "labels": "b5c2cbc07a78ee5f",
+            "attended": 706,
+            "targets": 600
+          }
+        ],
+        "padded_tokens": 16336,
+        "target_tokens": 8569,
+        "num_items_in_batch": 32064.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "c4e744e4172ccfc1",
+            "labels": "d85f72915bea09c0",
+            "attended": 757,
+            "targets": 662
+          },
+          {
+            "tokens": "e83983bd08b2f47b",
+            "labels": "d8fb12f6983c6247",
+            "attended": 378,
+            "targets": 215
+          },
+          {
+            "tokens": "d28e02754971410e",
+            "labels": "6272bbadc9198b3e",
+            "attended": 720,
+            "targets": 599
+          },
+          {
+            "tokens": "a27b2c440bfd7cb3",
+            "labels": "7a5f1f2f5e9483d0",
+            "attended": 796,
+            "targets": 607
+          },
+          {
+            "tokens": "393423559a146e0d",
+            "labels": "bb0c48d63571e21b",
+            "attended": 470,
+            "targets": 232
+          },
+          {
+            "tokens": "97c7cf15d74f1e24",
+            "labels": "5211b7cec2129b08",
+            "attended": 756,
+            "targets": 627
+          },
+          {
+            "tokens": "463ed06afd7f2a7f",
+            "labels": "a0a7c389c0860acf",
+            "attended": 737,
+            "targets": 580
+          },
+          {
+            "tokens": "8f4d52cbab981490",
+            "labels": "91da5585eb0e2816",
+            "attended": 925,
+            "targets": 826
+          },
+          {
+            "tokens": "2bf89d4f8c1edc0e",
+            "labels": "0de2b453c321bb70",
+            "attended": 418,
+            "targets": 260
+          },
+          {
+            "tokens": "b5a7f9dba09a7acb",
+            "labels": "838abce3a4d30f98",
+            "attended": 565,
+            "targets": 234
+          },
+          {
+            "tokens": "8b1d92a654c8140e",
+            "labels": "61a4c641466ef45f",
+            "attended": 254,
+            "targets": 170
+          },
+          {
+            "tokens": "80d4faa328601502",
+            "labels": "dd322648098770ae",
+            "attended": 1022,
+            "targets": 581
+          },
+          {
+            "tokens": "4aa55952fbe70354",
+            "labels": "1eba646d07c5d78f",
+            "attended": 601,
+            "targets": 237
+          },
+          {
+            "tokens": "fc31ad5ab2aa63d7",
+            "labels": "033426dbf077a695",
+            "attended": 394,
+            "targets": 280
+          },
+          {
+            "tokens": "9d55175b4adfa70d",
+            "labels": "85933cfcfa6b965e",
+            "attended": 666,
+            "targets": 539
+          },
+          {
+            "tokens": "564cb60ef372cd4e",
+            "labels": "fe03403734ac521b",
+            "attended": 972,
+            "targets": 843
+          }
+        ],
+        "padded_tokens": 16352,
+        "target_tokens": 7492,
+        "num_items_in_batch": 31198.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "6e1227def7e676a0",
+            "labels": "f96b39a66ce5f8bc",
+            "attended": 420,
+            "targets": 297
+          },
+          {
+            "tokens": "1c4c3137217354e2",
+            "labels": "4f7da2aa933e9175",
+            "attended": 413,
+            "targets": 240
+          },
+          {
+            "tokens": "57d65c85b0b3ebd3",
+            "labels": "1f706824197f88e7",
+            "attended": 480,
+            "targets": 251
+          },
+          {
+            "tokens": "c055722523ac59e3",
+            "labels": "b3a25d832e91fba1",
+            "attended": 736,
+            "targets": 568
+          },
+          {
+            "tokens": "d2b16839c106848c",
+            "labels": "31292f5dec044245",
+            "attended": 866,
+            "targets": 798
+          },
+          {
+            "tokens": "e899025d832714db",
+            "labels": "4f3d2157940af6e7",
+            "attended": 297,
+            "targets": 49
+          },
+          {
+            "tokens": "4dbddd27befe352e",
+            "labels": "193982169851bf47",
+            "attended": 830,
+            "targets": 373
+          },
+          {
+            "tokens": "0751d0dfbb7e7f40",
+            "labels": "0b03d1f5ce46e808",
+            "attended": 395,
+            "targets": 316
+          },
+          {
+            "tokens": "4bdbbd2c9ccdc49f",
+            "labels": "90f63462cd3f81fe",
+            "attended": 725,
+            "targets": 365
+          },
+          {
+            "tokens": "3eed4610e4a16125",
+            "labels": "c9b8bb4572a1821c",
+            "attended": 435,
+            "targets": 278
+          },
+          {
+            "tokens": "54dc24f729e5c2d3",
+            "labels": "5ae7c002e6457b98",
+            "attended": 952,
+            "targets": 770
+          },
+          {
+            "tokens": "47fef16b5486af8c",
+            "labels": "7ceecb66edc9193d",
+            "attended": 978,
+            "targets": 253
+          },
+          {
+            "tokens": "58b3e783be7386d8",
+            "labels": "e981cfba45357fe4",
+            "attended": 649,
+            "targets": 393
+          },
+          {
+            "tokens": "1023d0cdf97808d1",
+            "labels": "f0288b02e8b04e7d",
+            "attended": 530,
+            "targets": 469
+          },
+          {
+            "tokens": "5743286192b313e7",
+            "labels": "6fb9c05a78e20a24",
+            "attended": 427,
+            "targets": 186
+          },
+          {
+            "tokens": "eb213b73afe55f10",
+            "labels": "9d691530bb98b104",
+            "attended": 835,
+            "targets": 344
+          }
+        ],
+        "padded_tokens": 15648,
+        "target_tokens": 5950,
+        "num_items_in_batch": 32236.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "a208b8f375d9e09e",
+            "labels": "94fbed0ca7f3e7d0",
+            "attended": 973,
+            "targets": 873
+          },
+          {
+            "tokens": "332c6c7964e12987",
+            "labels": "d742770d2f400621",
+            "attended": 863,
+            "targets": 775
+          },
+          {
+            "tokens": "0c5e9725daf7f40c",
+            "labels": "c4b7ea775dfc16ef",
+            "attended": 970,
+            "targets": 827
+          },
+          {
+            "tokens": "bd22745f13dcdeff",
+            "labels": "7c4f844a7a65625a",
+            "attended": 519,
+            "targets": 197
+          },
+          {
+            "tokens": "80bd84a0d443aa2b",
+            "labels": "c630905d71303695",
+            "attended": 617,
+            "targets": 556
+          },
+          {
+            "tokens": "dc1d4355dd2bf9c2",
+            "labels": "47f0752f18b927fb",
+            "attended": 533,
+            "targets": 291
+          },
+          {
+            "tokens": "83c285edb5d69394",
+            "labels": "8616b894bc40ea31",
+            "attended": 1014,
+            "targets": 889
+          },
+          {
+            "tokens": "20911ff7873b6ff1",
+            "labels": "e9b2d56d54ad769b",
+            "attended": 459,
+            "targets": 338
+          },
+          {
+            "tokens": "fe5375f5a0a81b05",
+            "labels": "52b9df5dad9433f4",
+            "attended": 619,
+            "targets": 203
+          },
+          {
+            "tokens": "5ee4bb23e30b87d9",
+            "labels": "42d5db3a0ae19972",
+            "attended": 398,
+            "targets": 108
+          },
+          {
+            "tokens": "ab3ebddd4fa33e20",
+            "labels": "dac61846740d6bdc",
+            "attended": 602,
+            "targets": 451
+          },
+          {
+            "tokens": "e4a914e79bb3e1d5",
+            "labels": "e29817e545c59a48",
+            "attended": 653,
+            "targets": 514
+          },
+          {
+            "tokens": "5468ea1bfb597496",
+            "labels": "a82f5ab325a68bac",
+            "attended": 658,
+            "targets": 171
+          },
+          {
+            "tokens": "77512cf943842c73",
+            "labels": "01e7fa7ff83ecbed",
+            "attended": 957,
+            "targets": 875
+          },
+          {
+            "tokens": "712c37e4c30408fa",
+            "labels": "e22bd4bd1e600b9f",
+            "attended": 962,
+            "targets": 353
+          },
+          {
+            "tokens": "f75984473b894518",
+            "labels": "e0a7a1771fa60535",
+            "attended": 887,
+            "targets": 748
+          }
+        ],
+        "padded_tokens": 16224,
+        "target_tokens": 8169,
+        "num_items_in_batch": 31917.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "865ada384eb6ac1a",
+            "labels": "72d87198ef526c15",
+            "attended": 965,
+            "targets": 835
+          },
+          {
+            "tokens": "67313b4722178f5c",
+            "labels": "24e6e54ee11c70cb",
+            "attended": 541,
+            "targets": 224
+          },
+          {
+            "tokens": "10ca8ec88168d94c",
+            "labels": "e333562d98d44f8f",
+            "attended": 668,
+            "targets": 533
+          },
+          {
+            "tokens": "db7f2dbfa5230a4d",
+            "labels": "cf1739075a67d9ec",
+            "attended": 579,
+            "targets": 434
+          },
+          {
+            "tokens": "194e0e375995e711",
+            "labels": "7772293ba93224b4",
+            "attended": 744,
+            "targets": 132
+          },
+          {
+            "tokens": "e98a612bcb5c7d92",
+            "labels": "bceec5c94930e650",
+            "attended": 832,
+            "targets": 718
+          },
+          {
+            "tokens": "d95d72af83ca255a",
+            "labels": "283b5b76300ace36",
+            "attended": 980,
+            "targets": 885
+          },
+          {
+            "tokens": "056836cd04e6216e",
+            "labels": "d33816e7567235d4",
+            "attended": 741,
+            "targets": 307
+          },
+          {
+            "tokens": "48ed16584fe32e92",
+            "labels": "74d7f1a2a0e74ed0",
+            "attended": 532,
+            "targets": 434
+          },
+          {
+            "tokens": "b423d239b908db47",
+            "labels": "45b30c1056b76fb5",
+            "attended": 830,
+            "targets": 502
+          },
+          {
+            "tokens": "44ca8d3ed396419d",
+            "labels": "9bad1aad24169492",
+            "attended": 1010,
+            "targets": 923
+          },
+          {
+            "tokens": "99c0cfb8b1dd251f",
+            "labels": "b4a999d15c8f2b0c",
+            "attended": 939,
+            "targets": 361
+          },
+          {
+            "tokens": "5f6d26cb8461626b",
+            "labels": "1d905e8e9c2c1543",
+            "attended": 954,
+            "targets": 818
+          },
+          {
+            "tokens": "2949164e9be8820d",
+            "labels": "230125e0a347d60d",
+            "attended": 810,
+            "targets": 341
+          },
+          {
+            "tokens": "f36486df60a1f20a",
+            "labels": "1bff722ecae87db5",
+            "attended": 446,
+            "targets": 175
+          },
+          {
+            "tokens": "f95cf85d12b1f185",
+            "labels": "11e0f0a39759c42e",
+            "attended": 689,
+            "targets": 591
+          }
+        ],
+        "padded_tokens": 16160,
+        "target_tokens": 8213,
+        "num_items_in_batch": 32929.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "8d7b691234a81aa9",
+            "labels": "eb2fc1daf59f6b01",
+            "attended": 573,
+            "targets": 474
+          },
+          {
+            "tokens": "c67adbafc449db62",
+            "labels": "c505c0bc78fdb8a2",
+            "attended": 562,
+            "targets": 378
+          },
+          {
+            "tokens": "26d3f90bac3be9c1",
+            "labels": "b245c6299122a3c9",
+            "attended": 793,
+            "targets": 659
+          },
+          {
+            "tokens": "8253d428248b9334",
+            "labels": "f7ba8cb990a3bb21",
+            "attended": 405,
+            "targets": 218
+          },
+          {
+            "tokens": "55cb4fc8b30e9b1b",
+            "labels": "7933dc30b5ea84ac",
+            "attended": 811,
+            "targets": 471
+          },
+          {
+            "tokens": "c45a704fb8d075d5",
+            "labels": "71e59324fa40f3de",
+            "attended": 524,
+            "targets": 457
+          },
+          {
+            "tokens": "06fd132c627e318f",
+            "labels": "dad3f01c7c48c513",
+            "attended": 741,
+            "targets": 514
+          },
+          {
+            "tokens": "ea489b7e4698ecec",
+            "labels": "2ebe1a48eebffe4e",
+            "attended": 533,
+            "targets": 432
+          },
+          {
+            "tokens": "5d000da7689bfdf3",
+            "labels": "2755c4575fdca836",
+            "attended": 590,
+            "targets": 536
+          },
+          {
+            "tokens": "680522a490d261bb",
+            "labels": "0c09496041f45649",
+            "attended": 687,
+            "targets": 534
+          },
+          {
+            "tokens": "e86eb870506acfea",
+            "labels": "9e8bdc2a367c0a46",
+            "attended": 471,
+            "targets": 252
+          },
+          {
+            "tokens": "06de14de1a955368",
+            "labels": "aee1620e9e0c9184",
+            "attended": 757,
+            "targets": 700
+          },
+          {
+            "tokens": "0da42526e7c54941",
+            "labels": "f6b180dc41c582ba",
+            "attended": 371,
+            "targets": 289
+          },
+          {
+            "tokens": "97924e2a5fd63c05",
+            "labels": "06ac4653b29e8128",
+            "attended": 461,
+            "targets": 301
+          },
+          {
+            "tokens": "d9233a85f8ea642e",
+            "labels": "26a54d84d73a4923",
+            "attended": 730,
+            "targets": 641
+          },
+          {
+            "tokens": "6c98e9844c6e09f3",
+            "labels": "cd6a7d08627c0c94",
+            "attended": 560,
+            "targets": 116
+          }
+        ],
+        "padded_tokens": 12976,
+        "target_tokens": 6972,
+        "num_items_in_batch": 29916.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "405e5c5610356fe2",
+            "labels": "5b3c4c8dd145b323",
+            "attended": 672,
+            "targets": 533
+          },
+          {
+            "tokens": "f49cf59b430dd040",
+            "labels": "45bbc3824d3e5091",
+            "attended": 571,
+            "targets": 429
+          },
+          {
+            "tokens": "2c1ed6f6dcb5002f",
+            "labels": "cca7533b8b42260d",
+            "attended": 862,
+            "targets": 579
+          },
+          {
+            "tokens": "deab6d3aed41ce3f",
+            "labels": "7d38fad12ee126aa",
+            "attended": 778,
+            "targets": 350
+          },
+          {
+            "tokens": "8f2351399037aabe",
+            "labels": "7c76bd60c933259b",
+            "attended": 955,
+            "targets": 265
+          },
+          {
+            "tokens": "c40491734ed22392",
+            "labels": "4911dfef41040a47",
+            "attended": 447,
+            "targets": 217
+          },
+          {
+            "tokens": "4641da885b1bbc67",
+            "labels": "344d0516c71ccb8e",
+            "attended": 282,
+            "targets": 174
+          },
+          {
+            "tokens": "623c3af65d66428c",
+            "labels": "59aebfd23eae3c32",
+            "attended": 1012,
+            "targets": 880
+          },
+          {
+            "tokens": "a416524ea72fab2f",
+            "labels": "1f3ede7003d635e7",
+            "attended": 521,
+            "targets": 438
+          },
+          {
+            "tokens": "3b1814858ef217e3",
+            "labels": "c4c424ace16ee4b0",
+            "attended": 474,
+            "targets": 290
+          },
+          {
+            "tokens": "4a34f4361210fe82",
+            "labels": "afca21cf561ea595",
+            "attended": 816,
+            "targets": 712
+          },
+          {
+            "tokens": "d791907a38604d27",
+            "labels": "fa6bbcb1fc9b9e0c",
+            "attended": 900,
+            "targets": 264
+          },
+          {
+            "tokens": "f9125c637ef33189",
+            "labels": "a705070384090626",
+            "attended": 1015,
+            "targets": 838
+          },
+          {
+            "tokens": "cd8aa1e1b406a9f7",
+            "labels": "0d385c1715c75855",
+            "attended": 610,
+            "targets": 431
+          },
+          {
+            "tokens": "29439d264d560f34",
+            "labels": "ed140a47c9b734c8",
+            "attended": 806,
+            "targets": 726
+          },
+          {
+            "tokens": "0fab911a37c33980",
+            "labels": "8328a1e7f0adf428",
+            "attended": 878,
+            "targets": 658
+          }
+        ],
+        "padded_tokens": 16240,
+        "target_tokens": 7784,
+        "num_items_in_batch": 33130.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "49090303764bd885",
+            "labels": "b289bf836f27195d",
+            "attended": 985,
+            "targets": 229
+          },
+          {
+            "tokens": "75e2b843b8c071c1",
+            "labels": "cd1f0e855140d865",
+            "attended": 275,
+            "targets": 100
+          },
+          {
+            "tokens": "2bf1b1113304db6b",
+            "labels": "7d2af43dff1c31a4",
+            "attended": 238,
+            "targets": 157
+          },
+          {
+            "tokens": "a98ed95f8a5b6396",
+            "labels": "852d56bc483e7cc8",
+            "attended": 745,
+            "targets": 545
+          },
+          {
+            "tokens": "d34f65536984ab1c",
+            "labels": "9c07839ba373c30b",
+            "attended": 490,
+            "targets": 98
+          },
+          {
+            "tokens": "78d2df797a5b927f",
+            "labels": "d3d82a8929b2b560",
+            "attended": 424,
+            "targets": 203
+          },
+          {
+            "tokens": "36ebb076cd45d5f6",
+            "labels": "4170d06591aa6dea",
+            "attended": 895,
+            "targets": 782
+          },
+          {
+            "tokens": "f079fab5339edc31",
+            "labels": "22cfe23fea6e3460",
+            "attended": 891,
+            "targets": 759
+          },
+          {
+            "tokens": "85aa77bd70203254",
+            "labels": "e6929a7233914de3",
+            "attended": 893,
+            "targets": 750
+          },
+          {
+            "tokens": "e303d21b27f2d786",
+            "labels": "6f10af8b78d3dd53",
+            "attended": 861,
+            "targets": 371
+          },
+          {
+            "tokens": "69d8a548ac8395fb",
+            "labels": "5ebb706ac4d8b650",
+            "attended": 706,
+            "targets": 484
+          },
+          {
+            "tokens": "1976ab7bed12bb9f",
+            "labels": "635b038e34cb90e6",
+            "attended": 596,
+            "targets": 395
+          },
+          {
+            "tokens": "139d7a1d112f5382",
+            "labels": "3555558398ff9d9f",
+            "attended": 695,
+            "targets": 516
+          },
+          {
+            "tokens": "2a6a25db662bb3d3",
+            "labels": "cd096c6ea2339c56",
+            "attended": 623,
+            "targets": 555
+          },
+          {
+            "tokens": "1430bd45259727cb",
+            "labels": "b45df3493ee3088d",
+            "attended": 872,
+            "targets": 814
+          },
+          {
+            "tokens": "8d3b9b1286382d3e",
+            "labels": "c67e0f7fa9c6c6b3",
+            "attended": 862,
+            "targets": 741
+          }
+        ],
+        "padded_tokens": 15760,
+        "target_tokens": 7499,
+        "num_items_in_batch": 31134.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "71599c1f5fcf90b3",
+            "labels": "c06b604e46cb849f",
+            "attended": 503,
+            "targets": 419
+          },
+          {
+            "tokens": "787ff8f0eb5ceb01",
+            "labels": "3f9cad3dbc6bb059",
+            "attended": 586,
+            "targets": 457
+          },
+          {
+            "tokens": "bea8c391e161fc44",
+            "labels": "8e8ce9c029f5d44c",
+            "attended": 464,
+            "targets": 287
+          },
+          {
+            "tokens": "2895091f21a2535f",
+            "labels": "c91f2b36df7921c2",
+            "attended": 842,
+            "targets": 227
+          },
+          {
+            "tokens": "c2135bd8615c39a6",
+            "labels": "da1f08a4c37cc56c",
+            "attended": 618,
+            "targets": 539
+          },
+          {
+            "tokens": "aaca72fd545f485f",
+            "labels": "e672aeedc6d4aab2",
+            "attended": 764,
+            "targets": 474
+          },
+          {
+            "tokens": "362dc86dd452a5ef",
+            "labels": "38135cf8af966065",
+            "attended": 531,
+            "targets": 154
+          },
+          {
+            "tokens": "1c2275c99a830199",
+            "labels": "c51e4932e6e68815",
+            "attended": 727,
+            "targets": 645
+          },
+          {
+            "tokens": "430b33c9f3568d12",
+            "labels": "81735651d09fdb72",
+            "attended": 909,
+            "targets": 592
+          },
+          {
+            "tokens": "b6c6971785f5cdd5",
+            "labels": "9ec6955a540538ba",
+            "attended": 694,
+            "targets": 290
+          },
+          {
+            "tokens": "7e03abc11622d25d",
+            "labels": "c099f493e9faf573",
+            "attended": 686,
+            "targets": 596
+          },
+          {
+            "tokens": "bfcc4463058bffb3",
+            "labels": "631f627ee9479495",
+            "attended": 676,
+            "targets": 435
+          },
+          {
+            "tokens": "c8c3f701ae0f0e2e",
+            "labels": "c7d05dd7c5324455",
+            "attended": 577,
+            "targets": 507
+          },
+          {
+            "tokens": "81c254d6d400617b",
+            "labels": "c3104a1a215d80f0",
+            "attended": 1007,
+            "targets": 398
+          },
+          {
+            "tokens": "a867c1dc5ffb21e9",
+            "labels": "d8697c82c5242c6e",
+            "attended": 965,
+            "targets": 870
+          },
+          {
+            "tokens": "7fffcf58fc2491a8",
+            "labels": "1e225b38ee34606b",
+            "attended": 384,
+            "targets": 112
+          }
+        ],
+        "padded_tokens": 16112,
+        "target_tokens": 7002,
+        "num_items_in_batch": 28597.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "40ce182501537421",
+            "labels": "27d8f69a3ec69637",
+            "attended": 512,
+            "targets": 338
+          },
+          {
+            "tokens": "405718e167aea9fa",
+            "labels": "9bd67c8e858c0572",
+            "attended": 891,
+            "targets": 811
+          },
+          {
+            "tokens": "8bf4afa07fea59dc",
+            "labels": "37f99fe9217c5969",
+            "attended": 609,
+            "targets": 442
+          },
+          {
+            "tokens": "dd31d39f7b0a5a64",
+            "labels": "58ec78aa8845cc79",
+            "attended": 412,
+            "targets": 342
+          },
+          {
+            "tokens": "9964945484af93fa",
+            "labels": "74ac315382d06700",
+            "attended": 712,
+            "targets": 590
+          },
+          {
+            "tokens": "15693c26b91fb17b",
+            "labels": "7c821497443c17a3",
+            "attended": 750,
+            "targets": 181
+          },
+          {
+            "tokens": "8f980cfc02402e9b",
+            "labels": "e9b1b1adccc49e33",
+            "attended": 972,
+            "targets": 919
+          },
+          {
+            "tokens": "05c351146ab1edd1",
+            "labels": "61e50ecd3c5396c3",
+            "attended": 955,
+            "targets": 822
+          },
+          {
+            "tokens": "933d689d0fc59abe",
+            "labels": "c591d0fc2490bf05",
+            "attended": 974,
+            "targets": 267
+          },
+          {
+            "tokens": "50b8240bd155448d",
+            "labels": "7ef86d3d407c243d",
+            "attended": 920,
+            "targets": 862
+          },
+          {
+            "tokens": "97ebb53c4a3a334d",
+            "labels": "1768233aaf65870d",
+            "attended": 733,
+            "targets": 289
+          },
+          {
+            "tokens": "6bcb0c2c12ab4a87",
+            "labels": "3475cae840eb5f4e",
+            "attended": 691,
+            "targets": 533
+          },
+          {
+            "tokens": "9c0f8fc27fa8d45f",
+            "labels": "af386e0886075799",
+            "attended": 989,
+            "targets": 886
+          },
+          {
+            "tokens": "e4b588663e689dcb",
+            "labels": "7d40d78a87223c73",
+            "attended": 450,
+            "targets": 297
+          },
+          {
+            "tokens": "94fff1135ed13f68",
+            "labels": "c7b206b23aaedc1b",
+            "attended": 731,
+            "targets": 563
+          },
+          {
+            "tokens": "8740e064eed45f32",
+            "labels": "f6d240ab83a61118",
+            "attended": 687,
+            "targets": 562
+          }
+        ],
+        "padded_tokens": 15824,
+        "target_tokens": 8704,
+        "num_items_in_batch": 32814.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "6ed8d623b01dbe23",
+            "labels": "baf5a13fe3df2770",
+            "attended": 613,
+            "targets": 454
+          },
+          {
+            "tokens": "e524c44131bc55de",
+            "labels": "8ccbd72074348def",
+            "attended": 779,
+            "targets": 578
+          },
+          {
+            "tokens": "e8f4480e34337d38",
+            "labels": "750d2f5a86027c8a",
+            "attended": 738,
+            "targets": 512
+          },
+          {
+            "tokens": "a548eb0ce3155c29",
+            "labels": "ac2061c5097e1778",
+            "attended": 345,
+            "targets": 216
+          },
+          {
+            "tokens": "5a27f99f96c5db5d",
+            "labels": "fd4337b3311d3522",
+            "attended": 823,
+            "targets": 706
+          },
+          {
+            "tokens": "9872dcc7e007f38e",
+            "labels": "8d7079fe60a53c36",
+            "attended": 638,
+            "targets": 547
+          },
+          {
+            "tokens": "202b9ab3107049d4",
+            "labels": "fdecb021a085db4e",
+            "attended": 872,
+            "targets": 264
+          },
+          {
+            "tokens": "9ff1fd0c02cc9e75",
+            "labels": "c0347c77613cd1c7",
+            "attended": 862,
+            "targets": 198
+          },
+          {
+            "tokens": "a22f9b52e3e81c7b",
+            "labels": "db75f7a07344c70b",
+            "attended": 806,
+            "targets": 683
+          },
+          {
+            "tokens": "20f80d09b3f5af37",
+            "labels": "10e71f190346230a",
+            "attended": 499,
+            "targets": 205
+          },
+          {
+            "tokens": "fb4e2460d3dcee86",
+            "labels": "c3c64966780d63e8",
+            "attended": 926,
+            "targets": 290
+          },
+          {
+            "tokens": "4af92302980f03fb",
+            "labels": "ec1df670a923ab60",
+            "attended": 959,
+            "targets": 835
+          },
+          {
+            "tokens": "093b35b31b4150ea",
+            "labels": "05649178858ed154",
+            "attended": 667,
+            "targets": 441
+          },
+          {
+            "tokens": "ae0e47e68e008c8c",
+            "labels": "2e7331f41aaac47b",
+            "attended": 837,
+            "targets": 708
+          },
+          {
+            "tokens": "c37502525511cd57",
+            "labels": "81003d53b6545801",
+            "attended": 752,
+            "targets": 695
+          },
+          {
+            "tokens": "784eb6b66b9c17a1",
+            "labels": "238316e56f42d394",
+            "attended": 745,
+            "targets": 639
+          }
+        ],
+        "padded_tokens": 15344,
+        "target_tokens": 7971,
+        "num_items_in_batch": 34015.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "c318e94226acce8f",
+            "labels": "8eac3ff661d15f58",
+            "attended": 528,
+            "targets": 421
+          },
+          {
+            "tokens": "2b1512a544c33693",
+            "labels": "83117bb1d5dab59d",
+            "attended": 974,
+            "targets": 125
+          },
+          {
+            "tokens": "b232dd96735e18d6",
+            "labels": "078f1d4e02b865aa",
+            "attended": 892,
+            "targets": 744
+          },
+          {
+            "tokens": "2d0850e315cb1812",
+            "labels": "e1a3e903b3f4f8b6",
+            "attended": 945,
+            "targets": 602
+          },
+          {
+            "tokens": "e586d3a2153bc6a3",
+            "labels": "12d053cc3ae481a1",
+            "attended": 885,
+            "targets": 810
+          },
+          {
+            "tokens": "fc3e6f70a2502641",
+            "labels": "08473a2420b04f07",
+            "attended": 373,
+            "targets": 217
+          },
+          {
+            "tokens": "5c004046cafa2227",
+            "labels": "7fb2b5e5e32766f5",
+            "attended": 702,
+            "targets": 604
+          },
+          {
+            "tokens": "c67a6e5ba030e9d4",
+            "labels": "94d8344ea9725422",
+            "attended": 442,
+            "targets": 206
+          },
+          {
+            "tokens": "195ff20b81bed849",
+            "labels": "6d2be1fba745ca64",
+            "attended": 725,
+            "targets": 412
+          },
+          {
+            "tokens": "506dfeba2d8b58d3",
+            "labels": "5ef2332e597ef5a1",
+            "attended": 974,
+            "targets": 858
+          },
+          {
+            "tokens": "1a816a6c14a1e7af",
+            "labels": "ff4b530642d99576",
+            "attended": 588,
+            "targets": 431
+          },
+          {
+            "tokens": "98c22c2433853026",
+            "labels": "719ebfa8c524c91b",
+            "attended": 888,
+            "targets": 718
+          },
+          {
+            "tokens": "b03bc7cf09be331a",
+            "labels": "b6fbeea3cb6ac3e3",
+            "attended": 1008,
+            "targets": 804
+          },
+          {
+            "tokens": "ffca6c048bbdb987",
+            "labels": "07c9a947aa33d2b1",
+            "attended": 804,
+            "targets": 575
+          },
+          {
+            "tokens": "2150234d5e7f3dd9",
+            "labels": "d9abad136f691bfd",
+            "attended": 759,
+            "targets": 707
+          },
+          {
+            "tokens": "e86c64440669efb2",
+            "labels": "1d797d60a6d4c2ce",
+            "attended": 509,
+            "targets": 167
+          }
+        ],
+        "padded_tokens": 16128,
+        "target_tokens": 8401,
+        "num_items_in_batch": 34762.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "f79be30734c7387a",
+            "labels": "79f03a23ed591be2",
+            "attended": 1015,
+            "targets": 918
+          },
+          {
+            "tokens": "4692d01a528c9743",
+            "labels": "ca3329f7d1d00213",
+            "attended": 751,
+            "targets": 589
+          },
+          {
+            "tokens": "7bf06ac77dd6a26a",
+            "labels": "b9c916ea9d7c7ae2",
+            "attended": 517,
+            "targets": 423
+          },
+          {
+            "tokens": "1086b152e2a7b6a1",
+            "labels": "c7272dbc6ea63c3a",
+            "attended": 948,
+            "targets": 501
+          },
+          {
+            "tokens": "fca2943485f780d0",
+            "labels": "22a4552424c38f2c",
+            "attended": 884,
+            "targets": 775
+          },
+          {
+            "tokens": "b3cc9467bce74511",
+            "labels": "4eafd89a2ea76c4e",
+            "attended": 951,
+            "targets": 849
+          },
+          {
+            "tokens": "d40e98715eaff3e0",
+            "labels": "6950b313a17eb55d",
+            "attended": 869,
+            "targets": 742
+          },
+          {
+            "tokens": "0ee5589cb69d5bd5",
+            "labels": "6269f26e32f85e44",
+            "attended": 730,
+            "targets": 637
+          },
+          {
+            "tokens": "126e905bbe5c5d5d",
+            "labels": "89f1d2fe292fd96c",
+            "attended": 969,
+            "targets": 804
+          },
+          {
+            "tokens": "ef92db3ba6c21ab4",
+            "labels": "acbffe2b4b7abf7a",
+            "attended": 680,
+            "targets": 589
+          },
+          {
+            "tokens": "aced9d27ead3910e",
+            "labels": "97b76f4f74b603f4",
+            "attended": 706,
+            "targets": 624
+          },
+          {
+            "tokens": "691713757b889074",
+            "labels": "295bb04b482bff5c",
+            "attended": 733,
+            "targets": 684
+          },
+          {
+            "tokens": "7cc35d8060e66e91",
+            "labels": "61851052c7c7f182",
+            "attended": 907,
+            "targets": 805
+          },
+          {
+            "tokens": "c634a596b6379d13",
+            "labels": "9b05c28a8cbbd097",
+            "attended": 211,
+            "targets": 121
+          },
+          {
+            "tokens": "8891bea37edee3fd",
+            "labels": "70c1b27342d81c3b",
+            "attended": 914,
+            "targets": 787
+          },
+          {
+            "tokens": "bee51c85ae1dfb28",
+            "labels": "67a85eb58160f654",
+            "attended": 991,
+            "targets": 803
+          }
+        ],
+        "padded_tokens": 16240,
+        "target_tokens": 10651,
+        "num_items_in_batch": 36012.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "ee10a6fad0ae30aa",
+            "labels": "a6405b14575029f3",
+            "attended": 767,
+            "targets": 629
+          },
+          {
+            "tokens": "845325611c0f1594",
+            "labels": "7ad595a46ae54d58",
+            "attended": 173,
+            "targets": 72
+          },
+          {
+            "tokens": "56c18fd5e4e7d7e0",
+            "labels": "0903486bab1e9ca5",
+            "attended": 853,
+            "targets": 578
+          },
+          {
+            "tokens": "18644bce4c7cb973",
+            "labels": "f1281aa9f8e6931b",
+            "attended": 510,
+            "targets": 281
+          },
+          {
+            "tokens": "376fae3907640763",
+            "labels": "23bd77e13ac611af",
+            "attended": 656,
+            "targets": 567
+          },
+          {
+            "tokens": "977a26066a9dd8c7",
+            "labels": "c35441d7938facdc",
+            "attended": 799,
+            "targets": 422
+          },
+          {
+            "tokens": "40880911fded5ca6",
+            "labels": "dff96e0504415169",
+            "attended": 379,
+            "targets": 175
+          },
+          {
+            "tokens": "ed12c9869c4cee44",
+            "labels": "1c8ced6dd236f6a5",
+            "attended": 667,
+            "targets": 246
+          },
+          {
+            "tokens": "a2430a651240281c",
+            "labels": "a64164801e020369",
+            "attended": 490,
+            "targets": 432
+          },
+          {
+            "tokens": "709bd8e69de48390",
+            "labels": "8101f2f6aa98960c",
+            "attended": 563,
+            "targets": 217
+          },
+          {
+            "tokens": "0a8622068bf516f0",
+            "labels": "2d4082096b88682d",
+            "attended": 465,
+            "targets": 164
+          },
+          {
+            "tokens": "a03c8ddec310ad59",
+            "labels": "b48dcd0282a9f063",
+            "attended": 911,
+            "targets": 750
+          },
+          {
+            "tokens": "add70eba01217b21",
+            "labels": "8df690aa87546617",
+            "attended": 625,
+            "targets": 499
+          },
+          {
+            "tokens": "8f048273c6285bb8",
+            "labels": "90360cebb60d7798",
+            "attended": 905,
+            "targets": 841
+          },
+          {
+            "tokens": "40b7bedbc050ce1b",
+            "labels": "0da134eaa3fc986e",
+            "attended": 747,
+            "targets": 633
+          },
+          {
+            "tokens": "833e378d89eda5fb",
+            "labels": "99ad860ce6cfb1ad",
+            "attended": 969,
+            "targets": 828
+          }
+        ],
+        "padded_tokens": 15504,
+        "target_tokens": 7334,
+        "num_items_in_batch": 30920.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "b6c7669168c58f32",
+            "labels": "3a346c7356d59590",
+            "attended": 843,
+            "targets": 789
+          },
+          {
+            "tokens": "d03be557867514be",
+            "labels": "5371e33cbe8623dd",
+            "attended": 320,
+            "targets": 201
+          },
+          {
+            "tokens": "9230fe15273d94cb",
+            "labels": "0a1eef3dbabc6b5b",
+            "attended": 746,
+            "targets": 200
+          },
+          {
+            "tokens": "a70c3dd1a7854c61",
+            "labels": "0c6773182e85f033",
+            "attended": 985,
+            "targets": 854
+          },
+          {
+            "tokens": "5f493cbcb8501e68",
+            "labels": "fd5f9f16a68427e8",
+            "attended": 261,
+            "targets": 97
+          },
+          {
+            "tokens": "a930035b28440817",
+            "labels": "77a3549a09292581",
+            "attended": 1013,
+            "targets": 519
+          },
+          {
+            "tokens": "c9dfc4eb28efec64",
+            "labels": "4266cd004ba57400",
+            "attended": 242,
+            "targets": 67
+          },
+          {
+            "tokens": "395d869cb6a8bcaf",
+            "labels": "1431094bd4584237",
+            "attended": 638,
+            "targets": 504
+          },
+          {
+            "tokens": "d80ccacbf3a9efa4",
+            "labels": "32133942cbb1452d",
+            "attended": 267,
+            "targets": 120
+          },
+          {
+            "tokens": "f4a0c9ab2bdcfb8d",
+            "labels": "905d696dae11b425",
+            "attended": 513,
+            "targets": 416
+          },
+          {
+            "tokens": "37b473ecfb38418f",
+            "labels": "17c7a300a690b479",
+            "attended": 783,
+            "targets": 446
+          },
+          {
+            "tokens": "82f4c465adfae21d",
+            "labels": "e135569d39fba576",
+            "attended": 890,
+            "targets": 591
+          },
+          {
+            "tokens": "a4f9d2ede3c80603",
+            "labels": "10eb3b5bdd305475",
+            "attended": 608,
+            "targets": 510
+          },
+          {
+            "tokens": "25ec154d1b306d8a",
+            "labels": "839c20279b747b30",
+            "attended": 833,
+            "targets": 762
+          },
+          {
+            "tokens": "61415b07441d4148",
+            "labels": "2a5582bfde252f7c",
+            "attended": 975,
+            "targets": 864
+          },
+          {
+            "tokens": "1153993428c5ffb5",
+            "labels": "a5c9ee9ab7094a76",
+            "attended": 1000,
+            "targets": 854
+          }
+        ],
+        "padded_tokens": 16208,
+        "target_tokens": 7794,
+        "num_items_in_batch": 31555.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "c49da04f8b74ca25",
+            "labels": "613d7fd69a4dfd99",
+            "attended": 873,
+            "targets": 776
+          },
+          {
+            "tokens": "063a39f66696e74b",
+            "labels": "2c338c2cd2661648",
+            "attended": 723,
+            "targets": 427
+          },
+          {
+            "tokens": "b2e805985cd74cc3",
+            "labels": "bae04a46ec340494",
+            "attended": 825,
+            "targets": 644
+          },
+          {
+            "tokens": "ae51d08a04088425",
+            "labels": "9392c485c81ecf60",
+            "attended": 831,
+            "targets": 575
+          },
+          {
+            "tokens": "8298a6d884207a8c",
+            "labels": "525e394498d27954",
+            "attended": 886,
+            "targets": 677
+          },
+          {
+            "tokens": "418d84dbed805b21",
+            "labels": "044507f3d7dd438a",
+            "attended": 907,
+            "targets": 767
+          },
+          {
+            "tokens": "3f0af0ef814d1a27",
+            "labels": "a9f037edced0b064",
+            "attended": 619,
+            "targets": 386
+          },
+          {
+            "tokens": "f81a55499090ecd9",
+            "labels": "1dda9820e910eb82",
+            "attended": 712,
+            "targets": 585
+          },
+          {
+            "tokens": "e185ea582dff67b4",
+            "labels": "3424594ae232c1e2",
+            "attended": 264,
+            "targets": 98
+          },
+          {
+            "tokens": "2404d8924d28eac2",
+            "labels": "7eb318f52a08c98e",
+            "attended": 404,
+            "targets": 63
+          },
+          {
+            "tokens": "f10e90f586f2c6a1",
+            "labels": "aa7b19e1b61e69ec",
+            "attended": 857,
+            "targets": 741
+          },
+          {
+            "tokens": "4cf1eae1fef3e92b",
+            "labels": "fc10ee1d77f44789",
+            "attended": 775,
+            "targets": 717
+          },
+          {
+            "tokens": "0463b098cfcdf2ee",
+            "labels": "676bccef5dfb9393",
+            "attended": 838,
+            "targets": 747
+          },
+          {
+            "tokens": "90f115b5772554f4",
+            "labels": "b57c0bb6eabbbb3a",
+            "attended": 799,
+            "targets": 652
+          },
+          {
+            "tokens": "03e884ea46cccf17",
+            "labels": "66ff3f01bcf037aa",
+            "attended": 756,
+            "targets": 653
+          },
+          {
+            "tokens": "c2c7d3eb4d38cdb6",
+            "labels": "1d78913190f0e3a9",
+            "attended": 676,
+            "targets": 458
+          }
+        ],
+        "padded_tokens": 14512,
+        "target_tokens": 8966,
+        "num_items_in_batch": 30324.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "c5ed12e2835101c7",
+            "labels": "40d14ecd4bdc7214",
+            "attended": 432,
+            "targets": 347
+          },
+          {
+            "tokens": "405ef188db027329",
+            "labels": "702cc74dabba0b03",
+            "attended": 945,
+            "targets": 847
+          },
+          {
+            "tokens": "2f9e34e495982dcf",
+            "labels": "161e99c0906bc3a9",
+            "attended": 1009,
+            "targets": 887
+          },
+          {
+            "tokens": "47ea924940717a4c",
+            "labels": "8cf54817ddca0918",
+            "attended": 878,
+            "targets": 676
+          },
+          {
+            "tokens": "d6aed8aec20abd16",
+            "labels": "0cedde409f051622",
+            "attended": 499,
+            "targets": 181
+          },
+          {
+            "tokens": "ceddcbbedf0a1a73",
+            "labels": "aedf20610a9bd78d",
+            "attended": 599,
+            "targets": 312
+          },
+          {
+            "tokens": "59ccb59394ab73aa",
+            "labels": "14a91c4300db6e93",
+            "attended": 907,
+            "targets": 822
+          },
+          {
+            "tokens": "aec418f24ccba130",
+            "labels": "9eb8c5357c5eabeb",
+            "attended": 479,
+            "targets": 246
+          },
+          {
+            "tokens": "961d464d29b2a962",
+            "labels": "3c4d2bc3ff25385a",
+            "attended": 561,
+            "targets": 489
+          },
+          {
+            "tokens": "d102a427b8205845",
+            "labels": "8ead1bdab9441a1e",
+            "attended": 764,
+            "targets": 199
+          },
+          {
+            "tokens": "7d072c40117f466e",
+            "labels": "68b51f4d80f792b7",
+            "attended": 376,
+            "targets": 256
+          },
+          {
+            "tokens": "ac762175e388c867",
+            "labels": "63637cef29a54c23",
+            "attended": 642,
+            "targets": 151
+          },
+          {
+            "tokens": "0270003e1306017f",
+            "labels": "17a08d04139f255d",
+            "attended": 810,
+            "targets": 341
+          },
+          {
+            "tokens": "e74b864d821db70d",
+            "labels": "3fe9a87225d8ee92",
+            "attended": 873,
+            "targets": 787
+          },
+          {
+            "tokens": "597d8556cd34afe8",
+            "labels": "b3ae06a27c4ad9c3",
+            "attended": 835,
+            "targets": 263
+          },
+          {
+            "tokens": "5379e68bb068426b",
+            "labels": "cfacf15d493c728d",
+            "attended": 899,
+            "targets": 822
+          }
+        ],
+        "padded_tokens": 16144,
+        "target_tokens": 7626,
+        "num_items_in_batch": 31539.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "78f8891a6b3e3422",
+            "labels": "93e471e6100ffc4a",
+            "attended": 602,
+            "targets": 340
+          },
+          {
+            "tokens": "110c042e5c2ddc77",
+            "labels": "fc84b863d8bfc428",
+            "attended": 712,
+            "targets": 527
+          },
+          {
+            "tokens": "22391316f4cda0a4",
+            "labels": "c68cb711364aa9c2",
+            "attended": 441,
+            "targets": 389
+          },
+          {
+            "tokens": "0129d95ca8185aa8",
+            "labels": "6e6afefbd9e0f3af",
+            "attended": 834,
+            "targets": 652
+          },
+          {
+            "tokens": "8ef05b1e92b868dd",
+            "labels": "24bb1a5e5b8a15fe",
+            "attended": 897,
+            "targets": 394
+          },
+          {
+            "tokens": "99e703046a29cb37",
+            "labels": "727f05d6716cfd43",
+            "attended": 770,
+            "targets": 592
+          },
+          {
+            "tokens": "9b024220280ab59f",
+            "labels": "1199c1c3c8823bee",
+            "attended": 681,
+            "targets": 499
+          },
+          {
+            "tokens": "238761dffc3093f3",
+            "labels": "21da0a853e190df4",
+            "attended": 465,
+            "targets": 389
+          },
+          {
+            "tokens": "8e757283cf0112ff",
+            "labels": "aa5feb45095d9a5e",
+            "attended": 780,
+            "targets": 645
+          },
+          {
+            "tokens": "141795cc3cc13aae",
+            "labels": "31b43befc6de56f0",
+            "attended": 790,
+            "targets": 586
+          },
+          {
+            "tokens": "785d8c384c3c9b74",
+            "labels": "6c7c6db253c89cde",
+            "attended": 970,
+            "targets": 817
+          },
+          {
+            "tokens": "a043ee74c5405b99",
+            "labels": "20ee2b825ef49d58",
+            "attended": 906,
+            "targets": 687
+          },
+          {
+            "tokens": "086398b4fcdf121b",
+            "labels": "748e6ca74e88df83",
+            "attended": 1007,
+            "targets": 898
+          },
+          {
+            "tokens": "ab4cf550f5c6a011",
+            "labels": "7c1c911518a09a58",
+            "attended": 771,
+            "targets": 563
+          },
+          {
+            "tokens": "ef66b86ecb0d89dc",
+            "labels": "6b854e7f5048b964",
+            "attended": 824,
+            "targets": 650
+          },
+          {
+            "tokens": "17c290da049c7abd",
+            "labels": "c849228c28f79871",
+            "attended": 507,
+            "targets": 363
+          }
+        ],
+        "padded_tokens": 16112,
+        "target_tokens": 8991,
+        "num_items_in_batch": 34793.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "ca9af6a2e73319e8",
+            "labels": "d79dc3f241e60706",
+            "attended": 773,
+            "targets": 595
+          },
+          {
+            "tokens": "6772042e5ec11aeb",
+            "labels": "3f24b1d0918ff53b",
+            "attended": 989,
+            "targets": 745
+          },
+          {
+            "tokens": "bc7bd9784dd887eb",
+            "labels": "96bb80135e00b4cd",
+            "attended": 963,
+            "targets": 772
+          },
+          {
+            "tokens": "2f0f76a1c6548403",
+            "labels": "7d6fc92b8b2f9b1c",
+            "attended": 743,
+            "targets": 507
+          },
+          {
+            "tokens": "c595716f26af4b79",
+            "labels": "87c2705937f8aac3",
+            "attended": 471,
+            "targets": 239
+          },
+          {
+            "tokens": "4b8bfc2ce30b8500",
+            "labels": "83c80c3cb3d2d1b7",
+            "attended": 398,
+            "targets": 193
+          },
+          {
+            "tokens": "3a51b42ebaae69c3",
+            "labels": "784db27359c0eb07",
+            "attended": 970,
+            "targets": 851
+          },
+          {
+            "tokens": "eca8dae579260939",
+            "labels": "de245f0991492968",
+            "attended": 320,
+            "targets": 188
+          },
+          {
+            "tokens": "bbacbabb9e9c07ed",
+            "labels": "252eaf5b190a5a24",
+            "attended": 866,
+            "targets": 715
+          },
+          {
+            "tokens": "a10894868d90c73f",
+            "labels": "032c00bfb48f56d4",
+            "attended": 867,
+            "targets": 692
+          },
+          {
+            "tokens": "e0b35971d065cc10",
+            "labels": "a3e25b281d95dc71",
+            "attended": 677,
+            "targets": 563
+          },
+          {
+            "tokens": "1342b8d68d25bd47",
+            "labels": "781d9d54e462b7f5",
+            "attended": 529,
+            "targets": 443
+          },
+          {
+            "tokens": "406d17c7aed9aa6e",
+            "labels": "c98efb1c4e0d7cfc",
+            "attended": 306,
+            "targets": 124
+          },
+          {
+            "tokens": "f131795f1d409f33",
+            "labels": "a99edd17b0c00198",
+            "attended": 558,
+            "targets": 409
+          },
+          {
+            "tokens": "aa40dde148226c02",
+            "labels": "41d838890b60ccc1",
+            "attended": 682,
+            "targets": 521
+          },
+          {
+            "tokens": "5b4e4b15154ac781",
+            "labels": "ddcc6eae846a2110",
+            "attended": 517,
+            "targets": 416
+          }
+        ],
+        "padded_tokens": 15824,
+        "target_tokens": 7973,
+        "num_items_in_batch": 31892.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "02bc92c99014527f",
+            "labels": "a8a9e664c938a35e",
+            "attended": 746,
+            "targets": 244
+          },
+          {
+            "tokens": "bd8b9f24cc100391",
+            "labels": "2648a2b66151fede",
+            "attended": 653,
+            "targets": 464
+          },
+          {
+            "tokens": "bf47c048fe86e9b3",
+            "labels": "d41c2fd7e0066325",
+            "attended": 665,
+            "targets": 588
+          },
+          {
+            "tokens": "c4176de45490c209",
+            "labels": "d17caae2b376bad9",
+            "attended": 430,
+            "targets": 239
+          },
+          {
+            "tokens": "9417e3b7d80c456f",
+            "labels": "bb186aeee186c178",
+            "attended": 475,
+            "targets": 268
+          },
+          {
+            "tokens": "e91d3c5a23823862",
+            "labels": "7803638011d1f6f1",
+            "attended": 862,
+            "targets": 746
+          },
+          {
+            "tokens": "ac683a7654ca236e",
+            "labels": "5bc0115487f0ba2f",
+            "attended": 1006,
+            "targets": 832
+          },
+          {
+            "tokens": "5089ca33ea82c638",
+            "labels": "515e110cb3d0daed",
+            "attended": 865,
+            "targets": 752
+          },
+          {
+            "tokens": "6cc9351e8ef7f4f5",
+            "labels": "a3273b3db1d23d11",
+            "attended": 708,
+            "targets": 575
+          },
+          {
+            "tokens": "b6efeab6fd9864fa",
+            "labels": "077a76f77896da34",
+            "attended": 900,
+            "targets": 590
+          },
+          {
+            "tokens": "03d601ac2d511713",
+            "labels": "377f994e4023b25b",
+            "attended": 620,
+            "targets": 472
+          },
+          {
+            "tokens": "ea8394b3eaef7a76",
+            "labels": "7a21e552c11afd83",
+            "attended": 460,
+            "targets": 54
+          },
+          {
+            "tokens": "fed1c1d622a56883",
+            "labels": "3c06025db3eb5f11",
+            "attended": 764,
+            "targets": 491
+          },
+          {
+            "tokens": "f940c7fd17d9eb61",
+            "labels": "a4a52d0064aad5c1",
+            "attended": 599,
+            "targets": 293
+          },
+          {
+            "tokens": "f7d8a7e14ed60ed0",
+            "labels": "823c50afe9b72192",
+            "attended": 759,
+            "targets": 506
+          },
+          {
+            "tokens": "5b0d477b9a3e911a",
+            "labels": "fc150ce369522400",
+            "attended": 860,
+            "targets": 635
+          }
+        ],
+        "padded_tokens": 16096,
+        "target_tokens": 7749,
+        "num_items_in_batch": 31576.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "4dce046fb3ff529b",
+            "labels": "9be2d650f22d05af",
+            "attended": 842,
+            "targets": 682
+          },
+          {
+            "tokens": "819a16188069676d",
+            "labels": "ac8175a18fba198b",
+            "attended": 686,
+            "targets": 460
+          },
+          {
+            "tokens": "8eec1d6209609562",
+            "labels": "6db0d120416d0407",
+            "attended": 685,
+            "targets": 527
+          },
+          {
+            "tokens": "86b393cf1df22420",
+            "labels": "a80f06a9748d666f",
+            "attended": 884,
+            "targets": 619
+          },
+          {
+            "tokens": "dd8ecdc6240a2eb2",
+            "labels": "04da81a99747300d",
+            "attended": 698,
+            "targets": 175
+          },
+          {
+            "tokens": "4cd2c027b3f15e71",
+            "labels": "7078bab156327ddf",
+            "attended": 883,
+            "targets": 778
+          },
+          {
+            "tokens": "5b9100782530bd78",
+            "labels": "318d63492972db31",
+            "attended": 937,
+            "targets": 715
+          },
+          {
+            "tokens": "74665e3489e853af",
+            "labels": "5316aa8b61e67d61",
+            "attended": 642,
+            "targets": 329
+          },
+          {
+            "tokens": "ff713b3943a73ff4",
+            "labels": "c13e873259cfbccb",
+            "attended": 696,
+            "targets": 357
+          },
+          {
+            "tokens": "3f133715f15fd4f6",
+            "labels": "fba68488b4c783ff",
+            "attended": 787,
+            "targets": 670
+          },
+          {
+            "tokens": "fea1226b2d80b6ba",
+            "labels": "88fe577d24905b06",
+            "attended": 829,
+            "targets": 761
+          },
+          {
+            "tokens": "1ceafba5ea1424fc",
+            "labels": "5725972be64826fa",
+            "attended": 932,
+            "targets": 836
+          },
+          {
+            "tokens": "e376da75c2d4f2d8",
+            "labels": "d77bd6414119bb19",
+            "attended": 427,
+            "targets": 195
+          },
+          {
+            "tokens": "ca34e820c683aaa2",
+            "labels": "630965cd0384af9b",
+            "attended": 799,
+            "targets": 716
+          },
+          {
+            "tokens": "013ca726051dd2f1",
+            "labels": "ef6abfe1749e6a90",
+            "attended": 973,
+            "targets": 740
+          },
+          {
+            "tokens": "1f939c3caeb5a0eb",
+            "labels": "4a5a2701f088d9ac",
+            "attended": 591,
+            "targets": 169
+          }
+        ],
+        "padded_tokens": 15568,
+        "target_tokens": 8729,
+        "num_items_in_batch": 34217.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "a626cab814c348c9",
+            "labels": "2b95b882430ea3e3",
+            "attended": 595,
+            "targets": 343
+          },
+          {
+            "tokens": "a5f1c01cfc59bfa6",
+            "labels": "f98181e41cf50d00",
+            "attended": 430,
+            "targets": 231
+          },
+          {
+            "tokens": "0a5a485f2ab56b07",
+            "labels": "073749a8e647bcf2",
+            "attended": 961,
+            "targets": 194
+          },
+          {
+            "tokens": "84d029d583f86cdf",
+            "labels": "502ea2f1dc1dcece",
+            "attended": 624,
+            "targets": 401
+          },
+          {
+            "tokens": "1c22a335a9f33a78",
+            "labels": "cc2bbcad221aa49a",
+            "attended": 941,
+            "targets": 731
+          },
+          {
+            "tokens": "3613b4b351a265eb",
+            "labels": "8707386dedca2f72",
+            "attended": 974,
+            "targets": 382
+          },
+          {
+            "tokens": "9ddf648185987f70",
+            "labels": "333430ef2774c715",
+            "attended": 679,
+            "targets": 403
+          },
+          {
+            "tokens": "a26f17d67c53b8b0",
+            "labels": "8ac375076d352ed6",
+            "attended": 950,
+            "targets": 745
+          },
+          {
+            "tokens": "5b969fb06f8bba5f",
+            "labels": "30feaa7e79571bd2",
+            "attended": 867,
+            "targets": 562
+          },
+          {
+            "tokens": "66a17c01b818da6a",
+            "labels": "11949a90ab647817",
+            "attended": 402,
+            "targets": 100
+          },
+          {
+            "tokens": "4a7756c56ca464c9",
+            "labels": "29a6d24d24b38ba5",
+            "attended": 859,
+            "targets": 721
+          },
+          {
+            "tokens": "24129656ae611ada",
+            "labels": "de628a374000e6ed",
+            "attended": 603,
+            "targets": 452
+          },
+          {
+            "tokens": "3376b662edc9975e",
+            "labels": "5e62aaf88aa1baee",
+            "attended": 378,
+            "targets": 208
+          },
+          {
+            "tokens": "64f205892e6d2a69",
+            "labels": "b5fa06610e2be0bf",
+            "attended": 975,
+            "targets": 817
+          },
+          {
+            "tokens": "22f152939fe5c609",
+            "labels": "b53af14c7604b3b0",
+            "attended": 1010,
+            "targets": 844
+          },
+          {
+            "tokens": "01afaae76720c322",
+            "labels": "1a8f348a9ddcc8cb",
+            "attended": 865,
+            "targets": 728
+          }
+        ],
+        "padded_tokens": 16160,
+        "target_tokens": 7862,
+        "num_items_in_batch": 31996.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "6433a1910e5c0d9a",
+            "labels": "9efc42b8f94cef17",
+            "attended": 911,
+            "targets": 818
+          },
+          {
+            "tokens": "09a139d54d7987d1",
+            "labels": "899e16c9e49f6df3",
+            "attended": 425,
+            "targets": 204
+          },
+          {
+            "tokens": "d75ea4ad5e7927e6",
+            "labels": "ef1804bc2145250c",
+            "attended": 979,
+            "targets": 921
+          },
+          {
+            "tokens": "b8e3c160d25c1948",
+            "labels": "d84c3b0c71ca5fd0",
+            "attended": 920,
+            "targets": 229
+          },
+          {
+            "tokens": "d184fb084e95bb22",
+            "labels": "2368666da3d95f53",
+            "attended": 729,
+            "targets": 567
+          },
+          {
+            "tokens": "0f0b8047d4ed9bfa",
+            "labels": "410ce5171bd709fe",
+            "attended": 821,
+            "targets": 670
+          },
+          {
+            "tokens": "7f73fedff08d1fcf",
+            "labels": "539e58f135484d3d",
+            "attended": 443,
+            "targets": 326
+          },
+          {
+            "tokens": "9d3e2f73bbdfaa49",
+            "labels": "2460ebd7e0180725",
+            "attended": 1016,
+            "targets": 831
+          },
+          {
+            "tokens": "ea45bcfc7fbc4a8a",
+            "labels": "72a704782ccf716f",
+            "attended": 853,
+            "targets": 736
+          },
+          {
+            "tokens": "18a452ff6151c6b8",
+            "labels": "d9fbcd9681c8c981",
+            "attended": 940,
+            "targets": 837
+          },
+          {
+            "tokens": "4d17e0f9cd05f913",
+            "labels": "409c598dd5bd6c4d",
+            "attended": 711,
+            "targets": 606
+          },
+          {
+            "tokens": "bd992429ee3a6118",
+            "labels": "ad3c638103c10e42",
+            "attended": 443,
+            "targets": 119
+          },
+          {
+            "tokens": "98c3d25cd9a0a69f",
+            "labels": "300016c87362de53",
+            "attended": 1004,
+            "targets": 827
+          },
+          {
+            "tokens": "145a5c98d7e70cd1",
+            "labels": "0258377c3a647983",
+            "attended": 940,
+            "targets": 849
+          },
+          {
+            "tokens": "24c5c0c2523924a7",
+            "labels": "0ade566329ac1a24",
+            "attended": 313,
+            "targets": 162
+          },
+          {
+            "tokens": "2f1c35ca5e19dea5",
+            "labels": "90224f47e635d78c",
+            "attended": 957,
+            "targets": 809
+          }
+        ],
+        "padded_tokens": 16256,
+        "target_tokens": 9511,
+        "num_items_in_batch": 33296.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "d5f3785d4c610cf3",
+            "labels": "1b480a2f8b120eee",
+            "attended": 453,
+            "targets": 287
+          },
+          {
+            "tokens": "da3a3ddbe9683bd3",
+            "labels": "830cc22f04c8884d",
+            "attended": 969,
+            "targets": 874
+          },
+          {
+            "tokens": "190e8e54bc1b138f",
+            "labels": "d8bdab8496d703b8",
+            "attended": 728,
+            "targets": 672
+          },
+          {
+            "tokens": "4a86bb80554f86d9",
+            "labels": "7591e8b4670a5888",
+            "attended": 927,
+            "targets": 811
+          },
+          {
+            "tokens": "4ead1dacbe6f7ea9",
+            "labels": "fbc93fd087826a49",
+            "attended": 876,
+            "targets": 142
+          },
+          {
+            "tokens": "7da47ce830a44654",
+            "labels": "56c444e29935d936",
+            "attended": 555,
+            "targets": 251
+          },
+          {
+            "tokens": "8f8ad0381e13b263",
+            "labels": "abb55af0cb25c397",
+            "attended": 684,
+            "targets": 543
+          },
+          {
+            "tokens": "56ad54f8cabc13fd",
+            "labels": "f8b6559d13ccb6c4",
+            "attended": 961,
+            "targets": 797
+          },
+          {
+            "tokens": "aaee7334d7cc9282",
+            "labels": "e3a4d1389b87c145",
+            "attended": 508,
+            "targets": 414
+          },
+          {
+            "tokens": "98d7492467252eeb",
+            "labels": "2e89ffa0f36392c6",
+            "attended": 658,
+            "targets": 581
+          },
+          {
+            "tokens": "426a7ce3bf6f8e11",
+            "labels": "b8645711c5ab263b",
+            "attended": 648,
+            "targets": 528
+          },
+          {
+            "tokens": "fd4b47ffd8a3487b",
+            "labels": "917008162938dacc",
+            "attended": 965,
+            "targets": 818
+          },
+          {
+            "tokens": "c73a7f5977494e9d",
+            "labels": "9731d3b12f6f0517",
+            "attended": 996,
+            "targets": 880
+          },
+          {
+            "tokens": "ef86cc594a0e9694",
+            "labels": "5ea92f93ceeb03ce",
+            "attended": 516,
+            "targets": 393
+          },
+          {
+            "tokens": "eefcd704009ce82a",
+            "labels": "94b467db694d62f8",
+            "attended": 697,
+            "targets": 607
+          },
+          {
+            "tokens": "47bd3366201830cf",
+            "labels": "0356480c79e3c76b",
+            "attended": 336,
+            "targets": 213
+          }
+        ],
+        "padded_tokens": 15936,
+        "target_tokens": 8811,
+        "num_items_in_batch": 32421.0
+      }
+    ],
+    [
+      {
+        "rows": [
+          {
+            "tokens": "8d4a85a136aeff6d",
+            "labels": "4c39bf1ca8dacb3e",
+            "attended": 714,
+            "targets": 484
+          },
+          {
+            "tokens": "086d9a748ee31a78",
+            "labels": "7fc6b56fc8dd99ae",
+            "attended": 857,
+            "targets": 342
+          },
+          {
+            "tokens": "e945eb34e476269a",
+            "labels": "1afadbef5f1268fb",
+            "attended": 979,
+            "targets": 827
+          },
+          {
+            "tokens": "2bf120758be1e4d6",
+            "labels": "6fd8fc1d280d1c70",
+            "attended": 875,
+            "targets": 768
+          },
+          {
+            "tokens": "9ea56d8fd27c5810",
+            "labels": "4fafb8215e582842",
+            "attended": 171,
+            "targets": 67
+          },
+          {
+            "tokens": "09aac275f5ed4f70",
+            "labels": "304c0d722afff587",
+            "attended": 1002,
+            "targets": 856
+          },
+          {
+            "tokens": "c31ef5b82bfe258e",
+            "labels": "47a6cd67dede83c3",
+            "attended": 1012,
+            "targets": 742
+          },
+          {
+            "tokens": "763befce5f60f77e",
+            "labels": "0386d5f927c5f9d8",
+            "attended": 967,
+            "targets": 800
+          },
+          {
+            "tokens": "4a1696670182ffbb",
+            "labels": "5e8a80ccd8f0ecfd",
+            "attended": 995,
+            "targets": 838
+          },
+          {
+            "tokens": "adabde396a96bca7",
+            "labels": "b14671aa347db021",
+            "attended": 721,
+            "targets": 563
+          },
+          {
+            "tokens": "ca308a09f7d91198",
+            "labels": "136b2af01177810f",
+            "attended": 917,
+            "targets": 838
+          },
+          {
+            "tokens": "deae79a1e09dd383",
+            "labels": "e78999a5eb33d63f",
+            "attended": 717,
+            "targets": 596
+          },
+          {
+            "tokens": "54de46e448fe8e48",
+            "labels": "f8cb84d0636f6077",
+            "attended": 977,
+            "targets": 778
+          },
+          {
+            "tokens": "b8b2a7b3b0aaf81c",
+            "labels": "6ec6a56e5e85d315",
+            "attended": 502,
+            "targets": 391
+          },
+          {
+            "tokens": "fc4fce4263f3eb63",
+            "labels": "58a8bcd0ba301082",
+            "attended": 500,
+            "targets": 156
+          },
+          {
+            "tokens": "375cc74b724820ab",
+            "labels": "21c0e2e75f920736",
+            "attended": 922,
+            "targets": 815
+          }
+        ],
+        "padded_tokens": 16192,
+        "target_tokens": 9861,
+        "num_items_in_batch": 31495.0
+      }
+    ]
+  ]
+}

@@ -1,0 +1,26 @@
+Custom external EP2 bias-GLU guard extension. Matched within each batch; no official score or cross-batch objective comparison.
+Two discarded25-step warmups, then A B A B B A; three measurements per arm. Each measured point uses steps6–25. No repeated-step pseudoreplication or inferred acceptance threshold.
+Tiny EP2/EP4 raw-gradient/update exact checks pass. Default-FA4 full-model losses and norms vary within the same role; observed differences are not waived and cannot establish equivalence.
+
+b4: completed 2/6 measured cases; independent audit True.
+  warmup-baseline (DISCARDED WARMUP): 0.272474059s, 30065.247 cluster tokens/s, 81.930910GiB allocated.
+  warmup-candidate (DISCARDED WARMUP): 0.272492238s, 30063.242 cluster tokens/s, 81.930908GiB allocated.
+  screen-baseline (measured): 0.269759180s, 30367.827 cluster tokens/s, 81.930909GiB allocated.
+  screen-candidate (measured): 0.279229544s, 29337.870 cluster tokens/s, 81.930902GiB allocated.
+  baseline: n=1; mean step 0.269759180s, range[0.269759180,0.269759180], mean throughput 30367.827, range[30367.827,30367.827].
+  candidate: n=1; mean step 0.279229544s, range[0.279229544,0.279229544], mean throughput 29337.870, range[29337.870,29337.870].
+  screen: candidate/baseline throughput 0.96608395 (-3.3916%); max relative loss 0.435489%, norm 5.401553%.
+  Paired throughput ratio mean 0.96608395, median 0.96608395, range[0.96608395,0.96608395].
+  Full trajectories and all same-role variation comparisons are retained in aggregate-screen-results.json.
+
+b16: completed 2/6 measured cases; independent audit True.
+  warmup-baseline (DISCARDED WARMUP): 0.513828591s, 63772.240 cluster tokens/s, 138.797070GiB allocated.
+  warmup-candidate (DISCARDED WARMUP): 0.504332075s, 64973.064 cluster tokens/s, 138.776452GiB allocated.
+  screen-baseline (measured): 0.512469811s, 63941.327 cluster tokens/s, 138.775728GiB allocated.
+  screen-candidate (measured): 0.503487609s, 65082.039 cluster tokens/s, 138.779719GiB allocated.
+  baseline: n=1; mean step 0.512469811s, range[0.512469811,0.512469811], mean throughput 63941.327, range[63941.327,63941.327].
+  candidate: n=1; mean step 0.503487609s, range[0.503487609,0.503487609], mean throughput 65082.039, range[65082.039,65082.039].
+  screen: candidate/baseline throughput 1.01783997 (+1.7840%); max relative loss 2.697807%, norm 94.736964%.
+  Paired throughput ratio mean 1.01783997, median 1.01783997, range[1.01783997,1.01783997].
+  Full trajectories and all same-role variation comparisons are retained in aggregate-screen-results.json.
+

@@ -1,0 +1,1679 @@
+{
+  "status": "completed",
+  "role": "original",
+  "gradient_checkpointing": true,
+  "config_sha256": "64f2ab9411a4a174dff45484ed3279c9722c0fc9dd0ca1bbd28f538e6486070e",
+  "source_sha256": {
+    "/runs/four-gpu/strategy-20261204/checkpoint-production/training.py": "b25154f34a09623b416ac34db7bd8b1f977e2f3a91f724e3c8ffe33338e51441",
+    "/runs/four-gpu/step-profile-9631/production_observation.py": "148f9a98f4d9cd671133501dece3821c62bb6c4f7e7a9acae2f2113dc03597e9",
+    "/runs/four-gpu/row_recording.py": "38af7d2576b3dcc190112200917bb50a4dc3f423763af9cd71eca4e6f16601c9",
+    "/workspace/halo/models/moe/router_aux_gradient.py": "aa553ccb2fbaad8097b5b8bfa3a4f079b67ea5c17bb8c8f1510e6d28c8314baa",
+    "/workspace/halo/callbacks/balancing.py": "4983558d22d3d45ff922bf26d488e19824947b3e52a9f0856a77d36c77d5f439",
+    "/workspace/halo/entrypoints/script.py": "177826b162a19aa0901cd299476077fee004cb21d0d8ff09b42ce5dab9d3ea65"
+  },
+  "scope": "Production entrypoint unchanged; observes actual native helper and aux-carrier keep/take, no tensor reads inside measured step.",
+  "checks": {
+    "per_step_exact": true,
+    "calls_exact": true,
+    "layers24": true,
+    "ready24_or_absent": true,
+    "cache_stable_or_absent": true,
+    "bias_cache_warm_by_step5_and_stable": true,
+    "natural_warmup_exact": true,
+    "warmup_only_in_excluded_steps": true,
+    "scope_restored": true,
+    "aux_carrier_present": true,
+    "aux_keep_take_actual": true,
+    "frozen_live_sinks_unchanged": true
+  },
+  "observation": {
+    "role": "baseline",
+    "calls": {
+      "padding": 1200,
+      "compute": 1200,
+      "ffn": 1200
+    },
+    "layers_seen": 24,
+    "phases": [
+      {
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 600
+      },
+      {
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 600
+      },
+      {
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 600
+      },
+      {
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 600
+      },
+      {
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 600
+      },
+      {
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 600
+      }
+    ],
+    "per_step": [
+      {
+        "step": 1,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      }
+    ],
+    "padding_shapes": [
+      {
+        "compact_rows": 9569,
+        "batch": 16,
+        "seqlen": 811,
+        "calls": 48
+      },
+      {
+        "compact_rows": 9968,
+        "batch": 16,
+        "seqlen": 978,
+        "calls": 48
+      },
+      {
+        "compact_rows": 10431,
+        "batch": 16,
+        "seqlen": 1022,
+        "calls": 48
+      },
+      {
+        "compact_rows": 10479,
+        "batch": 16,
+        "seqlen": 969,
+        "calls": 48
+      },
+      {
+        "compact_rows": 10629,
+        "batch": 16,
+        "seqlen": 989,
+        "calls": 48
+      },
+      {
+        "compact_rows": 10917,
+        "batch": 16,
+        "seqlen": 1013,
+        "calls": 48
+      },
+      {
+        "compact_rows": 10933,
+        "batch": 16,
+        "seqlen": 1007,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11051,
+        "batch": 16,
+        "seqlen": 985,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11372,
+        "batch": 16,
+        "seqlen": 1006,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11477,
+        "batch": 16,
+        "seqlen": 996,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11508,
+        "batch": 16,
+        "seqlen": 1009,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11599,
+        "batch": 16,
+        "seqlen": 1015,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11684,
+        "batch": 16,
+        "seqlen": 1014,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11745,
+        "batch": 16,
+        "seqlen": 907,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11861,
+        "batch": 16,
+        "seqlen": 959,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11957,
+        "batch": 16,
+        "seqlen": 1007,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11988,
+        "batch": 16,
+        "seqlen": 989,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11996,
+        "batch": 16,
+        "seqlen": 1008,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12095,
+        "batch": 16,
+        "seqlen": 1021,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12113,
+        "batch": 16,
+        "seqlen": 1010,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12260,
+        "batch": 16,
+        "seqlen": 1010,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12291,
+        "batch": 16,
+        "seqlen": 973,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12405,
+        "batch": 16,
+        "seqlen": 1016,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12776,
+        "batch": 16,
+        "seqlen": 1015,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12828,
+        "batch": 16,
+        "seqlen": 1012,
+        "calls": 48
+      }
+    ],
+    "warmup_calls": {
+      "expert_warmup": 24,
+      "ffn": 48
+    },
+    "warmup_phases": [
+      {
+        "operation": "expert_warmup",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 48
+      }
+    ],
+    "warmup_per_step": [
+      {
+        "step": 1,
+        "operation": "expert_warmup",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 48
+      }
+    ],
+    "step_caches": [
+      {
+        "step": 1,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 2,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 3,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 4,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 5,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 6,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 7,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 8,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 9,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 10,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 11,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 12,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 13,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 14,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 15,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 16,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 17,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 18,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 19,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 20,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 21,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 22,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 23,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 24,
+        "bias": null,
+        "scatter": null
+      },
+      {
+        "step": 25,
+        "bias": null,
+        "scatter": null
+      }
+    ],
+    "ready_owners_after_loader": 0,
+    "scatter_cache_before": null,
+    "scatter_cache_after": null,
+    "bias_cache_before": null,
+    "bias_cache_after": null,
+    "installed": false,
+    "step_cleared": true,
+    "native_context_cleared": true,
+    "gradient_checkpointing": true,
+    "aux_carriers": 1,
+    "aux_calls": {
+      "keep": 600,
+      "take": 600
+    },
+    "aux_per_step": [
+      {
+        "step": 1,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "take",
+        "calls": 24
+      }
+    ],
+    "sinks": [
+      {
+        "name": "model.layers.0.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "ae8bbd4303e2c4710b1c8427de5eadea1da065b105222ec3da8e88bc1f611c56"
+      },
+      {
+        "name": "model.layers.1.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "3252eb9ef63da5b14badc1899ecc3d35048765b0b44bdd391d8defdfd9832c4d"
+      },
+      {
+        "name": "model.layers.2.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "a39ed9bdefac290d0371e166ee6b05e16203c5c24e334d83a5da4d4d089cd386"
+      },
+      {
+        "name": "model.layers.3.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "0a4ce4a79fa39b1126b72b836633deb1c358e69d3ff03ed613ea9eea18fddf94"
+      },
+      {
+        "name": "model.layers.4.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "185df87527994c9be4df2f3951318627d05e96c9a9864229ecda4273b0d3eca8"
+      },
+      {
+        "name": "model.layers.5.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "7e330d7a06338f99f597dff2326c5ab66553763ded78a7b461ec9b2b03301e9c"
+      },
+      {
+        "name": "model.layers.6.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "bba8b24c356d41a9cf4bf64319ca329dc4a5782575ee1f9733470fc284a13992"
+      },
+      {
+        "name": "model.layers.7.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "efed5d9573c318fedc91835065f539f2dd49f0eea5a59860558e42e112e00299"
+      },
+      {
+        "name": "model.layers.8.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "15036514ad72817e16f1e2e348af7490f46eedd4dfa6f8c157c25cd68e93a239"
+      },
+      {
+        "name": "model.layers.9.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "cf630ec133c9ffad3181110dd6f5c9c8644d4a66d339970fb69e280a505d7173"
+      },
+      {
+        "name": "model.layers.10.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "685c59d057dba18ba7f34c3bdc15314ed54f4cac5847d7950074ee9081932806"
+      },
+      {
+        "name": "model.layers.11.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "bb9ce79178727d237d758b66556149b8bedb34bd56e09070c0bd1d74bfe36e5f"
+      },
+      {
+        "name": "model.layers.12.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "c3865b4ce2f7017a328ab895b0e66adcbb27df1b49adb3e1194057d5c6f1dbc4"
+      },
+      {
+        "name": "model.layers.13.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "dcdac8a9c281c2407f52fce30868872916d71c0e819550793efd8d314a7d89f7"
+      },
+      {
+        "name": "model.layers.14.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "651ee209c75296a3af869e084bd08cd67bf12d5f94e5b3533c28c075330808ec"
+      },
+      {
+        "name": "model.layers.15.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "f94d87cb91bb84162b0f362a7b6a36f0917279f54793abd358f8b52ca81166fa"
+      },
+      {
+        "name": "model.layers.16.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "aa6a1a161968cf1ceab63337f8bde5871171d7aee726bd53675e9d4e394cc88f"
+      },
+      {
+        "name": "model.layers.17.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "88c01ae0871cd173a02d8aead86d8a6e63869de26a5504353c790f4ed9025382"
+      },
+      {
+        "name": "model.layers.18.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "23ebf39265bd4137fc8842d540d5fe6b4df41043abc55b6576768eef81189085"
+      },
+      {
+        "name": "model.layers.19.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "824daa973cd16b642b87453fc5c627f12c697419a939ed3a8e113f30892b5589"
+      },
+      {
+        "name": "model.layers.20.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "c2b79d9f1aa92ecc58a0f403d1c5e27ee42ef0ec516b65a5e244704da9535a89"
+      },
+      {
+        "name": "model.layers.21.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "9e23cbdbf8b06b70bdce965d3201b0a27fe21c081f7ac0644ec74c827ebcb801"
+      },
+      {
+        "name": "model.layers.22.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "ad93381b992491f71a859735e629c10789baf37a3c9258e1f4dc81c881676201"
+      },
+      {
+        "name": "model.layers.23.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "8e6008085e1ae54f0e22c4444a1ba3cf85513fdefcb8adf15fe7ee08da097b93"
+      }
+    ],
+    "sinks_unchanged": true
+  },
+  "lifecycle": {
+    "train_entries": 1,
+    "installs": 1,
+    "completed": 1,
+    "restores": 1
+  },
+  "original_loss_shifts_labels": [
+    true
+  ]
+}

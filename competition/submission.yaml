@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -56,7 +56,7 @@ base_commit: "37fee13fca39a47b7ee4d3b357ec468f66b514ff"
 run:
   command: ""       # ONE command that reproduces your result
   config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
+  gpus: 4           # GPUs it needs, 1 to 8, on one node
   hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
@@ -92,9 +92,9 @@ optimization:
   category: "sft-step-time"
   # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
   # explain why in `dataset_reason`.
-  dataset: ""
-  subset: ""
-  dataset_reason: ""
+  dataset: "HuggingFaceH4/ultrachat_200k"
+  subset: "Exploratory: first 4096 raw train_sft rows; revision 8049631c405ae6576f93f445c6b8166f76f5505a; data SHA256 63b99773239ca9a5fb177027fb8faea9c65c02ac439cb8991b29819c76a02a13"
+  dataset_reason: "Preserves the original local conversational SFT baseline and exercises real variable-length right padding. This custom workload is not an official reference-row result."
   post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
                     # optimization, with a link to your writeup. Recommended for your final submission.
 
@@ -155,11 +155,22 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
+artifacts: ["competition/artifacts/arm64-20261204"]       # paths with logs, traces or profiles
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: ""           # free form: anything else the judges should know
-limitations: "Exploratory ARM64 GB200 setup; official hardware/image and score unverified. Microbatch capacity screens change auxiliary-loss composition and are not matched systems speedups." # what you did not test
+notes: "Private progress checkpoint requested 2026-12-08; final_review remains false. Measured code is 9631d7fc524046c4230e051975260ffb39f7310e against base_commit. Official result and run.command/hardware fields remain empty deliberately. Local ARM64 data, separated in extra and artifacts, must not be read as a competition score. INDEX.json records immutable evidence hashes; historical absolute paths are local provenance. builds_on still needs participant confirmation; public writeup and final public branch are pending."
+limitations: "GB200 ARM64 and the custom image are not listed eligible hardware/image. Required SFT sequence-length/batch matrix and clean public-image base/change reproduction are incomplete. Local total gain includes disabling gradient checkpointing, with higher memory; the same-checkpointing code gain is reported separately. Short full-model trajectories differ and do not establish long-run convergence or held-out quality for noGC. Expert unpadding is limited to supported unpacked BF16 FA4 EP1/ETP1 accumulation-one training. Alternate strategy screens and unsuccessful MXFP8 recipes are retained as exploratory evidence. Raw profiler traces, model tensors, datasets and private correspondence remain local."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {model: "openai/gpt-oss-20b"}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra:
+  model: "openai/gpt-oss-20b"
+  exploratory_status: "ARM64 GB200 local result only; not eligible or scored"
+  exploratory_conditions: "4 GB200; BF16 EP1/FSDP2; batch 16 per rank, global 64; accumulation 1; maximum length 1024; seed 42; ragged UltraChat; live frozen sinks; stock loss/optimizer. Three measured runs per arm, steps 6-25 of 25; one additional discarded warmup per arm."
+  exploratory_total_gain_percent: "31.036649529338757 median paired throughput gain; range 30.488701903116144 to 31.89590047905235"
+  exploratory_code_only_gain_percent: "11.822777203168911 with full gradient checkpointing on both sides"
+  exploratory_checkpoint_increment_percent: "17.060223352934578 on current code; do not add component percentages"
+  exploratory_original: "Mean 0.6408627255742128 seconds/step; 71558.33671583475 non-padding tokens/s across node; about 92.014 GiB peak allocated per GPU"
+  exploratory_current_fullgc: "Mean 0.5731067107757554 seconds/step; 80018.52457848335 non-padding tokens/s across node"
+  exploratory_current_nogc: "Mean 0.4886934693281849 seconds/step; 93841.81920520718 non-padding tokens/s across node; about 142.811 GiB peak allocated per GPU"
+  exploratory_quality: "Maximum relative full-model loss difference 0.16952343134172272 percent; gradient-norm difference 6.30797924554254 percent; no long-run quality claim"
+  exploratory_artifact_index: "competition/artifacts/arm64-20261204/INDEX.json"

@@ -1,0 +1,928 @@
+{
+  "status": "private exploratory evidence; not a judged submission",
+  "measurement_commit": "9631d7fc524046c4230e051975260ffb39f7310e",
+  "original_commit": "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+  "notes": "Files copied byte-for-byte. Historical absolute paths identify original local evidence, not portable reproduction commands. checkpoint-rank JSON files contain lifecycle metadata, not model checkpoints. Raw tensors, profiler traces, datasets, credentials and private correspondence are excluded. Reports of alternate strategies are exploratory and do not qualify them for submission. Corrected audit reports refer to raw tensors retained locally.",
+  "files": [
+    {
+      "path": "VALIDATION-CORRECTION.txt",
+      "bytes": 2774,
+      "sha256": "b8632e52badd7477414b0f56b18bef33c086d1f0732a0177b1ba77ba05fb99ee"
+    },
+    {
+      "path": "checkpoint-diagnosis/fixed-batch-03/independent-raw-audit.json",
+      "bytes": 65557,
+      "sha256": "2a77ad5a7c5efef58ab2c95dfe31a1d28840f298c459fb3bd812108f0f746a5d"
+    },
+    {
+      "path": "checkpoint-diagnosis/trajectory-01/independent-trajectory-audit.json",
+      "bytes": 17692,
+      "sha256": "e339a76f46ccc60d263b51134eb82fb119d18ce2a2d1bd2dd25265957d8754fc"
+    },
+    {
+      "path": "checkpoint-production/RESULT.json",
+      "bytes": 95623,
+      "sha256": "7459483ad769c3a6682789205e165f1dd4137bac4d0b56f6745e86019f7e7b77"
+    },
+    {
+      "path": "checkpoint-production/RESULT.txt",
+      "bytes": 5803,
+      "sha256": "48d4394125c4fd75b9e28538825511a5a89902b852ac247b5e0ce053a34f2efb"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/independent-audit.json",
+      "bytes": 392976,
+      "sha256": "2f361415a276151b3785580c52495e59afeb20afc2a30af74bcdad5465755677"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/independent-audit.txt",
+      "bytes": 1702,
+      "sha256": "3815275dceab0a766cd7a950a52368a14dc78f4da7224005c70a5fa99ed3262c"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/measured-queue.json",
+      "bytes": 909,
+      "sha256": "abdece84f06b65e5a7367efec4bfe1c0b51b0d37cc7c32e3e202ce3560ca4eb0"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/plan.json",
+      "bytes": 37046,
+      "sha256": "f7b1c7677f8734ce8e8d8f38179b407c97f14491ec72f2b9dd11d06356bd8347"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/preparation.json",
+      "bytes": 531,
+      "sha256": "8d00da59953f5de8abd580b50e062f31b568ad39d9454f84eb9290cc81e8a5df"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-full/checkpoint-rank00.json",
+      "bytes": 54785,
+      "sha256": "00119be4da6c0ccc449960039e15532bc887892f16f2df0555a63d7a035d00a1"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-full/checkpoint-rank01.json",
+      "bytes": 54783,
+      "sha256": "8168f47d261f35b2a1928e73d5e5814883985324f424bd7ec86f558cb7cc2354"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-full/checkpoint-rank02.json",
+      "bytes": 54783,
+      "sha256": "27e86d08523a955340e25a83b48c07b2f9878fdc037c1e1ed281c29a70433337"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-full/checkpoint-rank03.json",
+      "bytes": 54780,
+      "sha256": "df129615bee1cba1f363983cc8cf0deab9c576e3a4d775de3f9ff64c5aa74e5d"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-full/config.yaml",
+      "bytes": 1774,
+      "sha256": "49b1300662f14c92c3035c2eb2b5f28209a9adb9f404467f6f3c89a844f5edef"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-full/exit.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-full/recording.json",
+      "bytes": 7725,
+      "sha256": "2516153e9d8f15aea03efa442d673778f8e34842e62e69e7ad273b25d33676a2"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-full/row-evidence-rank-0.json",
+      "bytes": 70312,
+      "sha256": "ef1b19974f2e8d9773c17100badfb67e72d0b7eff9a402360471317badf23698"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-full/row-evidence-rank-1.json",
+      "bytes": 70301,
+      "sha256": "f2b6448432dae288cd51058d13a9b96b1d5572e7ea834e226be0816bd3ebd174"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-full/row-evidence-rank-2.json",
+      "bytes": 70302,
+      "sha256": "5d804e61ea4f4e11dcd6864e767ac13147ee0723385f24bc95a75e4a7ee58d0f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-full/row-evidence-rank-3.json",
+      "bytes": 70305,
+      "sha256": "3f4a1285b8bea76e1c23b6d93cb8db393efa87d34e6f498c0c00263fba6e55c9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-full/run.log",
+      "bytes": 116046,
+      "sha256": "b3266b975de6a3ee669c86cb6b1c6ab1638e76002c133463dc52aa566a629243"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-full/validation.json",
+      "bytes": 151,
+      "sha256": "d46ed79b8ad5619faecd2da6e1df72e84b0b7f9e5cec931b5ac8fe6a413b30de"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-off/checkpoint-rank00.json",
+      "bytes": 31952,
+      "sha256": "dddd9c294647149e9ec1ca8cc24daa5079bfbfd32ffca931bec2f6459a3e74d7"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-off/checkpoint-rank01.json",
+      "bytes": 31950,
+      "sha256": "1645b490b0d3301291a8a5fa8159c6e7ac420e0f0ccff9fe2208f5a3318d826f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-off/checkpoint-rank02.json",
+      "bytes": 31950,
+      "sha256": "46057273f3e78e62f31d45f66ed204855029386ef5eab743fa090df91a97ffa0"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-off/checkpoint-rank03.json",
+      "bytes": 31947,
+      "sha256": "561e69eeb53f5d214da7da911832f9d5be4578e87b94413da13b1e9a6a136cf8"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-off/config.yaml",
+      "bytes": 1701,
+      "sha256": "f169c3bdfd17ac743717239d4d7ad6d24e96ffb72129a48808b52e14c15b187b"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-off/exit.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-off/recording.json",
+      "bytes": 7741,
+      "sha256": "0082b15ab904a2516b9f4717adc1250b2fa9dbb1fc93b7ab88195b344224ff5e"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-off/row-evidence-rank-0.json",
+      "bytes": 70312,
+      "sha256": "ef1b19974f2e8d9773c17100badfb67e72d0b7eff9a402360471317badf23698"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-off/row-evidence-rank-1.json",
+      "bytes": 70301,
+      "sha256": "f2b6448432dae288cd51058d13a9b96b1d5572e7ea834e226be0816bd3ebd174"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-off/row-evidence-rank-2.json",
+      "bytes": 70302,
+      "sha256": "5d804e61ea4f4e11dcd6864e767ac13147ee0723385f24bc95a75e4a7ee58d0f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-off/row-evidence-rank-3.json",
+      "bytes": 70305,
+      "sha256": "3f4a1285b8bea76e1c23b6d93cb8db393efa87d34e6f498c0c00263fba6e55c9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-off/run.log",
+      "bytes": 113502,
+      "sha256": "f9aa88ca921aadb9c8ac348c1d3a20e974e292e55bb4a14669109361fa718125"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-off/validation.json",
+      "bytes": 151,
+      "sha256": "3b39a7fa44f0f8823c641ec27184c69c8caf41da651e4a907266f0b2f82b6315"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-original/checkpoint-rank00.json",
+      "bytes": 34869,
+      "sha256": "bba2d897a548849a42d9232ad8ff81036a86b3acb7f4b53722a536a22455c595"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-original/checkpoint-rank01.json",
+      "bytes": 34867,
+      "sha256": "3877cfec91fb56d9a262d9aad2d792a101680970249cd7edccc94879bd0c7e76"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-original/checkpoint-rank02.json",
+      "bytes": 34867,
+      "sha256": "7c772469838e3fa2ff295c03d37b7609e2b54834c7b7247c3fc0059996bc9e2c"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-original/checkpoint-rank03.json",
+      "bytes": 34864,
+      "sha256": "d997d5db4396886f81ba4153048b67637bc6fe3eabe873d2e1e2143609c79610"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-original/config.yaml",
+      "bytes": 1748,
+      "sha256": "e92dc8a2986761a5286b1f08df95ec4f11b3b1e770b4ddeb0e5f1f29252fde9f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-original/exit.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-original/recording.json",
+      "bytes": 7725,
+      "sha256": "20dfe239e9d5504006ad2b1fa0f98fc4611c67f504cbed2052ef0339b9bbcadc"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-original/row-evidence-rank-0.json",
+      "bytes": 70312,
+      "sha256": "ef1b19974f2e8d9773c17100badfb67e72d0b7eff9a402360471317badf23698"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-original/row-evidence-rank-1.json",
+      "bytes": 70301,
+      "sha256": "f2b6448432dae288cd51058d13a9b96b1d5572e7ea834e226be0816bd3ebd174"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-original/row-evidence-rank-2.json",
+      "bytes": 70302,
+      "sha256": "5d804e61ea4f4e11dcd6864e767ac13147ee0723385f24bc95a75e4a7ee58d0f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-original/row-evidence-rank-3.json",
+      "bytes": 70305,
+      "sha256": "3f4a1285b8bea76e1c23b6d93cb8db393efa87d34e6f498c0c00263fba6e55c9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-original/run.log",
+      "bytes": 115999,
+      "sha256": "bb73b4c3b8a517e8927e3c5c7c47658a7894b3032aa54da215ee7c33b39a3e82"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-1-original/validation.json",
+      "bytes": 151,
+      "sha256": "076cca4975d539c3416e21b8026f89c2f35c4638eada7279de655f335eb8b17a"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-full/checkpoint-rank00.json",
+      "bytes": 54785,
+      "sha256": "99965cf4a2a971863458df3cc0aa50dea6a4e38567a66b73965b05f345dee225"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-full/checkpoint-rank01.json",
+      "bytes": 54783,
+      "sha256": "de94d5f3bd3a783081fa2d1f6a7a8bed5585a3ea61cf565403fe32d3accbf07a"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-full/checkpoint-rank02.json",
+      "bytes": 54783,
+      "sha256": "d43502107d2eb9562746382ae364c1923c08ae7ac1fb3d835b7f2164a216a952"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-full/checkpoint-rank03.json",
+      "bytes": 54780,
+      "sha256": "60af448b328234ab281913456cc29e74ff2a07c8fae8a3230c96e431624a0fa6"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-full/config.yaml",
+      "bytes": 1774,
+      "sha256": "460b855736aa9046148c42887641400b125596875091c00445718f1032553355"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-full/exit.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-full/recording.json",
+      "bytes": 7727,
+      "sha256": "1189af2cc9430f9861ab2dfd06d4d8639755d716dd0251aab6f8860a495c0174"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-full/row-evidence-rank-0.json",
+      "bytes": 70312,
+      "sha256": "ef1b19974f2e8d9773c17100badfb67e72d0b7eff9a402360471317badf23698"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-full/row-evidence-rank-1.json",
+      "bytes": 70301,
+      "sha256": "f2b6448432dae288cd51058d13a9b96b1d5572e7ea834e226be0816bd3ebd174"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-full/row-evidence-rank-2.json",
+      "bytes": 70302,
+      "sha256": "5d804e61ea4f4e11dcd6864e767ac13147ee0723385f24bc95a75e4a7ee58d0f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-full/row-evidence-rank-3.json",
+      "bytes": 70305,
+      "sha256": "3f4a1285b8bea76e1c23b6d93cb8db393efa87d34e6f498c0c00263fba6e55c9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-full/run.log",
+      "bytes": 116337,
+      "sha256": "74d9944dcc9bd2ca4620f79837a6cb08d83e66e7b180a9c97510592758545797"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-full/validation.json",
+      "bytes": 150,
+      "sha256": "3b8bac13a2090f8b22a61c468247a747b6ca21267cf9cdb9d12ac100204a1408"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-off/checkpoint-rank00.json",
+      "bytes": 31952,
+      "sha256": "7bd3f75335b9132df1efc4d730dec8a5269328c3a00fa7dac30d6d2207120e52"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-off/checkpoint-rank01.json",
+      "bytes": 31950,
+      "sha256": "18adba7137c3123d6a73aec604f5190507ba4c497fc0af4e9b09788590adcbb2"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-off/checkpoint-rank02.json",
+      "bytes": 31950,
+      "sha256": "0f2b19c6a955065b5c82dee950ec15201cb312e4517058b8cc128b8a5f85b07f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-off/checkpoint-rank03.json",
+      "bytes": 31947,
+      "sha256": "b8cdff0be8fc3c13c156c3749f9e1523e973283a157955dc88a614f9401ae21b"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-off/config.yaml",
+      "bytes": 1701,
+      "sha256": "1f989b067ac0c55db2b4af5b70487e0f3da9f0d823091363e2485cf2d3699e62"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-off/exit.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-off/recording.json",
+      "bytes": 7739,
+      "sha256": "988cae37c8d4caa1b7712f0ea29ae3e1f8c3ec1ebd4641bcd6f98a11e299eb44"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-off/row-evidence-rank-0.json",
+      "bytes": 70312,
+      "sha256": "ef1b19974f2e8d9773c17100badfb67e72d0b7eff9a402360471317badf23698"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-off/row-evidence-rank-1.json",
+      "bytes": 70301,
+      "sha256": "f2b6448432dae288cd51058d13a9b96b1d5572e7ea834e226be0816bd3ebd174"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-off/row-evidence-rank-2.json",
+      "bytes": 70302,
+      "sha256": "5d804e61ea4f4e11dcd6864e767ac13147ee0723385f24bc95a75e4a7ee58d0f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-off/row-evidence-rank-3.json",
+      "bytes": 70305,
+      "sha256": "3f4a1285b8bea76e1c23b6d93cb8db393efa87d34e6f498c0c00263fba6e55c9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-off/run.log",
+      "bytes": 113195,
+      "sha256": "2919e7be78fb6faa48483a7d8419d0f9da4711ecd9e2797f7fb4ca000bc57d9c"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-off/validation.json",
+      "bytes": 151,
+      "sha256": "064ba00c0110f7c4b3e1b3caf14add1a5df41326b7f56f439e4b428e8df12c1b"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-original/checkpoint-rank00.json",
+      "bytes": 34869,
+      "sha256": "04257fc2a5ccf1d0c11d27cf722d246f2cac72eb6ceb5cb1b42ebb49ede424d5"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-original/checkpoint-rank01.json",
+      "bytes": 34867,
+      "sha256": "240a52e108284c5077e1436f34ea1797af84f5e06da4781a11668a40a2935404"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-original/checkpoint-rank02.json",
+      "bytes": 34867,
+      "sha256": "3215a8c3ab427eecf9261e049c108e801200f50291a86c741886eb1f3295fbd0"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-original/checkpoint-rank03.json",
+      "bytes": 34864,
+      "sha256": "2e929aaab9db465d1d65dd2a2ff2bfafcf39fa642e4b1f31bd6589fe6a146fd9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-original/config.yaml",
+      "bytes": 1748,
+      "sha256": "64f2ab9411a4a174dff45484ed3279c9722c0fc9dd0ca1bbd28f538e6486070e"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-original/exit.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-original/recording.json",
+      "bytes": 7734,
+      "sha256": "75b815e5ccc77496178a37a3d8b6a6f813fa0fc5e9bb226a0ae657d44f8257d1"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-original/row-evidence-rank-0.json",
+      "bytes": 70312,
+      "sha256": "ef1b19974f2e8d9773c17100badfb67e72d0b7eff9a402360471317badf23698"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-original/row-evidence-rank-1.json",
+      "bytes": 70301,
+      "sha256": "f2b6448432dae288cd51058d13a9b96b1d5572e7ea834e226be0816bd3ebd174"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-original/row-evidence-rank-2.json",
+      "bytes": 70302,
+      "sha256": "5d804e61ea4f4e11dcd6864e767ac13147ee0723385f24bc95a75e4a7ee58d0f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-original/row-evidence-rank-3.json",
+      "bytes": 70305,
+      "sha256": "3f4a1285b8bea76e1c23b6d93cb8db393efa87d34e6f498c0c00263fba6e55c9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-original/run.log",
+      "bytes": 115994,
+      "sha256": "685e725e73292c9cf47f67ebe1000f17ee80e6f0c1b073d32c423f83b9844ac5"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-2-original/validation.json",
+      "bytes": 151,
+      "sha256": "36eb131ee4a77abe7a24604da09cc6be35d68f92d89a715732e2976994c38124"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-full/checkpoint-rank00.json",
+      "bytes": 54785,
+      "sha256": "9840b7772ec336d2e5a26a597a6a3eafb3780342aea25a411321da5461e7cea8"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-full/checkpoint-rank01.json",
+      "bytes": 54783,
+      "sha256": "f20c769788627726e8ff22f1ef05d53e772d88ec3f55b2bd2a1043dff5d3ad41"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-full/checkpoint-rank02.json",
+      "bytes": 54783,
+      "sha256": "26d2264b61c96b0daec0e5a496a80818731d7fe6896e01417712bcc80fb83bb6"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-full/checkpoint-rank03.json",
+      "bytes": 54780,
+      "sha256": "a86a5471674d09f57149d7c755ea3224877cd744ac6bb8c52d823f0d9324741a"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-full/config.yaml",
+      "bytes": 1774,
+      "sha256": "5b1df3372b268847a1d5a2a83c941b7398d79bb563d5a74c2f8d0839ff52e5b7"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-full/exit.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-full/recording.json",
+      "bytes": 7733,
+      "sha256": "4258efc648c70a4c9e41713d68277bdde9c5e90bdd74d31c8a5ee930fe8df53a"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-full/row-evidence-rank-0.json",
+      "bytes": 70312,
+      "sha256": "ef1b19974f2e8d9773c17100badfb67e72d0b7eff9a402360471317badf23698"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-full/row-evidence-rank-1.json",
+      "bytes": 70301,
+      "sha256": "f2b6448432dae288cd51058d13a9b96b1d5572e7ea834e226be0816bd3ebd174"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-full/row-evidence-rank-2.json",
+      "bytes": 70302,
+      "sha256": "5d804e61ea4f4e11dcd6864e767ac13147ee0723385f24bc95a75e4a7ee58d0f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-full/row-evidence-rank-3.json",
+      "bytes": 70305,
+      "sha256": "3f4a1285b8bea76e1c23b6d93cb8db393efa87d34e6f498c0c00263fba6e55c9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-full/run.log",
+      "bytes": 116163,
+      "sha256": "8eff0bb18c53c9843872f71e2edcc01dd7a5b391a1acde70639894e5838dcaa7"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-full/validation.json",
+      "bytes": 151,
+      "sha256": "e29a4c4e0c76b948d6bd96dd1fc6129473e465afd59e08a311e978c525a7ce2b"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-off/checkpoint-rank00.json",
+      "bytes": 31952,
+      "sha256": "85d1da82b5c9c64eceb56377bc00b7454316b651e428a6aa980b4a610ff5a2cf"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-off/checkpoint-rank01.json",
+      "bytes": 31950,
+      "sha256": "708f92b7c2ca2b466b53faa5c530f888d24df709803d6bbd0964137f65fe6598"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-off/checkpoint-rank02.json",
+      "bytes": 31950,
+      "sha256": "0850977ddd9594d968696c2a8e08b27f8c56b876e3aa9aa2f7047ffc490fd56e"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-off/checkpoint-rank03.json",
+      "bytes": 31947,
+      "sha256": "cb0f0e8bbe4a2fdd29ed32ef4df35ccc2e4d89544b7aa9ac1bd3cad9cb12e89c"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-off/config.yaml",
+      "bytes": 1701,
+      "sha256": "5c5285d3bdd8063848575d42c408a5cc3bd770cc1e51859bb79fb12d0e673b40"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-off/exit.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-off/recording.json",
+      "bytes": 7744,
+      "sha256": "454ea2f180d2639afaa200107f6dfbb242b59bbff78c75fba97ce5c255d712d5"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-off/row-evidence-rank-0.json",
+      "bytes": 70312,
+      "sha256": "ef1b19974f2e8d9773c17100badfb67e72d0b7eff9a402360471317badf23698"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-off/row-evidence-rank-1.json",
+      "bytes": 70301,
+      "sha256": "f2b6448432dae288cd51058d13a9b96b1d5572e7ea834e226be0816bd3ebd174"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-off/row-evidence-rank-2.json",
+      "bytes": 70302,
+      "sha256": "5d804e61ea4f4e11dcd6864e767ac13147ee0723385f24bc95a75e4a7ee58d0f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-off/row-evidence-rank-3.json",
+      "bytes": 70305,
+      "sha256": "3f4a1285b8bea76e1c23b6d93cb8db393efa87d34e6f498c0c00263fba6e55c9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-off/run.log",
+      "bytes": 113350,
+      "sha256": "82125f74b20a0792609e56f94847994241ebf7e85954d5a213c4003d99f77916"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-off/validation.json",
+      "bytes": 153,
+      "sha256": "7dcc98287e47989167dd72bbc091506fcbe85aef769f4bb1baaa16938858a47a"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-original/checkpoint-rank00.json",
+      "bytes": 34869,
+      "sha256": "387be2d48b291a2db42f618eaeebcf4dcd9a7246569d5a9c4b225a3f24aea564"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-original/checkpoint-rank01.json",
+      "bytes": 34867,
+      "sha256": "12649455efa40c7dd8dc55966cc70f3aba01bd5b05a47777808bc0ecdc8305e3"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-original/checkpoint-rank02.json",
+      "bytes": 34867,
+      "sha256": "7a25252f912eb472c88ec81410c73693609f3cf60c12a0ed74964c8b48c06955"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-original/checkpoint-rank03.json",
+      "bytes": 34864,
+      "sha256": "d83f4f2e53c4a19ee3f06dced50e9642f4e62fac113e4cd609d33249a16dad86"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-original/config.yaml",
+      "bytes": 1748,
+      "sha256": "61504cc79109d4f24b1abfba317581e270a3250fe23527dbdca647abc926f73a"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-original/exit.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-original/recording.json",
+      "bytes": 7729,
+      "sha256": "b6d3901147de8d9aa5632f79a7811b640d3548f864645aaecb20045c31e18d30"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-original/row-evidence-rank-0.json",
+      "bytes": 70312,
+      "sha256": "ef1b19974f2e8d9773c17100badfb67e72d0b7eff9a402360471317badf23698"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-original/row-evidence-rank-1.json",
+      "bytes": 70301,
+      "sha256": "f2b6448432dae288cd51058d13a9b96b1d5572e7ea834e226be0816bd3ebd174"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-original/row-evidence-rank-2.json",
+      "bytes": 70302,
+      "sha256": "5d804e61ea4f4e11dcd6864e767ac13147ee0723385f24bc95a75e4a7ee58d0f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-original/row-evidence-rank-3.json",
+      "bytes": 70305,
+      "sha256": "3f4a1285b8bea76e1c23b6d93cb8db393efa87d34e6f498c0c00263fba6e55c9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-original/run.log",
+      "bytes": 116220,
+      "sha256": "e41ce5f619b1e199ab6adcb9293e06f1133ae42239b1e172b3d9bfa63fd3c699"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/round-3-original/validation.json",
+      "bytes": 151,
+      "sha256": "c6668a6eda24cfad82ec56334dbee292858229f546f1e8f8015bf25dd117c696"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/source-0-training.py",
+      "bytes": 9197,
+      "sha256": "b25154f34a09623b416ac34db7bd8b1f977e2f3a91f724e3c8ffe33338e51441"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/source-1-prepare.py",
+      "bytes": 2233,
+      "sha256": "72ce037c1bf31f82138fa1866468641afcfebbdbdc514701d073ffb368c52db5"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/source-2-launch.py",
+      "bytes": 10028,
+      "sha256": "4a918a0e1ea6845975fc29a5e30e875deb38c0272784617914d9c2f9bb553612"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/source-3-row_recording.py",
+      "bytes": 5318,
+      "sha256": "38af7d2576b3dcc190112200917bb50a4dc3f423763af9cd71eca4e6f16601c9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/source-4-production_observation.py",
+      "bytes": 16602,
+      "sha256": "148f9a98f4d9cd671133501dece3821c62bb6c4f7e7a9acae2f2113dc03597e9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/source-5-launch_profiles.py",
+      "bytes": 7431,
+      "sha256": "f518d90bdd46ecf6eab1016028dbdcf6d64df11fbc6cc7fdf676effd17413af7"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/source-6-compare_checkouts.py",
+      "bytes": 13173,
+      "sha256": "82d583e8588b5d509e5583e0bbe27702a8af99c435f378dd1c6353d719885995"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-full/checkpoint-rank00.json",
+      "bytes": 54785,
+      "sha256": "0ea50dbe65b106cfd125e5c1752b68781aaaf83d34a57431d4a1b058010d5170"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-full/checkpoint-rank01.json",
+      "bytes": 54783,
+      "sha256": "f37447befd57b9abf9859261a2ef2de271546afc62ae929443dab527dd96eec0"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-full/checkpoint-rank02.json",
+      "bytes": 54783,
+      "sha256": "014f46242eb0a315634ca466bbdd53d9ba0f1f3b5d7af1c64cc71f783572adde"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-full/checkpoint-rank03.json",
+      "bytes": 54780,
+      "sha256": "235eda49376c81b32654802758f4381b2b5ec7b21ddd49df159a164ea703de7e"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-full/config.yaml",
+      "bytes": 1773,
+      "sha256": "48789684295a49a2423368dcec09b1bb60861c13cd2a5be33bf9e6ca2075af59"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-full/exit.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-full/recording.json",
+      "bytes": 7733,
+      "sha256": "ebc2dc3d84a2ff0597f34f1bcf79cec9e13c568b10ad5059361fcde0ae67d5ab"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-full/row-evidence-rank-0.json",
+      "bytes": 70312,
+      "sha256": "ef1b19974f2e8d9773c17100badfb67e72d0b7eff9a402360471317badf23698"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-full/row-evidence-rank-1.json",
+      "bytes": 70301,
+      "sha256": "f2b6448432dae288cd51058d13a9b96b1d5572e7ea834e226be0816bd3ebd174"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-full/row-evidence-rank-2.json",
+      "bytes": 70302,
+      "sha256": "5d804e61ea4f4e11dcd6864e767ac13147ee0723385f24bc95a75e4a7ee58d0f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-full/row-evidence-rank-3.json",
+      "bytes": 70305,
+      "sha256": "3f4a1285b8bea76e1c23b6d93cb8db393efa87d34e6f498c0c00263fba6e55c9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-full/run.log",
+      "bytes": 116246,
+      "sha256": "18f00628a23942cea3ea84dfb4e3640842f219e1ac2a236cb12ddaf13d3638de"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-full/validation.json",
+      "bytes": 149,
+      "sha256": "5aa53a1a7b305b2e4b2f74dba0fb999555932af0465c2dbc2ec2461d281b91f4"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-off/checkpoint-rank00.json",
+      "bytes": 31952,
+      "sha256": "4ae615bb53a7ab7a2ec498c0365bf3ab80c4ab590d8ddf3d3c96c032954c5c1d"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-off/checkpoint-rank01.json",
+      "bytes": 31950,
+      "sha256": "2af2b06b979dece40f31ad5b545055884864bf8485ecaec3e3aef6ae78576a12"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-off/checkpoint-rank02.json",
+      "bytes": 31950,
+      "sha256": "f354ce28ccf9572dd42232f90b0a0e6c1641b1a80c436f081427b03f4ef7913a"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-off/checkpoint-rank03.json",
+      "bytes": 31947,
+      "sha256": "d205390ecd2d3e2b14d3a1f694dd6eab40db5b1ede3961b803ef474def41ec99"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-off/config.yaml",
+      "bytes": 1700,
+      "sha256": "f0447fe0e16062e4e6e7c9868e09b4243d5358137dabeb646bdd6677e17e783d"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-off/exit.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-off/recording.json",
+      "bytes": 7740,
+      "sha256": "bb96676e03dc2e029c2f02d406832f3ae0e0475048da4e8370c7b4f5e50d31d4"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-off/row-evidence-rank-0.json",
+      "bytes": 70312,
+      "sha256": "ef1b19974f2e8d9773c17100badfb67e72d0b7eff9a402360471317badf23698"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-off/row-evidence-rank-1.json",
+      "bytes": 70301,
+      "sha256": "f2b6448432dae288cd51058d13a9b96b1d5572e7ea834e226be0816bd3ebd174"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-off/row-evidence-rank-2.json",
+      "bytes": 70302,
+      "sha256": "5d804e61ea4f4e11dcd6864e767ac13147ee0723385f24bc95a75e4a7ee58d0f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-off/row-evidence-rank-3.json",
+      "bytes": 70305,
+      "sha256": "3f4a1285b8bea76e1c23b6d93cb8db393efa87d34e6f498c0c00263fba6e55c9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-off/run.log",
+      "bytes": 113263,
+      "sha256": "432587b67f348ae903245e192386e6d8cd9bf517b8c772922b3a7f3d503f9099"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-off/validation.json",
+      "bytes": 152,
+      "sha256": "cd9bd04832dbb11ae1039be2a642e1548f16ae462400d859f40ad622b3f88fef"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-original/checkpoint-rank00.json",
+      "bytes": 34869,
+      "sha256": "0989c9ba53832e3dabd2e59bfa366e9fc59bcbbe1c98e45d0dc8aa1cfce141c6"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-original/checkpoint-rank01.json",
+      "bytes": 34867,
+      "sha256": "4e161eb59c48f02cf2b69c13a1d93ca52e9339b16bd0196d543cb097c3072cf9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-original/checkpoint-rank02.json",
+      "bytes": 34867,
+      "sha256": "3571c3e18da0212a50469a3d8d68d45d49694cdc35d8092b0998e46b883e420c"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-original/checkpoint-rank03.json",
+      "bytes": 34864,
+      "sha256": "de491c5e1688bb6b0568921938f64edce0249ca7f2894d67d4c0f1a71c9778c3"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-original/config.yaml",
+      "bytes": 1747,
+      "sha256": "d0d5ed3cf714efe6345bc7b047dc80a897c4baf65aff456af69c04d824e67fc8"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-original/exit.json",
+      "bytes": 22,
+      "sha256": "1e3f6691f455051e8adb15d961e4bf3c7a17e83dd88b2afdd13315cc288250bb"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-original/recording.json",
+      "bytes": 7730,
+      "sha256": "99b1a12afe2431a25ef2311f655cde6d82e8159a784efd64c4d1d8c7f769cfc0"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-original/row-evidence-rank-0.json",
+      "bytes": 70312,
+      "sha256": "ef1b19974f2e8d9773c17100badfb67e72d0b7eff9a402360471317badf23698"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-original/row-evidence-rank-1.json",
+      "bytes": 70301,
+      "sha256": "f2b6448432dae288cd51058d13a9b96b1d5572e7ea834e226be0816bd3ebd174"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-original/row-evidence-rank-2.json",
+      "bytes": 70302,
+      "sha256": "5d804e61ea4f4e11dcd6864e767ac13147ee0723385f24bc95a75e4a7ee58d0f"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-original/row-evidence-rank-3.json",
+      "bytes": 70305,
+      "sha256": "3f4a1285b8bea76e1c23b6d93cb8db393efa87d34e6f498c0c00263fba6e55c9"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-original/run.log",
+      "bytes": 116160,
+      "sha256": "166a6366916052da5f627ecdbd0e2f12e4f6e075795ec4cc513288ea99147db5"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-original/validation.json",
+      "bytes": 151,
+      "sha256": "ebbd84c4e23d95025e238dd926edf8f301f3a4c7dfd9c4b74a6ea938489c82c1"
+    },
+    {
+      "path": "checkpoint-production/three-arm-02/warmup-queue.json",
+      "bytes": 381,
+      "sha256": "239c8682dbf0927776981fa97bdeb69de18410f878aade928a5cd514fe05299c"
+    },
+    {
+      "path": "combined-aux-validation/HISTORICAL-AUX-COVERAGE-CORRECTION.txt",
+      "bytes": 2581,
+      "sha256": "3c6d71499a6542621310641c7fc917e718dc20653952e95640236c263827f1db"
+    },
+    {
+      "path": "combined-aux-validation/tiny-fullgc-01/independent-raw-audit.json",
+      "bytes": 15337,
+      "sha256": "c938353d4fae1ee739ee18343d21bf6c954510f9c6bda54a30517cb441f04333"
+    },
+    {
+      "path": "ep-bias/aggregate-screen-results.json",
+      "bytes": 126756,
+      "sha256": "4e887276a7fdf06cad45dd4f692c32a19869040a0943700a781e32337482ee3e"
+    },
+    {
+      "path": "ep-bias/aggregate-screen-results.txt",
+      "bytes": 2557,
+      "sha256": "94c9311a6a9b33cd41e39f47c9844c89db40bce0999e84935799472f1416d979"
+    },
+    {
+      "path": "no-gc-profile-9631/analysis/MATCHED-NOGC-REPORT.json",
+      "bytes": 3099,
+      "sha256": "e999e5bb1cb2564efde538577d5bf61f314c91d9f5342d3c6efdb43a5ab5ee68"
+    },
+    {
+      "path": "no-gc-profile-9631/analysis/MATCHED-NOGC-REPORT.txt",
+      "bytes": 3772,
+      "sha256": "bc69ee28afe883edd248e217a97b786ccd644056e5a990e1b63f276e477d3372"
+    },
+    {
+      "path": "parallelism/independent-strategy-audit.json",
+      "bytes": 7701,
+      "sha256": "e997c5d309effd8b2b52b9c698fd481e5b51a2ce0bc245df82bc525d22fc33c3"
+    },
+    {
+      "path": "parallelism/independent-strategy-audit.txt",
+      "bytes": 742,
+      "sha256": "2f4292895d8f8f312f0a204a54086a44027efefa439f54d28651e601da5b00e6"
+    },
+    {
+      "path": "parallelism/screen-01/screen-audit.json",
+      "bytes": 2988,
+      "sha256": "d0716a4d07c6ae15bdc654a8d420b81c5f3616520997ed07363a80548e404579"
+    },
+    {
+      "path": "mxfp8/SCIENTIFIC-REPORT-v3.txt",
+      "bytes": 12333,
+      "sha256": "b7f9d61e7b00291a781ce0f3f71da121db9780d6333f0b2db4bc9bd66beebff3"
+    }
+  ]
+}

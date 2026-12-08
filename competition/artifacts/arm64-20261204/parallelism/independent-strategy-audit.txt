@@ -1,0 +1,11 @@
+PASS: all three layouts, all four ranks. Exact per-rank rows, labels, auxiliary grouping and global supervised-token normalizers.
+Pinned source/image/config/snapshots match; native helper/DeepEP counts, causal guard and frozen-sink checks pass.
+
+EP | mean step6..12(s) | cluster nonpadding tokens/s | peak allocated GiB
+1 | 0.574073 | 79530.73 | 92.0116
+2 | 0.665684 | 68585.75 | 86.9671
+4 | 0.696094 | 65589.46 | 62.8493
+
+Each point is one12-step exploratory screen; first5 steps excluded. No repeated or newly established gain.
+EP1 includes all3 production optimizations; EP2/4 naturally fall back. Not an isolated-mechanism comparison or official score.
+Finite losses/norms do not establish convergence equivalence. No thresholds changed.

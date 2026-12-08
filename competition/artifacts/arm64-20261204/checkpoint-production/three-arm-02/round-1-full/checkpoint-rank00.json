@@ -1,0 +1,2635 @@
+{
+  "status": "completed",
+  "role": "full",
+  "gradient_checkpointing": true,
+  "config_sha256": "49b1300662f14c92c3035c2eb2b5f28209a9adb9f404467f6f3c89a844f5edef",
+  "source_sha256": {
+    "/runs/four-gpu/strategy-20261204/checkpoint-production/training.py": "b25154f34a09623b416ac34db7bd8b1f977e2f3a91f724e3c8ffe33338e51441",
+    "/runs/four-gpu/step-profile-9631/production_observation.py": "148f9a98f4d9cd671133501dece3821c62bb6c4f7e7a9acae2f2113dc03597e9",
+    "/runs/four-gpu/row_recording.py": "38af7d2576b3dcc190112200917bb50a4dc3f423763af9cd71eca4e6f16601c9",
+    "/workspace/halo/models/moe/router_aux_gradient.py": "aa553ccb2fbaad8097b5b8bfa3a4f079b67ea5c17bb8c8f1510e6d28c8314baa",
+    "/workspace/halo/callbacks/balancing.py": "4983558d22d3d45ff922bf26d488e19824947b3e52a9f0856a77d36c77d5f439",
+    "/workspace/halo/entrypoints/script.py": "177826b162a19aa0901cd299476077fee004cb21d0d8ff09b42ce5dab9d3ea65"
+  },
+  "scope": "Production entrypoint unchanged; observes actual native helper and aux-carrier keep/take, no tensor reads inside measured step.",
+  "checks": {
+    "per_step_exact": true,
+    "calls_exact": true,
+    "layers24": true,
+    "ready24_or_absent": true,
+    "cache_stable_or_absent": true,
+    "bias_cache_warm_by_step5_and_stable": true,
+    "natural_warmup_exact": true,
+    "warmup_only_in_excluded_steps": true,
+    "scope_restored": true,
+    "aux_carrier_present": true,
+    "aux_keep_take_actual": true,
+    "frozen_live_sinks_unchanged": true
+  },
+  "observation": {
+    "role": "candidate",
+    "calls": {
+      "padding": 1200,
+      "scatter_helper": 1200,
+      "compute": 1200,
+      "unpadding_helper": 1200,
+      "ffn": 1200,
+      "bias_helper": 1200
+    },
+    "layers_seen": 24,
+    "phases": [
+      {
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 600
+      },
+      {
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 600
+      },
+      {
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 600
+      },
+      {
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 600
+      },
+      {
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 600
+      },
+      {
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 600
+      },
+      {
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 600
+      },
+      {
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 600
+      },
+      {
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 600
+      },
+      {
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 600
+      },
+      {
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 600
+      },
+      {
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 600
+      }
+    ],
+    "per_step": [
+      {
+        "step": 1,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "compute",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "compute",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "ffn",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "padding",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "padding",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "scatter_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "scatter_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "unpadding_helper",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "unpadding_helper",
+        "phase": "no_grad",
+        "calls": 24
+      }
+    ],
+    "padding_shapes": [
+      {
+        "compact_rows": 9967,
+        "batch": 16,
+        "seqlen": 955,
+        "calls": 48
+      },
+      {
+        "compact_rows": 10541,
+        "batch": 16,
+        "seqlen": 956,
+        "calls": 48
+      },
+      {
+        "compact_rows": 10759,
+        "batch": 16,
+        "seqlen": 950,
+        "calls": 48
+      },
+      {
+        "compact_rows": 10820,
+        "batch": 16,
+        "seqlen": 1017,
+        "calls": 48
+      },
+      {
+        "compact_rows": 10886,
+        "batch": 16,
+        "seqlen": 1006,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11046,
+        "batch": 16,
+        "seqlen": 990,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11104,
+        "batch": 16,
+        "seqlen": 928,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11114,
+        "batch": 16,
+        "seqlen": 1000,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11193,
+        "batch": 16,
+        "seqlen": 1018,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11218,
+        "batch": 16,
+        "seqlen": 1021,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11229,
+        "batch": 16,
+        "seqlen": 1004,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11417,
+        "batch": 16,
+        "seqlen": 984,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11527,
+        "batch": 16,
+        "seqlen": 983,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11656,
+        "batch": 16,
+        "seqlen": 1012,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11681,
+        "batch": 16,
+        "seqlen": 1015,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11781,
+        "batch": 16,
+        "seqlen": 1000,
+        "calls": 48
+      },
+      {
+        "compact_rows": 11939,
+        "batch": 16,
+        "seqlen": 1024,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12175,
+        "batch": 16,
+        "seqlen": 1001,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12405,
+        "batch": 16,
+        "seqlen": 1024,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12424,
+        "batch": 16,
+        "seqlen": 1019,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12447,
+        "batch": 16,
+        "seqlen": 1006,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12514,
+        "batch": 16,
+        "seqlen": 985,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12690,
+        "batch": 16,
+        "seqlen": 1002,
+        "calls": 48
+      },
+      {
+        "compact_rows": 12981,
+        "batch": 16,
+        "seqlen": 987,
+        "calls": 48
+      },
+      {
+        "compact_rows": 13444,
+        "batch": 16,
+        "seqlen": 1005,
+        "calls": 48
+      }
+    ],
+    "warmup_calls": {
+      "expert_warmup": 24,
+      "ffn": 48,
+      "bias_helper": 96
+    },
+    "warmup_phases": [
+      {
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 72
+      },
+      {
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "operation": "expert_warmup",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 48
+      }
+    ],
+    "warmup_per_step": [
+      {
+        "step": 1,
+        "operation": "bias_helper",
+        "phase": "grad_enabled",
+        "calls": 72
+      },
+      {
+        "step": 1,
+        "operation": "bias_helper",
+        "phase": "no_grad",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "expert_warmup",
+        "phase": "grad_enabled",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "ffn",
+        "phase": "grad_enabled",
+        "calls": 48
+      }
+    ],
+    "step_caches": [
+      {
+        "step": 1,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 2,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 3,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 4,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 5,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 6,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 7,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 8,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 9,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 10,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 11,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 12,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 13,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 14,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 15,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 16,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 17,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 18,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 19,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 20,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 21,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 22,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 23,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 24,
+        "bias": 2,
+        "scatter": 1
+      },
+      {
+        "step": 25,
+        "bias": 2,
+        "scatter": 1
+      }
+    ],
+    "ready_owners_after_loader": 24,
+    "scatter_cache_before": 1,
+    "scatter_cache_after": 1,
+    "bias_cache_before": 0,
+    "bias_cache_after": 2,
+    "installed": false,
+    "step_cleared": true,
+    "native_context_cleared": true,
+    "gradient_checkpointing": true,
+    "aux_carriers": 1,
+    "aux_calls": {
+      "keep": 600,
+      "take": 600
+    },
+    "aux_per_step": [
+      {
+        "step": 1,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 1,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 2,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 3,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 4,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 5,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 6,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 7,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 8,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 9,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 10,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 11,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 12,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 13,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 14,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 15,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 16,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 17,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 18,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 19,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 20,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 21,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 22,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 23,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 24,
+        "operation": "take",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "keep",
+        "calls": 24
+      },
+      {
+        "step": 25,
+        "operation": "take",
+        "calls": 24
+      }
+    ],
+    "sinks": [
+      {
+        "name": "model.layers.0.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "544a9c0f7d8b6fcf8a56c789e0aeaad0911a7d7d206fd182911e3518b67fd538"
+      },
+      {
+        "name": "model.layers.1.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "8b567c87546c66cc191b595fe5e5a75227eb7e823b91df3144a5e15515414c68"
+      },
+      {
+        "name": "model.layers.2.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "2d59331da28b1f7bd340c67ec30af1df626a9ee535b4a7c4b0a957fb337c71ef"
+      },
+      {
+        "name": "model.layers.3.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "ae96d5ff5c6491c6abdd027f013f917b1b3ff184adee1709d455756915f25128"
+      },
+      {
+        "name": "model.layers.4.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "2e45bd24fd481b3962303ea119e886e89cc98d214585c000595e16af7200ab92"
+      },
+      {
+        "name": "model.layers.5.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "e13c6b7479b535642e231a945b62645b73ba468f20029c27d192aed56827c53e"
+      },
+      {
+        "name": "model.layers.6.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "b85408a8a5d284a00b82e6e710870bb18fe935432b9a7c0e0c172340748a4801"
+      },
+      {
+        "name": "model.layers.7.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "b7bacd7be83ed759f4c091eaf38baecbf60ebd840fab3bafa92d4b930b9d4f58"
+      },
+      {
+        "name": "model.layers.8.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "e77cbc4fe2889c2994af4d2752cb0354761e2a069406ad32132696bafd71968d"
+      },
+      {
+        "name": "model.layers.9.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "529eba52321b713c32d23a5320e0ebe448fe5c1226b9fa020d4995c3b1d93cab"
+      },
+      {
+        "name": "model.layers.10.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "38d794d79c4708a0ddf9573f0270c72b7284974caf731d2cd8451b5ec9a70171"
+      },
+      {
+        "name": "model.layers.11.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "4992b71626bef8805cee3a00b45b6d9cf90f596e08554367c689d1923fdec6d1"
+      },
+      {
+        "name": "model.layers.12.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "e342bca31c78a2fd7b4dc54a7d44d59511dfcfb9f7f01b6e4756d70610f64a92"
+      },
+      {
+        "name": "model.layers.13.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "0d9890f5bd4d2b73b65a47c960d3caa8e6586c03232ba26d99b256468150c816"
+      },
+      {
+        "name": "model.layers.14.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "5f565069e5595ec3c77b037da8ecfd2f23c43b6589ba591cd20e7a256dd89805"
+      },
+      {
+        "name": "model.layers.15.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "9c1f7bbf60fa838df10a08be8b703318e1ae88cd14e6766c7f23a791a2c04980"
+      },
+      {
+        "name": "model.layers.16.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "e48a58e751ba272cf847a767640378c08cc2cdbb12688635bb923d106950106f"
+      },
+      {
+        "name": "model.layers.17.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "314a922a4fe467a9bbce84e61b562476f6a8db58a490975e90037d4b62d4dc39"
+      },
+      {
+        "name": "model.layers.18.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "f5f3a1cfd39d0ac3f1823e2497607b7cbc27e9c9a522d7dc62eb3107eb80490f"
+      },
+      {
+        "name": "model.layers.19.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "3cccdeb4b7c6f6a7346c01801d7ecb87af5ec9690bc05eaec2edf313f738128a"
+      },
+      {
+        "name": "model.layers.20.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "c224b5542743dfcd87c1d3b0f2ba9c5fe5c414d7d8ea4e500853eb343447ae80"
+      },
+      {
+        "name": "model.layers.21.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "9b49550071fbf4c1f03841abc25812cf3161f062e61cb44a2f2ac1b6578d30ed"
+      },
+      {
+        "name": "model.layers.22.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "0edf49f8e26eaffcb229781a4a62d6338e18dbe01e19557297b7bc5008b15f89"
+      },
+      {
+        "name": "model.layers.23.self_attn.sinks",
+        "dtype": "torch.bfloat16",
+        "sha256": "2cec8da4425f164c7e0852253f6e60201a4d371d18863fa0f823d81b7f508ad1"
+      }
+    ],
+    "sinks_unchanged": true
+  },
+  "lifecycle": {
+    "train_entries": 1,
+    "installs": 1,
+    "completed": 1,
+    "restores": 1
+  },
+  "original_loss_shifts_labels": [
+    true
+  ]
+}

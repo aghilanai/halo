@@ -1,0 +1,55 @@
+Measured total throughput gain vs actual original checkout: 31.036650% median across three paired comparisons; range 30.488702% to 31.895900%.
+Current code with fullGC: +11.822777%; removing fullGC on current code adds +17.060223%. These medians are separate estimates; do not add their percentages.
+
+Workload: four GB200, BF16 GPT-OSS20B, EP1/FSDP2, b16/rank x4 ranks (global64), accumulation1, max length1024, pinned UltraChat first4096 raw rows, ragged native collation, live frozen sinks, stock CE/metrics/optimizer, default FA4. Exactly matched per-rank rows/labels/padding/grouping and global shifted-target normalizers.
+Protocol: 12 launches: one discarded25step warmup perarm, then3 measuredrunsperarm in interleavedtriplets. Each point averages steps6–25; no profiler timing. Original37fee/fullGC; current9631/all3/fullGC; current9631/all3/noGC.
+
+Measured role statistics (warmups excluded):
+arm | mean step seconds [min,max] | mean cluster tokens/s [min,max] | peak allocated GiB [min,max]
+original | 0.640862726 [0.640262922,0.641253241] | 71558.337 [71514.726,71625.341] | [92.013773,92.014592]
+full | 0.573106711 [0.571972200,0.574055059] | 80018.525 [79886.153,80177.061] | [92.013190,92.014005]
+off | 0.488693469 [0.486181329,0.491285455] | 93841.819 [93345.019,94324.992] | [142.809431,142.812953]
+
+Memory tradeoff: noGC raises peak allocated memory from about92.014GiB to142.811GiB/GPU. Reserved-memory variation is retained in RESULT.json; allocated and reserved are distinct.
+
+Every raw point (including explicitly discarded warmups):
+case | mean step6–25 seconds | cluster tokens/s | peak allocated GiB
+warmup-original | 0.640109343 | 71642.526 | 92.014162
+warmup-full | 0.574676764 | 79799.729 | 92.011577
+warmup-off | 0.491121472 | 93376.186 | 142.811473
+round-1-original | 0.641253241 | 71514.726 | 92.014592
+round-1-full | 0.574055059 | 79886.153 | 92.013190
+round-1-off | 0.486181329 | 94324.992 | 142.811148
+round-2-off | 0.491285455 | 93345.019 | 142.809431
+round-2-full | 0.573292874 | 79992.360 | 92.013571
+round-2-original | 0.641072013 | 71534.943 | 92.013773
+round-3-full | 0.571972200 | 80177.061 | 92.014005
+round-3-original | 0.640262922 | 71625.341 | 92.014035
+round-3-off | 0.488613624 | 93855.447 | 142.812953
+
+Correctness qualification:
+Independent full-model audit passed all12 runs: actualown-checkout/config/source pins, exact inputs/normalizers, unchanged matched sinks, nativehelper counts and actual auxcarrier presence. FullGC eachrank:600keep+600take; noGC:0carrier transfers because gradients flow through ordinary graph. Nativehelpers perrank: original0, currentfull1200, currentoff600.
+Corrected tiny proofs: fixed-batch CE/aux/total backward342/342; four-step fullGC/replay/noGC trajectory255/255 (actual weight updates and captured gradients/scalars exact); allthree native optimizations with actual auxiliary setup156/156 under frozen gates. Combined proof has nonzero differences where recorded and is not relabeled bitwise exact.
+Full20B runs are NOT bitwise equal: across the three total-vs-original pairs, maximum relative loss difference 0.169523%, gradient-norm difference 6.307979%. No new numerical acceptance threshold was invented. These25step results do not establish long-run convergence or noGC heldout quality.
+Earlier direct tiny.run_arm bypassed production configure_moe_balancing and omitted the reentrant auxiliary-gradient carrier; previousGC policy comparisons were incomplete-harness evidence. Correctedtests install real production setup beforeTrainer and observe actual keep/injection. Production SFT entrypoint already installed it; no production math fix was made.
+
+Provenance:
+Original commit 37fee13fca39a47b7ee4d3b357ec468f66b514ff
+Current commit 9631d7fc524046c4230e051975260ffb39f7310e
+Pinned image sha256:6dc97cb23334a740dec46cc5512f06858feb730d49e9daabcfeba2010939b3a4
+Dataset SHA256 63b99773239ca9a5fb177027fb8faea9c65c02ac439cb8991b29819c76a02a13
+Carrier source SHA256 aa553ccb2fbaad8097b5b8bfa3a4f079b67ea5c17bb8c8f1510e6d28c8314baa
+Plan: /root/halo-runs/four-gpu/strategy-20261204/checkpoint-production/three-arm-02/plan.json SHA256 f7b1c7677f8734ce8e8d8f38179b407c97f14491ec72f2b9dd11d06356bd8347
+Raw audit: /root/halo-runs/four-gpu/strategy-20261204/checkpoint-production/three-arm-02/independent-audit.json SHA256 2f361415a276151b3785580c52495e59afeb20afc2a30af74bcdad5465755677
+RESULT.json retains every rawpoint, paired ratio, loss/norm sequence, confighash, own-checkout/tree/image pin and proofhash.
+
+Reproduce (parent/user schedules GPUs; never reuse completed output directory):
+python3 /root/halo-runs/four-gpu/strategy-20261204/checkpoint-production/launch.py prepare --root /root/halo-runs/four-gpu/strategy-20261204/checkpoint-production/three-arm-REPRO-FRESH
+python3 /root/halo-runs/four-gpu/strategy-20261204/checkpoint-production/launch.py run --root /root/halo-runs/four-gpu/strategy-20261204/checkpoint-production/three-arm-REPRO-FRESH --case CASE
+Run CASE values serially in this order:
+warmup-original, warmup-full, warmup-off, round-1-original, round-1-full, round-1-off, round-2-off, round-2-full, round-2-original, round-3-full, round-3-original, round-3-off
+python3 /root/halo-runs/four-gpu/strategy-20261204/checkpoint-production/launch.py audit --root /root/halo-runs/four-gpu/strategy-20261204/checkpoint-production/three-arm-REPRO-FRESH
+Each launch is bounded900s, stops on failure, preserves readonly checkout/reference files. Detailed dockercommand arrays are in the prepared plan.
+To refresh this saved RESULT from the completed frozen audit: python3 /root/halo-runs/four-gpu/strategy-20261204/checkpoint-production/finalize_result.py
+
+Custom local dual-checkout strategy result; not an official competition score. Codegain and checkpoint configuration gain reported separately.

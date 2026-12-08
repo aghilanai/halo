@@ -1,0 +1,43 @@
+Current BF16 b16 fullGC versus noGC — matched rows, diagnostic traces
+
+Source9631, four GB200 GPUs, global64, all three production BF16 optimizations enabled. Profiling runs do not establish a throughput gain. Use the separately audited repeated unprofiled comparison for performance.
+All four ranks: exactly three active steps7–9; row/label/layout/normalizer evidence matched across profiles. NoGC installed the real production aux carrier; zero keep/take calls is expected because its ordinary graph carries auxiliary gradients.
+Step9 recorder wall time includes trace export; it is not a steady-state latency sample. Step10 metadata copies are outside the active trace window.
+
+Disjoint observed GPU intervals, four-rank mean ms per active step:
+mode | noncommunication only | communication overlap | communication only | no observed activity | span
+fullGC | 381.066 | 82.407 | 66.161 | 41.302 | 570.936
+noGC | 305.018 | 76.237 | 65.922 | 30.971 | 478.148
+
+Intervals partition recorded first-to-last GPU activity. Communication-only is an optimistic isolated-duration budget, not proof of removable latency; NCCL includes peer waits. Overlap cannot be added again. No observed activity does not establish a CPU bottleneck.
+
+Operation budgets: kernel-duration sums, four-rank mean ms/step; not additive wall-time shares.
+operation | fullGC | noGC | fullGC minus noGC
+Expert GEMMs | 161.107 | 127.883 | 33.224
+FSDP packing / copies | 41.444 | 42.786 | -1.342
+Routing / indexing (mixed owners) | 41.786 | 31.816 | 9.971
+Attention/router backward GEMMs | 26.460 | 26.946 | -0.486
+Vocabulary-head GEMMs | 27.181 | 26.929 | 0.252
+FA4 forward + backward | 24.800 | 19.773 | 5.027
+Optimizer / gradient norms | 16.458 | 16.227 | 0.231
+Other kernels | 16.289 | 14.031 | 2.258
+BF16 residual / bias additions | 17.388 | 13.063 | 4.326
+Norms / rotary | 15.728 | 12.283 | 3.445
+Other copies / casts | 12.288 | 12.106 | 0.183
+Q/K/V/O/router forward + recompute | 25.484 | 11.926 | 13.559
+Bias/GLU forward + backward | 15.591 | 11.727 | 3.864
+Cross-entropy + gradient scaling | 7.533 | 7.516 | 0.017
+Expert-bias reduction GEMMs | 6.226 | 6.586 | -0.360
+Argmax / possible entropy kernels | 5.112 | 4.958 | 0.154
+Attention repadding (current) | 3.122 | 1.541 | 1.581
+
+Expert arithmetic and roofline interpretation:
+NoGC removes one recomputed expert forward: three forward + three dgrad + three wgrad GEMMs per layer, versus twelve calls with fullGC. The useful GEMM work denominator drops25% at the same attended rows; that is a work count, not a speedup prediction. Attention/dense/router forward replay likewise disappears, while backward/optimizer work remains.
+Observed expert useful work rates (TF/s per GPU, twelve rank-step windows):
+  fullGC: min1194.051, median1322.287, max1399.277
+  noGC: min1116.174, median1235.175, max1314.403
+Existing fullGC NCU cases are not new noGC DRAM/L2 measurements. Retained activations, L2 reuse and routing skew can change between policies, so do not reuse the old measured bandwidth/intensity points as new points. A higher or lower GEMM TF/s after removing replay does not alone establish a kernel regression or improvement.
+General indexing still combines multiple owners; CUDA weighted-unpermute backward is already fused. Attribute remaining gather/bias/unpadding paths before proposing another fusion.
+Any failed dense ordering/count attribution stays explicit in JSON; no inferred Q/K/V/O ownership is silently accepted.
+
+Per-rank intervals, exact trace/sidecar hashes, category counts, attribution status and row arithmetic are retained in /root/halo-runs/four-gpu/strategy-20261204/no-gc-profile-9631/analysis/matched-profile-analysis.json. No new source change, measured bandwidth result or official competition score is claimed.

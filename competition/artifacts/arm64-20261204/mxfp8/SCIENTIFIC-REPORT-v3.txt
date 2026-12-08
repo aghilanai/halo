@@ -1,0 +1,177 @@
+GPT-OSS 20B native MXFP8: final investigation report
+2026-12-03. Source9631d7fc, pinned ARM64 GB200 image. All planned runs completed.
+Artifact root: /root/halo-runs/four-gpu/mxfp8. Source hashes: SCIENTIFIC-REPORT-v3.json.
+
+Verdict: no MXFP8 recipe is qualified for adoption by this investigation.
+Selective HP-dW on layers4–11 passes the reserved200-step heldout-loss limits, but
+fails the separate frozen gradient-norm investigation trigger at step12. Its overall
+confirmation remains unqualified; no margin is waived and no production change is made.
+There is no additional verified speedup. The earlier audited combined BF16 throughput
+gain remains12.020674% versus the original baseline, unchanged by these experiments.
+
+MXFP8 matrix kernels are faster in the synthetic projection windows, but RHS layout
+conversion and quantization erase most or all of that advantage in the full API. All-
+layer recipes fail100-step development quality. Selective8 passes100-step development
+and200-step heldout loss; the failed norm trigger prevents an overall pass. No result
+establishes long-run BF16-equivalent optimization or quality.
+
+Actual stack and comparison scope
+KERNEL-AUDIT.txt records source dispatch and primary references. GPTOSS uses FA4 with
+sinks and grouped BF16 CUTLASS SM100 GEMMs via Halo -> torch._grouped_mm. QuACK is
+installed but not this grouped path. Liger supplies ordinary full-logits CE. EP1/FSDP2
+bypasses DeepEP token dispatch/combine; FSDP NCCL communication remains separate.
+The precision quality arms both disable prior bias/GLU fusion, expert unpadding and
+attention scatter, preserving a matched arithmetic experiment. No DeepEP result or
+precision speedup may be inferred from these diagnostic training logs.
+
+The pinned TorchAO0.17.0+gitd9881220 adapter uses true RCEIL MXFP8 block32/E8M0,
+BF16 masters/outputs, and explicit RHS layout conversion on every call. HP-dW means
+MX forward AND dX with original BF16 dW. Forward-only uses original BF16 backward
+operands for both gradients. Halo simulated quantization has a different STE recipe;
+installed DeepGEMM block128 FP8 is also distinct. No TE dependency is installed.
+
+Bounded numerical acceptance
+native-primitive-hp-audit.json binds five tested HP-dW cases: E32,K=N2880,M4096 with
+uniform/empty/irregular counts at upstream-gradient scale1e-5, and uniform M65536/
+262144 at scale1. All native/oracle outputs are finite, original BF16 dW is exact,
+and same-recipe forward/dX relative errors are at most7.4043e-6/6.4264e-6. This is
+engineering acceptance of observed bounded agreement; the addendum did not predeclare
+a numeric primitive oracle tolerance. No retrospective quality margin is introduced.
+Zero/1e-8/dynamic gradient sweeps and large irregular/empty oracle cases remain untested.
+
+The independent tiny raw-tensor audit covers17,115,456 trainable gradient elements,
+a frozen two-layer BF16 checkpoint and synthetic ragged batch, before clipping and
+without an optimizer or FSDP. BF16 replay gradients/loss/aux are exact. HP-dW global
+relative L2/cosine=.02651486/.999648429; forward-only=.02351016/.999724092. Required
+router/attention/expert buckets pass frozen limits. These are local sensitivity tests,
+not convergence evidence. Source: tiny-gradients-02/independent-raw-gradient-audit.json.
+
+Full-MX backward remains excluded
+empty-wgrad-01.json localizes the native full-MX dW discrepancy to the zero-token
+expert output. For emptyexpert16/31, both repeats contain8,294,388/8,294,395 nonzero
+entries where the oracle is all zero; absolute maxima are .000205994/.000188828.
+Global same-recipe relative L2 becomes .177223/.176373. Nonempty experts remain within
+2.8011e-6 relative L2 and2.3842e-7 maxabsolute against the oracle.
+For emptyexpert0, repeat1 is allzero, but repeat2 has2,073,599 subnormal nonzeros with
+max9.18355e-41. The FP32 squared-error reduction underflows here: reported relative L2
+zero does NOT mean bitwise equality. Nonzero counts/maxabsolute reveal the difference.
+This identifies faulty empty-output behavior, but does not prove an uninitialized-
+memory root cause. No zeroing/clamp/padding/backend fix was applied. FullMX is excluded.
+
+Unprofiled full API timing (milliseconds;3 ordered samples, no AB/BA repeats)
+M        recipe              median     sample min..max      BF16/candidate median
+65536    BF16                2.133605   2.125477..2.142213     1.0000
+65536    MX+BF16 dW           3.178119   3.177512..3.179303     0.6713
+65536    MX forward-only     3.150600   3.141607..3.160455     0.6772
+262144   BF16                8.769364   8.764724..8.778932     1.0000
+262144   MX+BF16 dW           8.654452   8.548340..9.045461     1.0133
+262144   MX forward-only     9.270261   8.977589..9.378613     0.9460
+Source: performance-actual-01.json. All cast/layout/metadata and backward work included;
+CUDA event intervals also include submission gaps. The apparent1.33% large-shape HP
+advantage is smaller than its within-triplet variability and lacks order controls.
+It is not a robust win. Forward-only timing is also slower. No diagnostic training
+throughput is used here, and no runtime projection to the live model is claimed.
+
+Raw CUDA trace audit and overhead explanation
+profile-actual-01/independent-kernel-audit.json independently parses raw traces. All6
+traces contain THREE identical complete API kernel sequences, with9 actual matrix
+kernels total. BF16/HP-dW/forward-only have6/17/12 kernels per API respectively, all
+on stream7. The profiler cycle warning did not discard earlier active steps. CUDA-only
+traces contain no CPU/NVTX step markers; evidence is the repeated full kernel sequence
+and expected counts. The earlier generic kernel-breakdown.json is preserved, but it
+misclassified set_grouped_gemm_args_kernel as arithmetic. Corrected counts are3 actual
+matrices per API; argument kernels are metadata and blocked-scale kernels are layout.
+
+M        recipe           matrix sum   RHS copy   quantize   other     total kernel sum
+65536    BF16             2.075370     0          0          .007488   2.082858
+65536    MX+BF16 dW        1.529503     .994378    .481813    .068192   3.073887
+65536    MX forward-only  1.762023     .993427    .240000    .038389   3.033839
+262144   BF16             8.124368     0          0          .007403   8.131771
+262144   MX+BF16 dW        5.970831     1.186574   1.413284   .156086   8.726774
+262144   MX forward-only  7.025485     .994744    .691244    .074208   8.785681
+Milliseconds/API, averaged over3 traces. Other=scale fill/layout and GEMM metadata.
+HP saves .546/2.154ms of arithmetic but adds1.537/2.749ms of nonmatrix work versus
+BF16. The initial BF16 transpose-copy alone consumes roughly1ms/API; quantization is
+also material. Internal gaps between first and last kernels are only .023–.042ms/API
+in these synchronized windows. This is not the live training critical path.
+
+Roofline interpretation and next kernel target
+Useful work is6MKN:3.26149/13.04596 TFLOP per API. BF16 matrix-only useful rates are
+1.572/1.606 PFLOP/s; actual MX matrix kernels reach2.554/2.714 PFLOP/s in HP-dW and
+2.557/2.758 PFLOP/s in forward-only. Mixed matrix sums and complete API rates must
+remain separate. Dividing by the BF16 square-GEMM observed reference would NOT yield
+MX hardware utilization. Fresh observed square-BF16 references are1.752–1.809PF/s;
+copy references6.998–7.018TB/s; these are observations, not hard hardware roofs.
+
+Logical ledger at M65536/262144: BF16 three-GEMM minimum3.85745/10.65222GB; explicit
+BF16 RHS transpose copy1.06168GB each call; forward quant lower bound1.37669/3.09307GB.
+HP-dW adds another equal-sized dX quant pass at K=N. Layout/scale/workspace and remaining
+GEMM traffic are additional. No native MX DRAM/L2 counters were collected, so there
+is no measured arithmetic intensity or memory-roofline attainment. See PROFILE-COMMANDS.txt.
+
+On the same GPU0, the observed streaming-copy reference is6.99799TB/s. The explicit
+1.06168GB logical RHS transpose divided by its measured copy-kernel duration gives
+about1.07TB/s at M65536 and0.895TB/s for the large HP-dW capture (1.07TB/s for large
+forward-only). This is a requested-byte layout-efficiency comparison, not measured
+DRAM bandwidth, a proven roof, or an attainable speedup forecast: transposes have
+different access patterns and cache effects from streaming copy. It motivates the
+layout target more directly than comparing mixed FP8/BF16 arithmetic to a BF16 roof.
+
+A potential future kernel target is removing or coalescing the extra RHS transpose,
+preferably within the existing RCEIL quantizer. It would need to preserve the scale
+axis, original BF16 backward operands and per-update correctness. FSDP weight-version
+caching is unsafe here. This target was not implemented, no gain is claimed, and the
+current experiment stops without adoption or further GPU tests.
+
+100-step development and completed200-step reserved confirmation
+BF16 final mean heldout loss=.9334588149; BF16 A/B training scalars and heldout rows
+reproduce exactly. Mean candidate-minus-BF16 losses:
+  Simulated all24       +.0122607503  FAIL
+  Simulated middle18    +.0053551019  FAIL
+  Native HP-dW all24    +.0127738814  FAIL
+  Native forward-only  +.0125369417  FAIL
+  Native HP-dW layers4–11 +.0015598576 PASS (max row .0199257135)
+Frozen margins are mean .002 and max row .05, plus the other unchanged gates. All
+finite/structural gates passed; they do not substitute for the failed quality gates.
+Sources: independent-quality-audit.json, independent-native-quality-audit.json,
+independent-selective8-quality-audit.json. The128-row development subset is separate
+from the reserved256-row confirmation. Selection was frozen before that confirmation.
+
+The completed200-step comparison used one fresh matched BF16 control and the selected
+native HP-dW layers4–11 recipe. Both consumed the same12,800 unique training rows,
+with matched labels/denominators, source/receipt hashes and actual8-native/16-BF16-layer
+coverage. Initial reserved means/per-row losses match exactly. Both finished200steps
+with finite positive norms and no native nonfinite-skip event. This is not a new200-
+step BF16 A/A repeat: exact BF16 A/A was established in the100-step development runs.
+
+Reserved256-row BF16 evaluation after200steps:
+  BF16 final mean             .8846161890251096
+  Selected HP8 final mean     .8848825606983155
+  Candidate minus BF16        +.0002663716732058674  PASS (limit .002)
+  Maximum absolute row gap    .01743459701538086    PASS (limit .05)
+  Last20 mean training loss gap -.0014181971549988  PASS
+
+Overall confirmation: FAIL solely on the frozen gradient-norm range check.
+At aligned step12, BF16 norm=5.806506156921387 and HP8=2.566704034805298,
+so HP8/BF16=.44203932027967846, below the predeclared .5 lower bound.
+The maximum observed ratio is1.1207489818589227, within the upper bound2.0.
+The lower-bound event is an investigation trigger, not evidence of NaN/Inf, skipped
+updates or necessarily long-run divergence. Its cause is unresolved, and the heldout
+pass does not waive it. Qualification is withheld without changing gates or adding
+post-result tests. Sources: independent-selective8-confirmation200-audit.json and
+runs/confirmation200-v4-{bf16,hp8}-01/recording.json (grad_norms entry12).
+
+Unchanged verified BF16 result and adoption status
+../verified-total-combined-result.json records the independent original37fee13f ->
+combined9631d7fc BF16 comparison: fourGB200s, EP1/FSDP2, microbatch16, global64,
+full reentrant checkpointing, matched model/data/objective, two discarded warmups,
+then AB/BA/AB25-step runs with steps6–25 measured. Median paired throughput gain is
+12.020674263199504%, range12.009707010337788–13.178764991340518%; equivalent steady-
+step time reduction10.730764068564868%. These figures are a custom local training
+comparison, not an official competition score or new long-run quality acceptance.
+
+The MXFP8 investigation adds no verified throughput improvement to that result.
+No percentages are combined across experiments or batch sizes. All MXFP8 adapters,
+harnesses and diagnostics remain external artifacts; production source was not altered.
+No recipe is promoted, and the work stops with an unresolved frozen norm investigation
+trigger and explicitly bounded numerical/performance findings.

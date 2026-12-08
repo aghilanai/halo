@@ -1,0 +1,398 @@
+{
+  "passed": true,
+  "checks": {
+    "source//runs/four-gpu/validation/native_padding_validation_support.py": true,
+    "source//workspace/halo/kernels/attention_padding.py": true,
+    "source//workspace/halo/models/attention/padding.py": true,
+    "source//workspace/halo/model_loading/parallel/loader.py": true,
+    "source//usr/local/lib/python3.12/dist-packages/transformers/modeling_flash_attention_utils.py": true,
+    "source//runs/ep1-tuning/expert_unpadding_production_observer.py": true,
+    "source//workspace/halo/models/moe/expert_padding.py": true,
+    "source//workspace/halo/trainers/parallelism/expert_padding.py": true,
+    "source//workspace/halo/trainers/sft.py": true,
+    "source//workspace/halo/distributed/expert_parallel/families/gpt_oss.py": true,
+    "source//workspace/halo/configs/sft.py": true,
+    "source//runs/ep1-tuning/bias_glu_production_training.py": true,
+    "source//workspace/halo/kernels/gptoss_bias_glu.py": true,
+    "source//workspace/halo/kernels/fused_glu.py": true,
+    "source//workspace/halo/kernels/moe_permute.py": true,
+    "source//runs/four-gpu/strategy-20261204/combined-aux-validation/check_combined_aux_v1.py": true,
+    "source//runs/ep1-tuning/check_gptoss_accumulation.py": true,
+    "source//runs/four-gpu/validation/four_gpu_rows.py": true,
+    "source//runs/four-gpu/validation/check_combined_four_gpu.py": true,
+    "source//runs/four-gpu/validation/native_padding_fixture.py": true,
+    "source//workspace/halo/models/moe/router_aux_gradient.py": true,
+    "source//workspace/halo/callbacks/balancing.py": true,
+    "scope": true,
+    "rank0/reported_gates": true,
+    "rank0/baseline/carrier": true,
+    "rank0/baseline/first_aux_exact": true,
+    "rank0/baseline_replay/carrier": true,
+    "rank0/baseline_replay/first_aux_exact": true,
+    "rank0/combined/carrier": true,
+    "rank0/combined/first_aux_exact": true,
+    "rank0/baseline_replay/initial_exact": true,
+    "rank0/baseline_replay/first_update/names": true,
+    "rank0/baseline_replay/first_update/finite": true,
+    "rank0/baseline_replay/final/names": true,
+    "rank0/baseline_replay/final/finite": true,
+    "rank0/baseline_replay/gradient_step1/names": true,
+    "rank0/baseline_replay/gradient_step1/finite": true,
+    "rank0/baseline_replay/gradient_step4/names": true,
+    "rank0/baseline_replay/gradient_step4/finite": true,
+    "rank0/combined/initial_exact": true,
+    "rank0/combined/first_update/names": true,
+    "rank0/combined/first_update/finite": true,
+    "rank0/combined/final/names": true,
+    "rank0/combined/final/finite": true,
+    "rank0/combined/gradient_step1/names": true,
+    "rank0/combined/gradient_step1/finite": true,
+    "rank0/combined/gradient_step4/names": true,
+    "rank0/combined/gradient_step4/finite": true,
+    "rank1/reported_gates": true,
+    "rank1/baseline/carrier": true,
+    "rank1/baseline/first_aux_exact": true,
+    "rank1/baseline_replay/carrier": true,
+    "rank1/baseline_replay/first_aux_exact": true,
+    "rank1/combined/carrier": true,
+    "rank1/combined/first_aux_exact": true,
+    "rank1/baseline_replay/initial_exact": true,
+    "rank1/baseline_replay/first_update/names": true,
+    "rank1/baseline_replay/first_update/finite": true,
+    "rank1/baseline_replay/final/names": true,
+    "rank1/baseline_replay/final/finite": true,
+    "rank1/baseline_replay/gradient_step1/names": true,
+    "rank1/baseline_replay/gradient_step1/finite": true,
+    "rank1/baseline_replay/gradient_step4/names": true,
+    "rank1/baseline_replay/gradient_step4/finite": true,
+    "rank1/combined/initial_exact": true,
+    "rank1/combined/first_update/names": true,
+    "rank1/combined/first_update/finite": true,
+    "rank1/combined/final/names": true,
+    "rank1/combined/final/finite": true,
+    "rank1/combined/gradient_step1/names": true,
+    "rank1/combined/gradient_step1/finite": true,
+    "rank1/combined/gradient_step4/names": true,
+    "rank1/combined/gradient_step4/finite": true,
+    "rank2/reported_gates": true,
+    "rank2/baseline/carrier": true,
+    "rank2/baseline/first_aux_exact": true,
+    "rank2/baseline_replay/carrier": true,
+    "rank2/baseline_replay/first_aux_exact": true,
+    "rank2/combined/carrier": true,
+    "rank2/combined/first_aux_exact": true,
+    "rank2/baseline_replay/initial_exact": true,
+    "rank2/baseline_replay/first_update/names": true,
+    "rank2/baseline_replay/first_update/finite": true,
+    "rank2/baseline_replay/final/names": true,
+    "rank2/baseline_replay/final/finite": true,
+    "rank2/baseline_replay/gradient_step1/names": true,
+    "rank2/baseline_replay/gradient_step1/finite": true,
+    "rank2/baseline_replay/gradient_step4/names": true,
+    "rank2/baseline_replay/gradient_step4/finite": true,
+    "rank2/combined/initial_exact": true,
+    "rank2/combined/first_update/names": true,
+    "rank2/combined/first_update/finite": true,
+    "rank2/combined/final/names": true,
+    "rank2/combined/final/finite": true,
+    "rank2/combined/gradient_step1/names": true,
+    "rank2/combined/gradient_step1/finite": true,
+    "rank2/combined/gradient_step4/names": true,
+    "rank2/combined/gradient_step4/finite": true,
+    "rank3/reported_gates": true,
+    "rank3/baseline/carrier": true,
+    "rank3/baseline/first_aux_exact": true,
+    "rank3/baseline_replay/carrier": true,
+    "rank3/baseline_replay/first_aux_exact": true,
+    "rank3/combined/carrier": true,
+    "rank3/combined/first_aux_exact": true,
+    "rank3/baseline_replay/initial_exact": true,
+    "rank3/baseline_replay/first_update/names": true,
+    "rank3/baseline_replay/first_update/finite": true,
+    "rank3/baseline_replay/final/names": true,
+    "rank3/baseline_replay/final/finite": true,
+    "rank3/baseline_replay/gradient_step1/names": true,
+    "rank3/baseline_replay/gradient_step1/finite": true,
+    "rank3/baseline_replay/gradient_step4/names": true,
+    "rank3/baseline_replay/gradient_step4/finite": true,
+    "rank3/combined/initial_exact": true,
+    "rank3/combined/first_update/names": true,
+    "rank3/combined/first_update/finite": true,
+    "rank3/combined/final/names": true,
+    "rank3/combined/final/finite": true,
+    "rank3/combined/gradient_step1/names": true,
+    "rank3/combined/gradient_step1/finite": true,
+    "rank3/combined/gradient_step4/names": true,
+    "rank3/combined/gradient_step4/finite": true,
+    "baseline_replay/first_update_all/recomputed": true,
+    "baseline_replay/first_update_other/recomputed": true,
+    "baseline_replay/first_update_expert/recomputed": true,
+    "baseline_replay/first_update_router/recomputed": true,
+    "baseline_replay/final_all/recomputed": true,
+    "baseline_replay/final_other/recomputed": true,
+    "baseline_replay/final_expert/recomputed": true,
+    "baseline_replay/final_router/recomputed": true,
+    "baseline_replay/gradient_step1_all/recomputed": true,
+    "baseline_replay/gradient_step1_other/recomputed": true,
+    "baseline_replay/gradient_step1_expert/recomputed": true,
+    "baseline_replay/gradient_step1_router/recomputed": true,
+    "baseline_replay/gradient_step4_all/recomputed": true,
+    "baseline_replay/gradient_step4_other/recomputed": true,
+    "baseline_replay/gradient_step4_expert/recomputed": true,
+    "baseline_replay/gradient_step4_router/recomputed": true,
+    "combined/first_update_all/recomputed": true,
+    "combined/first_update_other/recomputed": true,
+    "combined/first_update_expert/recomputed": true,
+    "combined/first_update_router/recomputed": true,
+    "combined/final_all/recomputed": true,
+    "combined/final_other/recomputed": true,
+    "combined/final_expert/recomputed": true,
+    "combined/final_router/recomputed": true,
+    "combined/gradient_step1_all/recomputed": true,
+    "combined/gradient_step1_other/recomputed": true,
+    "combined/gradient_step1_expert/recomputed": true,
+    "combined/gradient_step1_router/recomputed": true,
+    "combined/gradient_step4_all/recomputed": true,
+    "combined/gradient_step4_other/recomputed": true,
+    "combined/gradient_step4_expert/recomputed": true,
+    "combined/gradient_step4_router/recomputed": true,
+    "cuda_uninitialized": true
+  },
+  "metrics": {
+    "baseline_replay": {
+      "first_update_all": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.2217600672273319,
+        "candidate_norm": 0.2217600672273319
+      },
+      "first_update_other": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.21702086649317318,
+        "candidate_norm": 0.21702086649317318
+      },
+      "first_update_expert": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.0455608374639894,
+        "candidate_norm": 0.0455608374639894
+      },
+      "first_update_router": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.0019185965711983402,
+        "candidate_norm": 0.0019185965711983402
+      },
+      "final_all": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.5057153955646507,
+        "candidate_norm": 0.5057153955646507
+      },
+      "final_other": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.49531979091132255,
+        "candidate_norm": 0.49531979091132255
+      },
+      "final_expert": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.10192587345374955,
+        "candidate_norm": 0.10192587345374955
+      },
+      "final_router": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.0041811916202157415,
+        "candidate_norm": 0.0041811916202157415
+      },
+      "gradient_step1_all": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 10.66987304582292,
+        "candidate_norm": 10.66987304582292
+      },
+      "gradient_step1_other": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 10.541775137286574,
+        "candidate_norm": 10.541775137286574
+      },
+      "gradient_step1_expert": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 1.642511383872575,
+        "candidate_norm": 1.642511383872575
+      },
+      "gradient_step1_router": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.13901123233070323,
+        "candidate_norm": 0.13901123233070323
+      },
+      "gradient_step4_all": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 9.761193602748506,
+        "candidate_norm": 9.761193602748506
+      },
+      "gradient_step4_other": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 9.645346119073515,
+        "candidate_norm": 9.645346119073515
+      },
+      "gradient_step4_expert": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 1.494308321910439,
+        "candidate_norm": 1.494308321910439
+      },
+      "gradient_step4_router": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.12345619741844875,
+        "candidate_norm": 0.12345619741844875
+      }
+    },
+    "combined": {
+      "first_update_all": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.2217600672273319,
+        "candidate_norm": 0.2217600672273319
+      },
+      "first_update_other": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.21702086649317318,
+        "candidate_norm": 0.21702086649317318
+      },
+      "first_update_expert": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.0455608374639894,
+        "candidate_norm": 0.0455608374639894
+      },
+      "first_update_router": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.0019185965711983402,
+        "candidate_norm": 0.0019185965711983402
+      },
+      "final_all": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.5057153955646507,
+        "candidate_norm": 0.5057153955646507
+      },
+      "final_other": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.49531979091132255,
+        "candidate_norm": 0.49531979091132255
+      },
+      "final_expert": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.10192587345374955,
+        "candidate_norm": 0.10192587345374955
+      },
+      "final_router": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.0041811916202157415,
+        "candidate_norm": 0.0041811916202157415
+      },
+      "gradient_step1_all": {
+        "relative_l2": 1.1172512459972496e-08,
+        "cosine": 1.0,
+        "reference_norm": 10.66987304582292,
+        "candidate_norm": 10.669873045823064
+      },
+      "gradient_step1_other": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 10.541775137286574,
+        "candidate_norm": 10.541775137286574
+      },
+      "gradient_step1_expert": {
+        "relative_l2": 7.257745104312132e-08,
+        "cosine": 0.9999999999999973,
+        "reference_norm": 1.642511383872575,
+        "candidate_norm": 1.6425113838735093
+      },
+      "gradient_step1_router": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.13901123233070323,
+        "candidate_norm": 0.13901123233070323
+      },
+      "gradient_step4_all": {
+        "relative_l2": 3.93843645547336e-07,
+        "cosine": 0.9999999999999224,
+        "reference_norm": 9.761193602748506,
+        "candidate_norm": 9.761193603040677
+      },
+      "gradient_step4_other": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 9.645346119073515,
+        "candidate_norm": 9.645346119073515
+      },
+      "gradient_step4_expert": {
+        "relative_l2": 2.5726846441468308e-06,
+        "cosine": 0.9999999999966906,
+        "reference_norm": 1.494308321910439,
+        "candidate_norm": 1.4943083238189796
+      },
+      "gradient_step4_router": {
+        "relative_l2": 0.0,
+        "cosine": 1.0,
+        "reference_norm": 0.12345619741844875,
+        "candidate_norm": 0.12345619741844875
+      }
+    }
+  },
+  "differing_tensor_counts": {
+    "baseline_replay": {
+      "rank0/first_update": 0,
+      "rank0/final": 0,
+      "rank0/gradient_step1": 0,
+      "rank0/gradient_step4": 0,
+      "rank1/first_update": 0,
+      "rank1/final": 0,
+      "rank1/gradient_step1": 0,
+      "rank1/gradient_step4": 0,
+      "rank2/first_update": 0,
+      "rank2/final": 0,
+      "rank2/gradient_step1": 0,
+      "rank2/gradient_step4": 0,
+      "rank3/first_update": 0,
+      "rank3/final": 0,
+      "rank3/gradient_step1": 0,
+      "rank3/gradient_step4": 0
+    },
+    "combined": {
+      "rank0/first_update": 0,
+      "rank0/final": 0,
+      "rank0/gradient_step1": 0,
+      "rank0/gradient_step4": 0,
+      "rank1/first_update": 0,
+      "rank1/final": 0,
+      "rank1/gradient_step1": 0,
+      "rank1/gradient_step4": 1,
+      "rank2/first_update": 0,
+      "rank2/final": 0,
+      "rank2/gradient_step1": 1,
+      "rank2/gradient_step4": 1,
+      "rank3/first_update": 0,
+      "rank3/final": 0,
+      "rank3/gradient_step1": 0,
+      "rank3/gradient_step4": 0
+    }
+  },
+  "scope": "Independent CPU reconstruction from saved per-rank raw tensors; existing frozen acceptance gates retained. No exactness claim where nonzero differences exist."
+}

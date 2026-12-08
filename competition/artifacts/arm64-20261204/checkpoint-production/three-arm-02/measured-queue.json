@@ -1,0 +1,52 @@
+{
+  "plan_sha256": "f7b1c7677f8734ce8e8d8f38179b407c97f14491ec72f2b9dd11d06356bd8347",
+  "cases": [
+    "round-1-original",
+    "round-1-full",
+    "round-1-off",
+    "round-2-off",
+    "round-2-full",
+    "round-2-original",
+    "round-3-full",
+    "round-3-original",
+    "round-3-off"
+  ],
+  "completed": [
+    {
+      "case": "round-1-original",
+      "returncode": 0
+    },
+    {
+      "case": "round-1-full",
+      "returncode": 0
+    },
+    {
+      "case": "round-1-off",
+      "returncode": 0
+    },
+    {
+      "case": "round-2-off",
+      "returncode": 0
+    },
+    {
+      "case": "round-2-full",
+      "returncode": 0
+    },
+    {
+      "case": "round-2-original",
+      "returncode": 0
+    },
+    {
+      "case": "round-3-full",
+      "returncode": 0
+    },
+    {
+      "case": "round-3-original",
+      "returncode": 0
+    },
+    {
+      "case": "round-3-off",
+      "returncode": 0
+    }
+  ]
+}

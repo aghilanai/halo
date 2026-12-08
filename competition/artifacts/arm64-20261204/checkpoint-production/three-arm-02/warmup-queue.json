@@ -1,0 +1,22 @@
+{
+  "plan_sha256": "f7b1c7677f8734ce8e8d8f38179b407c97f14491ec72f2b9dd11d06356bd8347",
+  "cases": [
+    "warmup-original",
+    "warmup-full",
+    "warmup-off"
+  ],
+  "completed": [
+    {
+      "case": "warmup-original",
+      "returncode": 0
+    },
+    {
+      "case": "warmup-full",
+      "returncode": 0
+    },
+    {
+      "case": "warmup-off",
+      "returncode": 0
+    }
+  ]
+}

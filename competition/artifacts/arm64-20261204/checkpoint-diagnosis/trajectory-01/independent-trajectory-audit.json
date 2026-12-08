@@ -1,0 +1,510 @@
+{
+  "passed": true,
+  "checks": {
+    "sources": true,
+    "frozen_gates": true,
+    "geometry": true,
+    "r0/all_original_checks": true,
+    "r0/baseline_full/actual_optimization": true,
+    "r0/baseline_full/policy": true,
+    "r0/baseline_full/same_rows": true,
+    "r0/baseline_full/four_scalar_steps": true,
+    "r0/baseline_full/scalars_exact": true,
+    "r0/baseline_full/aux_carrier": true,
+    "r0/baseline_full/native_attention": true,
+    "r0/baseline_full/other_two_native_opts": true,
+    "r0/baseline_full/route_phase_coverage": true,
+    "r0/baseline_full/recompute_exact": true,
+    "r0/baseline_full/initial_exact": true,
+    "r0/baseline_full/first_update_exact": true,
+    "r0/baseline_full/first_update_really_updated": true,
+    "r0/baseline_full/final_exact": true,
+    "r0/baseline_full/final_really_updated": true,
+    "r0/baseline_full/gradient_steps": true,
+    "r0/baseline_full/gradient1_exact": true,
+    "r0/baseline_full/gradient1_finite": true,
+    "r0/baseline_full/gradient4_exact": true,
+    "r0/baseline_full/gradient4_finite": true,
+    "r0/baseline_replay/actual_optimization": true,
+    "r0/baseline_replay/policy": true,
+    "r0/baseline_replay/same_rows": true,
+    "r0/baseline_replay/four_scalar_steps": true,
+    "r0/baseline_replay/scalars_exact": true,
+    "r0/baseline_replay/aux_carrier": true,
+    "r0/baseline_replay/native_attention": true,
+    "r0/baseline_replay/other_two_native_opts": true,
+    "r0/baseline_replay/route_phase_coverage": true,
+    "r0/baseline_replay/recompute_exact": true,
+    "r0/baseline_replay/initial_exact": true,
+    "r0/baseline_replay/first_update_exact": true,
+    "r0/baseline_replay/first_update_really_updated": true,
+    "r0/baseline_replay/final_exact": true,
+    "r0/baseline_replay/final_really_updated": true,
+    "r0/baseline_replay/gradient_steps": true,
+    "r0/baseline_replay/gradient1_exact": true,
+    "r0/baseline_replay/gradient1_finite": true,
+    "r0/baseline_replay/gradient4_exact": true,
+    "r0/baseline_replay/gradient4_finite": true,
+    "r0/candidate_off/actual_optimization": true,
+    "r0/candidate_off/policy": true,
+    "r0/candidate_off/same_rows": true,
+    "r0/candidate_off/four_scalar_steps": true,
+    "r0/candidate_off/scalars_exact": true,
+    "r0/candidate_off/aux_carrier": true,
+    "r0/candidate_off/native_attention": true,
+    "r0/candidate_off/other_two_native_opts": true,
+    "r0/candidate_off/route_phase_coverage": true,
+    "r0/candidate_off/recompute_exact": true,
+    "r0/candidate_off/initial_exact": true,
+    "r0/candidate_off/first_update_exact": true,
+    "r0/candidate_off/first_update_really_updated": true,
+    "r0/candidate_off/final_exact": true,
+    "r0/candidate_off/final_really_updated": true,
+    "r0/candidate_off/gradient_steps": true,
+    "r0/candidate_off/gradient1_exact": true,
+    "r0/candidate_off/gradient1_finite": true,
+    "r0/candidate_off/gradient4_exact": true,
+    "r0/candidate_off/gradient4_finite": true,
+    "r0/first_valid_routes_outputs_exact": true,
+    "r0/replay_aux_hashes_exact": true,
+    "r1/all_original_checks": true,
+    "r1/baseline_full/actual_optimization": true,
+    "r1/baseline_full/policy": true,
+    "r1/baseline_full/same_rows": true,
+    "r1/baseline_full/four_scalar_steps": true,
+    "r1/baseline_full/scalars_exact": true,
+    "r1/baseline_full/aux_carrier": true,
+    "r1/baseline_full/native_attention": true,
+    "r1/baseline_full/other_two_native_opts": true,
+    "r1/baseline_full/route_phase_coverage": true,
+    "r1/baseline_full/recompute_exact": true,
+    "r1/baseline_full/initial_exact": true,
+    "r1/baseline_full/first_update_exact": true,
+    "r1/baseline_full/first_update_really_updated": true,
+    "r1/baseline_full/final_exact": true,
+    "r1/baseline_full/final_really_updated": true,
+    "r1/baseline_full/gradient_steps": true,
+    "r1/baseline_full/gradient1_exact": true,
+    "r1/baseline_full/gradient1_finite": true,
+    "r1/baseline_full/gradient4_exact": true,
+    "r1/baseline_full/gradient4_finite": true,
+    "r1/baseline_replay/actual_optimization": true,
+    "r1/baseline_replay/policy": true,
+    "r1/baseline_replay/same_rows": true,
+    "r1/baseline_replay/four_scalar_steps": true,
+    "r1/baseline_replay/scalars_exact": true,
+    "r1/baseline_replay/aux_carrier": true,
+    "r1/baseline_replay/native_attention": true,
+    "r1/baseline_replay/other_two_native_opts": true,
+    "r1/baseline_replay/route_phase_coverage": true,
+    "r1/baseline_replay/recompute_exact": true,
+    "r1/baseline_replay/initial_exact": true,
+    "r1/baseline_replay/first_update_exact": true,
+    "r1/baseline_replay/first_update_really_updated": true,
+    "r1/baseline_replay/final_exact": true,
+    "r1/baseline_replay/final_really_updated": true,
+    "r1/baseline_replay/gradient_steps": true,
+    "r1/baseline_replay/gradient1_exact": true,
+    "r1/baseline_replay/gradient1_finite": true,
+    "r1/baseline_replay/gradient4_exact": true,
+    "r1/baseline_replay/gradient4_finite": true,
+    "r1/candidate_off/actual_optimization": true,
+    "r1/candidate_off/policy": true,
+    "r1/candidate_off/same_rows": true,
+    "r1/candidate_off/four_scalar_steps": true,
+    "r1/candidate_off/scalars_exact": true,
+    "r1/candidate_off/aux_carrier": true,
+    "r1/candidate_off/native_attention": true,
+    "r1/candidate_off/other_two_native_opts": true,
+    "r1/candidate_off/route_phase_coverage": true,
+    "r1/candidate_off/recompute_exact": true,
+    "r1/candidate_off/initial_exact": true,
+    "r1/candidate_off/first_update_exact": true,
+    "r1/candidate_off/first_update_really_updated": true,
+    "r1/candidate_off/final_exact": true,
+    "r1/candidate_off/final_really_updated": true,
+    "r1/candidate_off/gradient_steps": true,
+    "r1/candidate_off/gradient1_exact": true,
+    "r1/candidate_off/gradient1_finite": true,
+    "r1/candidate_off/gradient4_exact": true,
+    "r1/candidate_off/gradient4_finite": true,
+    "r1/first_valid_routes_outputs_exact": true,
+    "r1/replay_aux_hashes_exact": true,
+    "r2/all_original_checks": true,
+    "r2/baseline_full/actual_optimization": true,
+    "r2/baseline_full/policy": true,
+    "r2/baseline_full/same_rows": true,
+    "r2/baseline_full/four_scalar_steps": true,
+    "r2/baseline_full/scalars_exact": true,
+    "r2/baseline_full/aux_carrier": true,
+    "r2/baseline_full/native_attention": true,
+    "r2/baseline_full/other_two_native_opts": true,
+    "r2/baseline_full/route_phase_coverage": true,
+    "r2/baseline_full/recompute_exact": true,
+    "r2/baseline_full/initial_exact": true,
+    "r2/baseline_full/first_update_exact": true,
+    "r2/baseline_full/first_update_really_updated": true,
+    "r2/baseline_full/final_exact": true,
+    "r2/baseline_full/final_really_updated": true,
+    "r2/baseline_full/gradient_steps": true,
+    "r2/baseline_full/gradient1_exact": true,
+    "r2/baseline_full/gradient1_finite": true,
+    "r2/baseline_full/gradient4_exact": true,
+    "r2/baseline_full/gradient4_finite": true,
+    "r2/baseline_replay/actual_optimization": true,
+    "r2/baseline_replay/policy": true,
+    "r2/baseline_replay/same_rows": true,
+    "r2/baseline_replay/four_scalar_steps": true,
+    "r2/baseline_replay/scalars_exact": true,
+    "r2/baseline_replay/aux_carrier": true,
+    "r2/baseline_replay/native_attention": true,
+    "r2/baseline_replay/other_two_native_opts": true,
+    "r2/baseline_replay/route_phase_coverage": true,
+    "r2/baseline_replay/recompute_exact": true,
+    "r2/baseline_replay/initial_exact": true,
+    "r2/baseline_replay/first_update_exact": true,
+    "r2/baseline_replay/first_update_really_updated": true,
+    "r2/baseline_replay/final_exact": true,
+    "r2/baseline_replay/final_really_updated": true,
+    "r2/baseline_replay/gradient_steps": true,
+    "r2/baseline_replay/gradient1_exact": true,
+    "r2/baseline_replay/gradient1_finite": true,
+    "r2/baseline_replay/gradient4_exact": true,
+    "r2/baseline_replay/gradient4_finite": true,
+    "r2/candidate_off/actual_optimization": true,
+    "r2/candidate_off/policy": true,
+    "r2/candidate_off/same_rows": true,
+    "r2/candidate_off/four_scalar_steps": true,
+    "r2/candidate_off/scalars_exact": true,
+    "r2/candidate_off/aux_carrier": true,
+    "r2/candidate_off/native_attention": true,
+    "r2/candidate_off/other_two_native_opts": true,
+    "r2/candidate_off/route_phase_coverage": true,
+    "r2/candidate_off/recompute_exact": true,
+    "r2/candidate_off/initial_exact": true,
+    "r2/candidate_off/first_update_exact": true,
+    "r2/candidate_off/first_update_really_updated": true,
+    "r2/candidate_off/final_exact": true,
+    "r2/candidate_off/final_really_updated": true,
+    "r2/candidate_off/gradient_steps": true,
+    "r2/candidate_off/gradient1_exact": true,
+    "r2/candidate_off/gradient1_finite": true,
+    "r2/candidate_off/gradient4_exact": true,
+    "r2/candidate_off/gradient4_finite": true,
+    "r2/first_valid_routes_outputs_exact": true,
+    "r2/replay_aux_hashes_exact": true,
+    "r3/all_original_checks": true,
+    "r3/baseline_full/actual_optimization": true,
+    "r3/baseline_full/policy": true,
+    "r3/baseline_full/same_rows": true,
+    "r3/baseline_full/four_scalar_steps": true,
+    "r3/baseline_full/scalars_exact": true,
+    "r3/baseline_full/aux_carrier": true,
+    "r3/baseline_full/native_attention": true,
+    "r3/baseline_full/other_two_native_opts": true,
+    "r3/baseline_full/route_phase_coverage": true,
+    "r3/baseline_full/recompute_exact": true,
+    "r3/baseline_full/initial_exact": true,
+    "r3/baseline_full/first_update_exact": true,
+    "r3/baseline_full/first_update_really_updated": true,
+    "r3/baseline_full/final_exact": true,
+    "r3/baseline_full/final_really_updated": true,
+    "r3/baseline_full/gradient_steps": true,
+    "r3/baseline_full/gradient1_exact": true,
+    "r3/baseline_full/gradient1_finite": true,
+    "r3/baseline_full/gradient4_exact": true,
+    "r3/baseline_full/gradient4_finite": true,
+    "r3/baseline_replay/actual_optimization": true,
+    "r3/baseline_replay/policy": true,
+    "r3/baseline_replay/same_rows": true,
+    "r3/baseline_replay/four_scalar_steps": true,
+    "r3/baseline_replay/scalars_exact": true,
+    "r3/baseline_replay/aux_carrier": true,
+    "r3/baseline_replay/native_attention": true,
+    "r3/baseline_replay/other_two_native_opts": true,
+    "r3/baseline_replay/route_phase_coverage": true,
+    "r3/baseline_replay/recompute_exact": true,
+    "r3/baseline_replay/initial_exact": true,
+    "r3/baseline_replay/first_update_exact": true,
+    "r3/baseline_replay/first_update_really_updated": true,
+    "r3/baseline_replay/final_exact": true,
+    "r3/baseline_replay/final_really_updated": true,
+    "r3/baseline_replay/gradient_steps": true,
+    "r3/baseline_replay/gradient1_exact": true,
+    "r3/baseline_replay/gradient1_finite": true,
+    "r3/baseline_replay/gradient4_exact": true,
+    "r3/baseline_replay/gradient4_finite": true,
+    "r3/candidate_off/actual_optimization": true,
+    "r3/candidate_off/policy": true,
+    "r3/candidate_off/same_rows": true,
+    "r3/candidate_off/four_scalar_steps": true,
+    "r3/candidate_off/scalars_exact": true,
+    "r3/candidate_off/aux_carrier": true,
+    "r3/candidate_off/native_attention": true,
+    "r3/candidate_off/other_two_native_opts": true,
+    "r3/candidate_off/route_phase_coverage": true,
+    "r3/candidate_off/recompute_exact": true,
+    "r3/candidate_off/initial_exact": true,
+    "r3/candidate_off/first_update_exact": true,
+    "r3/candidate_off/first_update_really_updated": true,
+    "r3/candidate_off/final_exact": true,
+    "r3/candidate_off/final_really_updated": true,
+    "r3/candidate_off/gradient_steps": true,
+    "r3/candidate_off/gradient1_exact": true,
+    "r3/candidate_off/gradient1_finite": true,
+    "r3/candidate_off/gradient4_exact": true,
+    "r3/candidate_off/gradient4_finite": true,
+    "r3/first_valid_routes_outputs_exact": true,
+    "r3/replay_aux_hashes_exact": true
+  },
+  "totals": {
+    "raw_parameter_comparisons": 3600,
+    "auxiliary_kept": 128,
+    "auxiliary_injected": 128,
+    "padding_exact_calls": 320
+  },
+  "scalars": {
+    "r0/baseline_full/": {
+      "loss": [
+        12.353439331054688,
+        12.224422454833984,
+        12.098894119262695,
+        11.980218887329102
+      ],
+      "norm": [
+        11.701045036315918,
+        11.602758407592773,
+        11.253539085388184,
+        10.735848426818848
+      ],
+      "aux": [
+        2.0990896224975586,
+        2.10113787651062,
+        2.1000728607177734,
+        2.0998458862304688
+      ]
+    },
+    "r0/baseline_replay/": {
+      "loss": [
+        12.353439331054688,
+        12.224422454833984,
+        12.098894119262695,
+        11.980218887329102
+      ],
+      "norm": [
+        11.701045036315918,
+        11.602758407592773,
+        11.253539085388184,
+        10.735848426818848
+      ],
+      "aux": [
+        2.0990896224975586,
+        2.10113787651062,
+        2.1000728607177734,
+        2.0998458862304688
+      ]
+    },
+    "r0/candidate_off/": {
+      "loss": [
+        12.353439331054688,
+        12.224422454833984,
+        12.098894119262695,
+        11.980218887329102
+      ],
+      "norm": [
+        11.701045036315918,
+        11.602758407592773,
+        11.253539085388184,
+        10.735848426818848
+      ],
+      "aux": [
+        2.0990896224975586,
+        2.10113787651062,
+        2.1000728607177734,
+        2.0998458862304688
+      ]
+    },
+    "r1/baseline_full/": {
+      "loss": [
+        12.353439331054688,
+        12.224422454833984,
+        12.098894119262695,
+        11.980218887329102
+      ],
+      "norm": [
+        11.701045036315918,
+        11.602758407592773,
+        11.253539085388184,
+        10.735848426818848
+      ],
+      "aux": [
+        2.151479721069336,
+        2.151715040206909,
+        2.1479527950286865,
+        2.146888256072998
+      ]
+    },
+    "r1/baseline_replay/": {
+      "loss": [
+        12.353439331054688,
+        12.224422454833984,
+        12.098894119262695,
+        11.980218887329102
+      ],
+      "norm": [
+        11.701045036315918,
+        11.602758407592773,
+        11.253539085388184,
+        10.735848426818848
+      ],
+      "aux": [
+        2.151479721069336,
+        2.151715040206909,
+        2.1479527950286865,
+        2.146888256072998
+      ]
+    },
+    "r1/candidate_off/": {
+      "loss": [
+        12.353439331054688,
+        12.224422454833984,
+        12.098894119262695,
+        11.980218887329102
+      ],
+      "norm": [
+        11.701045036315918,
+        11.602758407592773,
+        11.253539085388184,
+        10.735848426818848
+      ],
+      "aux": [
+        2.151479721069336,
+        2.151715040206909,
+        2.1479527950286865,
+        2.146888256072998
+      ]
+    },
+    "r2/baseline_full/": {
+      "loss": [
+        12.353439331054688,
+        12.224422454833984,
+        12.098894119262695,
+        11.980218887329102
+      ],
+      "norm": [
+        11.701045036315918,
+        11.602758407592773,
+        11.253539085388184,
+        10.735848426818848
+      ],
+      "aux": [
+        2.1134095191955566,
+        2.1156506538391113,
+        2.11602783203125,
+        2.1148149967193604
+      ]
+    },
+    "r2/baseline_replay/": {
+      "loss": [
+        12.353439331054688,
+        12.224422454833984,
+        12.098894119262695,
+        11.980218887329102
+      ],
+      "norm": [
+        11.701045036315918,
+        11.602758407592773,
+        11.253539085388184,
+        10.735848426818848
+      ],
+      "aux": [
+        2.1134095191955566,
+        2.1156506538391113,
+        2.11602783203125,
+        2.1148149967193604
+      ]
+    },
+    "r2/candidate_off/": {
+      "loss": [
+        12.353439331054688,
+        12.224422454833984,
+        12.098894119262695,
+        11.980218887329102
+      ],
+      "norm": [
+        11.701045036315918,
+        11.602758407592773,
+        11.253539085388184,
+        10.735848426818848
+      ],
+      "aux": [
+        2.1134095191955566,
+        2.1156506538391113,
+        2.11602783203125,
+        2.1148149967193604
+      ]
+    },
+    "r3/baseline_full/": {
+      "loss": [
+        12.353439331054688,
+        12.224422454833984,
+        12.098894119262695,
+        11.980218887329102
+      ],
+      "norm": [
+        11.701045036315918,
+        11.602758407592773,
+        11.253539085388184,
+        10.735848426818848
+      ],
+      "aux": [
+        2.162728786468506,
+        2.161928415298462,
+        2.159707546234131,
+        2.1564507484436035
+      ]
+    },
+    "r3/baseline_replay/": {
+      "loss": [
+        12.353439331054688,
+        12.224422454833984,
+        12.098894119262695,
+        11.980218887329102
+      ],
+      "norm": [
+        11.701045036315918,
+        11.602758407592773,
+        11.253539085388184,
+        10.735848426818848
+      ],
+      "aux": [
+        2.162728786468506,
+        2.161928415298462,
+        2.159707546234131,
+        2.1564507484436035
+      ]
+    },
+    "r3/candidate_off/": {
+      "loss": [
+        12.353439331054688,
+        12.224422454833984,
+        12.098894119262695,
+        11.980218887329102
+      ],
+      "norm": [
+        11.701045036315918,
+        11.602758407592773,
+        11.253539085388184,
+        10.735848426818848
+      ],
+      "aux": [
+        2.162728786468506,
+        2.161928415298462,
+        2.159707546234131,
+        2.1564507484436035
+      ]
+    }
+  },
+  "verdict": "All captured raw gradients/updates/final weights and recorded scalars exact across fullGC/replay/noGC; actual production auxiliary lifecycle verified",
+  "limits": "Four-step synthetic fixture; no throughput or convergence claim. Exact equality is stronger than each unchanged frozen numerical gate."
+}

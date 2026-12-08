@@ -1,0 +1,76 @@
+{
+  "input": "/root/halo-runs/four-gpu/strategy-20261204/no-gc-profile-9631/analysis/matched-profile-analysis.json",
+  "input_sha256": "24b8b35860645d56a9f8499d9f17cd181e6e6456d95fa354092f0397dba2259d",
+  "interval_mean_ms": {
+    "fullGC": {
+      "noncomm_only": 381.0663120117176,
+      "overlap": 82.4070449218751,
+      "comm_only": 66.16083382161462,
+      "no_observed_activity": 41.30223282877637,
+      "observed_span_ms": 570.9364235839844
+    },
+    "noGC": {
+      "noncomm_only": 305.018293945309,
+      "overlap": 76.23728287760424,
+      "comm_only": 65.92161596679755,
+      "no_observed_activity": 30.97122745768301,
+      "observed_span_ms": 478.14842024739585
+    }
+  },
+  "operation_mean_ms": {
+    "fullGC": {
+      "Other copies / casts": 12.288285916666638,
+      "Other kernels": 16.288579749999965,
+      "FSDP packing / copies": 41.44418816666667,
+      "Routing / indexing (mixed owners)": 41.78631908333337,
+      "Norms / rotary": 15.728381083333334,
+      "Q/K/V/O/router forward + recompute": 25.484413916666668,
+      "FA4 forward + backward": 24.800390083333337,
+      "Attention repadding (current)": 3.1222870833333323,
+      "BF16 residual / bias additions": 17.388146916666667,
+      "Expert GEMMs": 161.10747350000008,
+      "Bias/GLU forward + backward": 15.591334666666667,
+      "Vocabulary-head GEMMs": 27.18083958333333,
+      "Cross-entropy + gradient scaling": 7.533072333333333,
+      "Argmax / possible entropy kernels": 5.112206166666667,
+      "Optimizer / gradient norms": 16.457885666666666,
+      "Expert-bias reduction GEMMs": 6.226415916666667,
+      "Attention/router backward GEMMs": 26.45958899999999
+    },
+    "noGC": {
+      "Other copies / casts": 12.10557941666664,
+      "Other kernels": 14.030840333333318,
+      "FSDP packing / copies": 42.786349916666666,
+      "Routing / indexing (mixed owners)": 31.815626166666654,
+      "Norms / rotary": 12.283042333333338,
+      "Q/K/V/O/router forward + recompute": 11.925601333333331,
+      "FA4 forward + backward": 19.773073500000006,
+      "Attention repadding (current)": 1.5413031666666668,
+      "BF16 residual / bias additions": 13.062594500000005,
+      "Expert GEMMs": 127.88329941666674,
+      "Bias/GLU forward + backward": 11.72748725,
+      "Vocabulary-head GEMMs": 26.92910475,
+      "Cross-entropy + gradient scaling": 7.516005083333333,
+      "Argmax / possible entropy kernels": 4.957734833333333,
+      "Optimizer / gradient norms": 16.227151083333332,
+      "Expert-bias reduction GEMMs": 6.586155999999999,
+      "Attention/router backward GEMMs": 26.94592291666667
+    }
+  },
+  "roofline_new_hardware_counters": false,
+  "timing_eligible": false,
+  "dense_attribution_status": {
+    "fullGC": {
+      "0": "source/order/count validated",
+      "1": "source/order/count validated",
+      "2": "source/order/count validated",
+      "3": "source/order/count validated"
+    },
+    "noGC": {
+      "0": "source/order/count validated",
+      "1": "source/order/count validated",
+      "2": "source/order/count validated",
+      "3": "source/order/count validated"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "passed": true,
+  "mean_step_s": 0.48861362428870053,
+  "cluster_tokens_per_second": 93855.44675869268,
+  "peak_allocated_gib": 142.81295251846313
+}
