@@ -1,5 +1,5 @@
 {
-  "updated_utc": "2026-12-08T15:47:47.776495+00:00",
+  "updated_utc": "2026-12-08T15:55:48.567887+00:00",
   "scope": "Submission-preparation audit and research evidence; no eligible GPU benchmark or official score. Snapshot status may precede completion of bounded jobs.",
   "files": [
     {
@@ -35,8 +35,8 @@
     {
       "path": "modal/CPU-RESUME-STATUS.json",
       "source": "/root/halo-runs/modal-submission-20261208/CPU-RESUME-STATUS.json",
-      "bytes": 6181,
-      "sha256": "6f8c4347f28ae1f2b8a2d3234a91d38ab8d6a196e3ffcdb3db2117e1c8efd1ef"
+      "bytes": 8667,
+      "sha256": "facc211ce9d27bc69ee4939801076a2cf36384e7e8cc2db2cef1c2fd35c1c9d1"
     },
     {
       "path": "modal/official-plan-v2.json",
@@ -229,6 +229,378 @@
       "source": "preparation status authored in this checkout",
       "bytes": 1590,
       "sha256": "cbd05a4e75213fed58b6a74f03ea8e982894eaafa951c739ee9413ea7ab4352f"
+    },
+    {
+      "path": "qwen-paired04/RESEARCH-RESULT.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/RESEARCH-RESULT.json",
+      "bytes": 6267,
+      "sha256": "f107525f547902ed16470b01da0d672c8243bb35e70eafe266a1e98e9ba4cc8b"
+    },
+    {
+      "path": "qwen-paired04/driver.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/driver.json",
+      "bytes": 23246,
+      "sha256": "6f1c409200a199633c4a70847471ce0bde3b5163b7ab62fba55836084eb486db"
+    },
+    {
+      "path": "qwen-paired04/independent-integrity-audit-v2.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/independent-integrity-audit-v2.json",
+      "bytes": 9506,
+      "sha256": "6e3953c59d128f7c45316ad947049b23adaf1c2fc92662c607fa129826c1df86"
+    },
+    {
+      "path": "qwen-paired04/independent-integrity-audit.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/independent-integrity-audit.json",
+      "bytes": 9512,
+      "sha256": "557bf3a6e9ef462cca65d5a8a7865c2af1e13fa2308bf812e49869f0cad6e695"
+    },
+    {
+      "path": "qwen-paired04/pair1-baseline/config.yaml",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair1-baseline/config.yaml",
+      "bytes": 1305,
+      "sha256": "d985e3554d486419df3c2f1c041f8d52dedf8e6344914930d9d2c7bc874f274f"
+    },
+    {
+      "path": "qwen-paired04/pair1-baseline/graph-observation.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair1-baseline/graph-observation.json",
+      "bytes": 59103,
+      "sha256": "8b0b516222f515aff9f182fe8d2264517829b0f65f9d383d059b382e31c19ec8"
+    },
+    {
+      "path": "qwen-paired04/pair1-baseline/launch.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair1-baseline/launch.json",
+      "bytes": 1608,
+      "sha256": "c74cff848354a2287e4d85eada9d4f7b6d04a106832d98288591017e04eda8bb"
+    },
+    {
+      "path": "qwen-paired04/pair1-baseline/layer_training.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair1-baseline/layer_training.py",
+      "bytes": 3749,
+      "sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+    },
+    {
+      "path": "qwen-paired04/pair1-baseline/recording.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair1-baseline/recording.json",
+      "bytes": 13619,
+      "sha256": "8d091c5fd2b17cde2a106379fdacd2c47aabc4e661b0cb077a6e60b727a5cf44"
+    },
+    {
+      "path": "qwen-paired04/pair1-baseline/run.log",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair1-baseline/run.log",
+      "bytes": 237706,
+      "sha256": "b9e3834217e44101f5297574dab4a470cccb7b12badbbe270385e470f9ac51ca"
+    },
+    {
+      "path": "qwen-paired04/pair1-candidate/config.yaml",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair1-candidate/config.yaml",
+      "bytes": 1306,
+      "sha256": "cc0f48b2e39eead8f60c95b83c0663aef083f201faf70509751fc976f544d9e5"
+    },
+    {
+      "path": "qwen-paired04/pair1-candidate/graph-observation.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair1-candidate/graph-observation.json",
+      "bytes": 60563,
+      "sha256": "ba06ad89621647dc3f335cfc03b08764d05c661a2c50bad36d51a43c1c4fde7d"
+    },
+    {
+      "path": "qwen-paired04/pair1-candidate/launch.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair1-candidate/launch.json",
+      "bytes": 1612,
+      "sha256": "29040818a856a4c3b65ddde095dee3b6376b6f25db33b8830f0611f441e645e8"
+    },
+    {
+      "path": "qwen-paired04/pair1-candidate/layer_training.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair1-candidate/layer_training.py",
+      "bytes": 3749,
+      "sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+    },
+    {
+      "path": "qwen-paired04/pair1-candidate/recording.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair1-candidate/recording.json",
+      "bytes": 13594,
+      "sha256": "2856ed313262d9abf0ff8ba5b387242b06d2c4903141ae757eb1a847058d5eb9"
+    },
+    {
+      "path": "qwen-paired04/pair1-candidate/run.log",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair1-candidate/run.log",
+      "bytes": 239392,
+      "sha256": "da6d289c0dd175537009b1f6e264dd7fbe08018ba14432b8eabb8dd37027eb04"
+    },
+    {
+      "path": "qwen-paired04/pair2-baseline/config.yaml",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair2-baseline/config.yaml",
+      "bytes": 1305,
+      "sha256": "32a40ee0a2426d59c979225ee0781d1657ba1551396bac74322475f7ea0d5b97"
+    },
+    {
+      "path": "qwen-paired04/pair2-baseline/graph-observation.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair2-baseline/graph-observation.json",
+      "bytes": 59103,
+      "sha256": "5f9538161481e3851ee5c42064699c9acf6cd9f49355b59e91cb3710192d0050"
+    },
+    {
+      "path": "qwen-paired04/pair2-baseline/launch.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair2-baseline/launch.json",
+      "bytes": 1608,
+      "sha256": "340401adf6a3a1ce7f2c6acb120d06b6f9e10b2b110517e1d6a5bcf6af8b4ae8"
+    },
+    {
+      "path": "qwen-paired04/pair2-baseline/layer_training.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair2-baseline/layer_training.py",
+      "bytes": 3749,
+      "sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+    },
+    {
+      "path": "qwen-paired04/pair2-baseline/recording.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair2-baseline/recording.json",
+      "bytes": 13604,
+      "sha256": "a0882c805b55b9e2f9765b41a61ce9b3c7e8978448901b5034fd088d0cb2d823"
+    },
+    {
+      "path": "qwen-paired04/pair2-baseline/run.log",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair2-baseline/run.log",
+      "bytes": 237681,
+      "sha256": "40f06cd091443f65eb0184f8e728efbcf0cab0a65ec8305d8f5db48c87a9253f"
+    },
+    {
+      "path": "qwen-paired04/pair2-candidate/config.yaml",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair2-candidate/config.yaml",
+      "bytes": 1306,
+      "sha256": "98aa0eb1f82b75700217c69feda0f57c24e308f401371b51cdcfd089977470c8"
+    },
+    {
+      "path": "qwen-paired04/pair2-candidate/graph-observation.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair2-candidate/graph-observation.json",
+      "bytes": 60565,
+      "sha256": "df2a9a174979631b5bb4b56c8612e925edc170b619d67e56a2f89d04449a0257"
+    },
+    {
+      "path": "qwen-paired04/pair2-candidate/launch.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair2-candidate/launch.json",
+      "bytes": 1612,
+      "sha256": "13d176bac88b820d0c4d2acc5a655cc31e32bdb4e907284b4c7e60188812a179"
+    },
+    {
+      "path": "qwen-paired04/pair2-candidate/layer_training.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair2-candidate/layer_training.py",
+      "bytes": 3749,
+      "sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+    },
+    {
+      "path": "qwen-paired04/pair2-candidate/recording.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair2-candidate/recording.json",
+      "bytes": 13605,
+      "sha256": "1e7bedd0f630a393b9305232e6884b1b2ba51f00b5827ae32acbd4327afaa0a5"
+    },
+    {
+      "path": "qwen-paired04/pair2-candidate/run.log",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair2-candidate/run.log",
+      "bytes": 239354,
+      "sha256": "5587fe6f7cb3ee38da93965ee18ed495af5f8728b02da0f7efdba40afc84aa83"
+    },
+    {
+      "path": "qwen-paired04/pair3-baseline/config.yaml",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair3-baseline/config.yaml",
+      "bytes": 1305,
+      "sha256": "27adf3f2d86496b816cb107d6082fae588018cddefdc4a5dc80f61101775c506"
+    },
+    {
+      "path": "qwen-paired04/pair3-baseline/graph-observation.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair3-baseline/graph-observation.json",
+      "bytes": 59103,
+      "sha256": "951d0017f9340edc9ba118b5983db3e2d62c204afc077e5cec20e2d4a9095f67"
+    },
+    {
+      "path": "qwen-paired04/pair3-baseline/launch.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair3-baseline/launch.json",
+      "bytes": 1607,
+      "sha256": "f134002af923201098cff4a642210eb2cc06186d1bfef635057d6223c853ab76"
+    },
+    {
+      "path": "qwen-paired04/pair3-baseline/layer_training.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair3-baseline/layer_training.py",
+      "bytes": 3749,
+      "sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+    },
+    {
+      "path": "qwen-paired04/pair3-baseline/recording.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair3-baseline/recording.json",
+      "bytes": 13606,
+      "sha256": "eee5b175142e36c00bd32ee9a6a2afbdae371ee0cfa39321eed6eef6e1da8475"
+    },
+    {
+      "path": "qwen-paired04/pair3-baseline/run.log",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair3-baseline/run.log",
+      "bytes": 237665,
+      "sha256": "68c6224490ce3efc10c4f0417c03a45e27fa4d2f99e7041fc82207020159a678"
+    },
+    {
+      "path": "qwen-paired04/pair3-candidate/config.yaml",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair3-candidate/config.yaml",
+      "bytes": 1306,
+      "sha256": "2b12ba66bc2b6a0772ee2b2fde51666f3c9aaa07a82c2110b052846d4f422ee3"
+    },
+    {
+      "path": "qwen-paired04/pair3-candidate/graph-observation.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair3-candidate/graph-observation.json",
+      "bytes": 60566,
+      "sha256": "4137bcf48e00fe87ea3f0100edf6df1541642f4eaa17983f3cbea1e3c54ce1ec"
+    },
+    {
+      "path": "qwen-paired04/pair3-candidate/launch.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair3-candidate/launch.json",
+      "bytes": 1612,
+      "sha256": "5a6ae2bda9a907183c3e6f56e6563d2a1b793b6d48b842ab00192849438bb980"
+    },
+    {
+      "path": "qwen-paired04/pair3-candidate/layer_training.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair3-candidate/layer_training.py",
+      "bytes": 3749,
+      "sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+    },
+    {
+      "path": "qwen-paired04/pair3-candidate/recording.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair3-candidate/recording.json",
+      "bytes": 13600,
+      "sha256": "5c310b1b592e2e5fb67dad48b1ef32b2a56a3349272ef9beafcee889873fffbd"
+    },
+    {
+      "path": "qwen-paired04/pair3-candidate/run.log",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/pair3-candidate/run.log",
+      "bytes": 239328,
+      "sha256": "32d1d53c35b2f58fee0e200e7beaf5eaf6acd296760c267ba2c5032d1e673885"
+    },
+    {
+      "path": "qwen-paired04/paired-audit.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/paired-audit.json",
+      "bytes": 12433,
+      "sha256": "f469b31fc21edb9d540cfe6b0a517cb571e9e3ba307db94b0d94d2567ce65d04"
+    },
+    {
+      "path": "qwen-paired04/preflight.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/preflight.json",
+      "bytes": 463,
+      "sha256": "bef6a95f727124f5044ef89a92e917aca5a2430eb1ddebd9421f4840072713e6"
+    },
+    {
+      "path": "qwen-paired04/snapshot-manifest.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/snapshot-manifest.json",
+      "bytes": 17223,
+      "sha256": "1720810ad483e432a3148badb7d76711481091e4b2f402b2e37032e2c9a52c97"
+    },
+    {
+      "path": "qwen-paired04/warmup-baseline/config.yaml",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/warmup-baseline/config.yaml",
+      "bytes": 1306,
+      "sha256": "9790134277d1e82f4713caad2f57d01746622504bb7b18fe432c22de4fceeee3"
+    },
+    {
+      "path": "qwen-paired04/warmup-baseline/graph-observation.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/warmup-baseline/graph-observation.json",
+      "bytes": 59103,
+      "sha256": "d28175a2e61c29e6fe37dc943c779619fcc0c9d4daa2ab0b164950eb3dc2eb18"
+    },
+    {
+      "path": "qwen-paired04/warmup-baseline/launch.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/warmup-baseline/launch.json",
+      "bytes": 1612,
+      "sha256": "2701d84cd616e72bb549056de76f12fcbe39685de5cd9279ff5f2d23f94b2a1d"
+    },
+    {
+      "path": "qwen-paired04/warmup-baseline/layer_training.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/warmup-baseline/layer_training.py",
+      "bytes": 3749,
+      "sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+    },
+    {
+      "path": "qwen-paired04/warmup-baseline/recording.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/warmup-baseline/recording.json",
+      "bytes": 13599,
+      "sha256": "44a6544dba79e74a1b796fb2b4e45ddd6870c1582ae4468ea5e78ed7d0cc94a8"
+    },
+    {
+      "path": "qwen-paired04/warmup-baseline/run.log",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/warmup-baseline/run.log",
+      "bytes": 237682,
+      "sha256": "03b05afd518c9a389e68058f08b5ddcd216d8ce1a02d057148be24bd60dbf831"
+    },
+    {
+      "path": "qwen-paired04/warmup-candidate/config.yaml",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/warmup-candidate/config.yaml",
+      "bytes": 1307,
+      "sha256": "7ff9f3485b6d4a6c53c152767050177ecf455c13e4031e8132240cfbb4bb7781"
+    },
+    {
+      "path": "qwen-paired04/warmup-candidate/graph-observation.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/warmup-candidate/graph-observation.json",
+      "bytes": 60564,
+      "sha256": "5b6ef2be04705f7ca04d2d92b1ce814ebd7380e015970cc782972af865080da4"
+    },
+    {
+      "path": "qwen-paired04/warmup-candidate/launch.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/warmup-candidate/launch.json",
+      "bytes": 1615,
+      "sha256": "d4ac1bd3bd549dc2410c3ed6e23fba741979e0caf0c05cc238ac80bbc4f6fdd7"
+    },
+    {
+      "path": "qwen-paired04/warmup-candidate/layer_training.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/warmup-candidate/layer_training.py",
+      "bytes": 3749,
+      "sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+    },
+    {
+      "path": "qwen-paired04/warmup-candidate/recording.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/warmup-candidate/recording.json",
+      "bytes": 13591,
+      "sha256": "60ac2decdfad004073a33691bef05779a63d6cc38e264d2cd74e4a6873fef6bf"
+    },
+    {
+      "path": "qwen-paired04/warmup-candidate/run.log",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired-04/warmup-candidate/run.log",
+      "bytes": 239328,
+      "sha256": "cff4a429c6229f85c0a5f50dfda60d62ba46bb2c6ae1cfdce4a8446f6fddf731"
+    },
+    {
+      "path": "qwen-paired04/audit_paired04_integrity.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/audit_paired04_integrity.py",
+      "bytes": 4380,
+      "sha256": "5521b2bf28a76b37b0ab56b629c18f6daca044fa4710c2a96b99771ada3f9798"
+    },
+    {
+      "path": "qwen-paired04/audit_paired04_integrity_v2.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/audit_paired04_integrity_v2.py",
+      "bytes": 4486,
+      "sha256": "2c9624ce77158b401b1cfce7190849734f902453934c6fec8e1374a4d7972d29"
+    },
+    {
+      "path": "qwen-paired04/paired04-launch-plan.json",
+      "source": "/root/halo-runs/research-20261208/cudagraph/paired04-launch-plan.json",
+      "bytes": 1725,
+      "sha256": "60da7f1fbc8e328933b2ada41660d59122b8a9b45d4c2649fd23756567e1887a"
+    },
+    {
+      "path": "qwen-paired04/audit_paired.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/audit_paired.py",
+      "bytes": 4034,
+      "sha256": "f0a8c7cda6c527223c324fee5c36f870e0ef1f4bb1743ed1ec1f0e8e4507ed07"
+    },
+    {
+      "path": "qwen-paired04/run_paired.py",
+      "source": "/root/halo-runs/research-20261208/cudagraph/run_paired.py",
+      "bytes": 2791,
+      "sha256": "c2e0ea338f5fb8fbd1be717d165669e9f975e83bfbab81c9e5f6be9ab2ccf273"
+    },
+    {
+      "path": "modal/resume-03-ep1-s4096-build.json",
+      "source": "/root/halo-runs/modal-submission-20261208/resume-03-ep1-s4096-build.json",
+      "bytes": 438,
+      "sha256": "89a04af3116d98530a67a4366a6b06c3c0b860eb96f1f09917132589d05cdc0a"
+    },
+    {
+      "path": "modal/resume-03-ep1-s8192-build.json",
+      "source": "/root/halo-runs/modal-submission-20261208/resume-03-ep1-s8192-build.json",
+      "bytes": 438,
+      "sha256": "1352d5d04bc7f37f1554937ec309eb01feb267b6f254c54a93d7b412f20b1a9f"
     }
   ]
 }

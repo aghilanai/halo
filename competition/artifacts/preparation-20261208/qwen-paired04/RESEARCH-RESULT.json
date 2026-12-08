@@ -1,0 +1,160 @@
+{
+  "status": "repeated_local_performance_observed_full_model_quality_equivalence_unresolved",
+  "production_integrated": false,
+  "official_submission_result": false,
+  "workload": {
+    "model": "Qwen/Qwen3-4B-Instruct-2507",
+    "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+    "source": "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+    "gpu": "one GB200 physical3 onARM64",
+    "sequence": 4096,
+    "batch": 1,
+    "gradient_accumulation": 1,
+    "checkpointing": false,
+    "steps": 100,
+    "measured_steps": "6..100",
+    "canonical_rows": "same original reference0..99 perrun",
+    "precision": "BF16,Liger,FA4 normalmode,AdamWBF16SR",
+    "candidate": "external torch.cuda.make_graphed_callables of eachof36wholedecoderlayers, existing installedTorch API, nooptimizer capture"
+  },
+  "protocol": {
+    "discarded_warmups": 2,
+    "measured_pairs": 3,
+    "order": [
+      [
+        "warmup-baseline",
+        "baseline"
+      ],
+      [
+        "warmup-candidate",
+        "candidate"
+      ],
+      [
+        "pair1-baseline",
+        "baseline"
+      ],
+      [
+        "pair1-candidate",
+        "candidate"
+      ],
+      [
+        "pair2-candidate",
+        "candidate"
+      ],
+      [
+        "pair2-baseline",
+        "baseline"
+      ],
+      [
+        "pair3-baseline",
+        "baseline"
+      ],
+      [
+        "pair3-candidate",
+        "candidate"
+      ]
+    ],
+    "foreign_gpu_poll_seconds": 2,
+    "foreign_process_detected": false,
+    "CPU_heavy_jobs_paused": true,
+    "scope": "Monitored quietnode, not an administrativeexclusiveGPU reservation."
+  },
+  "checks": {
+    "independent_integrity": true,
+    "independent_integrity_count": 142,
+    "deterministic_layer_control": "separate lifecycle04 exact464metriccomparisons over4Adamupdates; notwholemodelbitexact proof",
+    "stock_loss_checks": true
+  },
+  "results": {
+    "baseline_median_tokens_per_second": 24211.245995090343,
+    "candidate_median_tokens_per_second": 31653.090147127994,
+    "ratio": 1.307371382437184,
+    "gain_percent": 30.737138243718398,
+    "steady_time_reduction_percent": 23.510640248541037,
+    "pair_gain_percent": [
+      30.737138243718398,
+      31.54150677015901,
+      28.82174899418237
+    ],
+    "noise_margin_percent": 1.2243332898003194,
+    "baseline_median_step_ms": 169.17757974251322,
+    "candidate_median_step_ms": 129.4028475880623,
+    "allocated_peak_gib": [
+      41.09950017929077,
+      36.15022325515747
+    ],
+    "reserved_peak_gib": [
+      41.16015625,
+      50.5703125
+    ],
+    "startup_median_s": [
+      21.91755223274231,
+      22.961151599884033
+    ],
+    "max_paired_step_loss_relative_delta": 0.009698336136892083,
+    "pair_mean_loss2plus_relative_deltas": [
+      -0.00034545903861216143,
+      0.00031619857111175875,
+      0.0002905534157122691
+    ]
+  },
+  "norm_qualification": {
+    "base_repeat_max_spread": {
+      "step": 79,
+      "values": [
+        3.421875,
+        5.78125,
+        3.421875
+      ],
+      "max_min_ratio": 1.6894977168949772
+    },
+    "candidate_repeat_max_spread": {
+      "step": 14,
+      "values": [
+        6.375,
+        2.96875,
+        2.96875
+      ],
+      "max_min_ratio": 2.1473684210526316
+    },
+    "candidate_largest_outlier": {
+      "pair": 1,
+      "step": 14,
+      "baseline": 2.96875,
+      "candidate": 6.375,
+      "all_baselines_same_step": [
+        2.96875,
+        4.96875,
+        2.984375
+      ],
+      "all_candidates_same_step": [
+        6.375,
+        2.96875,
+        2.96875
+      ]
+    },
+    "interpretation": "Full-model gradient-norm excursions remain unresolved. All norms finite and stock loss checks pass, but that does not establish quality equivalence. No production promotion, long-training or heldout noninferiority claim. Do not attribute a cause without further diagnostics."
+  },
+  "audit_correction": "Integrityv1 falselyfailed8CPUaffinitychecks because it parsed only --cpuset-cpus VALUE, while actualfrozencommandsuse --cpuset-cpus=VALUE. V2 accepts eitherDocker syntax and stillrequiresexactlyone72-143setting. V1 preserved; no quality/performance threshold changed.",
+  "remaining_before_production_or_submission": [
+    "Integrate general guarded code and default/fallback/admission tests; currentwrapper isexternalresearchonly.",
+    "Validate additionalsequence/batchcapacitypoints, startup andreservedmemorytradeoff.",
+    "Validate supportedcallbacks/state/save-resume and gradient accumulation scope.",
+    "Use requiredeligiblehardware/reference matrix neardeadline; ARM singlepoint isnotofficialscore."
+  ],
+  "archive_inputs": {
+    "/root/halo-runs/research-20261208/cudagraph/paired-04/driver.json": "6f1c409200a199633c4a70847471ce0bde3b5163b7ab62fba55836084eb486db",
+    "/root/halo-runs/research-20261208/cudagraph/paired-04/paired-audit.json": "f469b31fc21edb9d540cfe6b0a517cb571e9e3ba307db94b0d94d2567ce65d04",
+    "/root/halo-runs/research-20261208/cudagraph/paired-04/independent-integrity-audit-v2.json": "6e3953c59d128f7c45316ad947049b23adaf1c2fc92662c607fa129826c1df86",
+    "/root/halo-runs/research-20261208/cudagraph/paired04-launch-plan.json": "60da7f1fbc8e328933b2ada41660d59122b8a9b45d4c2649fd23756567e1887a",
+    "/root/halo-runs/research-20261208/cudagraph/audit_paired04_integrity_v2.py": "2c9624ce77158b401b1cfce7190849734f902453934c6fec8e1374a4d7972d29",
+    "/root/halo-runs/research-20261208/cudagraph/layer_training.py": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+    "/root/halo-runs/research-20261208/cudagraph/run_paired.py": "c2e0ea338f5fb8fbd1be717d165669e9f975e83bfbab81c9e5f6be9ab2ccf273",
+    "/root/halo-runs/research-20261208/cudagraph/run_screen.py": "16d4e02cbf53bf7d34fc85a01a2645f67899fa17dca82e05cb41ccc5689d62da",
+    "/root/halo-runs/research-20261208/cudagraph/lifecycle04-01/independent-audit.json": "dcf8d19bba166ba6901e23aa71d3eceae8945a4579197433a1b1750fe437944a",
+    "/root/halo-runs/research-20261208/cudagraph/lifecycle04-01/results.json": "e7495b9b3a78db47ecf64ce7392d3c838e19be2248be55a4dd069c6996d6a5b0",
+    "/root/halo-runs/research-20261208/cudagraph/probe_layer_lifecycle04.py": "5c091706dce6f6bdc7f9b2c63db4f9a96a961aa0580c6bc5e58af0ce3b60e915"
+  },
+  "quality_equivalence_claim": false,
+  "production_promotion": false
+}

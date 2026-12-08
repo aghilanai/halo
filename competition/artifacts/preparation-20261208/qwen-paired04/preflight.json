@@ -1,0 +1,14 @@
+{
+  "epoch_recorded": 1796744839.9624133,
+  "preflight_all_compute_apps_empty": true,
+  "preflight_all_four_gpu_used_mib": [
+    0,
+    0,
+    0,
+    0
+  ],
+  "gpu3_uuid": "GPU-d0cfd0f1-faa3-3c25-130b-a5957b649f8c",
+  "cpu_clearance": "trace_analysis confirmed all CPU/GPU test containers exited beforelaunch; runtime_check confirmed no local heavy jobs; only longstanding systemcontainer remained.",
+  "session_id": 41400,
+  "additional_agents_gpu_hold": true
+}

@@ -1,0 +1,982 @@
+{
+  "status": "completed",
+  "order": [
+    [
+      "warmup-baseline",
+      "baseline"
+    ],
+    [
+      "warmup-candidate",
+      "candidate"
+    ],
+    [
+      "pair1-baseline",
+      "baseline"
+    ],
+    [
+      "pair1-candidate",
+      "candidate"
+    ],
+    [
+      "pair2-candidate",
+      "candidate"
+    ],
+    [
+      "pair2-baseline",
+      "baseline"
+    ],
+    [
+      "pair3-baseline",
+      "baseline"
+    ],
+    [
+      "pair3-candidate",
+      "candidate"
+    ]
+  ],
+  "wrapper_sha256": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+  "records": [
+    {
+      "label": "warmup-baseline",
+      "role": "baseline",
+      "start_epoch": 1796744818.387315,
+      "occupancy_samples": [
+        {
+          "epoch": 1796744818.4889238,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744820.536394,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744822.5858002,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744824.6456845,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744826.6972528,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744828.7481582,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744830.7980642,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744832.8526325,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744834.9005382,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744836.9466422,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744838.9954216,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744841.0437138,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744843.0912743,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744845.147723,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744847.197418,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744849.245047,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744851.2931402,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744853.3439856,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744855.39192,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744857.4399695,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744859.486858,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744861.5352564,
+          "active_pids": [],
+          "foreign_pids": []
+        }
+      ],
+      "exit_code": 0,
+      "end_epoch": 1796744863.535464,
+      "rate": 23707.446774251086,
+      "peak_allocated": 41.09950017929077,
+      "startup": 22.079925298690796
+    },
+    {
+      "label": "warmup-candidate",
+      "role": "candidate",
+      "start_epoch": 1796744863.545417,
+      "occupancy_samples": [
+        {
+          "epoch": 1796744863.6405704,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744865.6879406,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744867.737539,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744869.8331017,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744871.8827982,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744873.9311461,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744875.9791217,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744878.02541,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744880.080021,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744882.1257498,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744884.172244,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744886.2212636,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744888.2666175,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744890.316677,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744892.367373,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744894.4182374,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744896.471269,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744898.5221674,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744900.5720696,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744902.6247163,
+          "active_pids": [],
+          "foreign_pids": []
+        }
+      ],
+      "exit_code": 0,
+      "end_epoch": 1796744904.6251473,
+      "rate": 31545.410422549092,
+      "peak_allocated": 36.15022325515747,
+      "startup": 22.759737491607666
+    },
+    {
+      "label": "pair1-baseline",
+      "role": "baseline",
+      "start_epoch": 1796744904.6549978,
+      "occupancy_samples": [
+        {
+          "epoch": 1796744904.7787545,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744906.8291833,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744908.87803,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744910.9280972,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744912.9813633,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744915.03455,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744917.0886576,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744919.1402693,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744921.1899536,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744923.240671,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744925.2907104,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744927.3387887,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744929.3864748,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744931.435954,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744933.483049,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744935.532497,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744937.57994,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744939.6283712,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744941.6789043,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744943.7274396,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744945.7757735,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744947.8241682,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744949.8741395,
+          "active_pids": [],
+          "foreign_pids": []
+        }
+      ],
+      "exit_code": 0,
+      "end_epoch": 1796744951.8743773,
+      "rate": 24211.245995090343,
+      "peak_allocated": 41.09950017929077,
+      "startup": 23.547858476638794
+    },
+    {
+      "label": "pair1-candidate",
+      "role": "candidate",
+      "start_epoch": 1796744951.9205737,
+      "occupancy_samples": [
+        {
+          "epoch": 1796744952.0421777,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744954.0944288,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744956.1471138,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744958.2009935,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744960.2523336,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744962.3029675,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744964.3538916,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744966.4177759,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744968.470295,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744970.5169923,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744972.5663283,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744974.6153624,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744976.665955,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744978.7130857,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744980.762573,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744982.8120975,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744984.85981,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744986.9120638,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744988.9610293,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744991.0090787,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744993.0581756,
+          "active_pids": [],
+          "foreign_pids": []
+        }
+      ],
+      "exit_code": 0,
+      "end_epoch": 1796744995.0583642,
+      "rate": 31653.090147127994,
+      "peak_allocated": 36.15022325515747,
+      "startup": 24.215104341506958
+    },
+    {
+      "label": "pair2-candidate",
+      "role": "candidate",
+      "start_epoch": 1796744995.0722804,
+      "occupancy_samples": [
+        {
+          "epoch": 1796744995.1749492,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744997.22206,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796744999.2714386,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745001.3188407,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745003.3665416,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745005.4211507,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745007.46917,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745009.5166612,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745011.5750825,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745013.6208215,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745015.6694918,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745017.7182438,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745019.768433,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745021.817755,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745023.8671663,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745025.9181204,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745027.9661212,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745030.015499,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745032.0619123,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745034.1097853,
+          "active_pids": [],
+          "foreign_pids": []
+        }
+      ],
+      "exit_code": 0,
+      "end_epoch": 1796745036.1100616,
+      "rate": 31687.90448625189,
+      "peak_allocated": 36.15022325515747,
+      "startup": 22.9144868850708
+    },
+    {
+      "label": "pair2-baseline",
+      "role": "baseline",
+      "start_epoch": 1796745036.1185899,
+      "occupancy_samples": [
+        {
+          "epoch": 1796745036.2193098,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745038.266028,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745040.3126638,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745042.3601995,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745044.4168425,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745046.4641953,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745048.5129144,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745050.561279,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745052.6078699,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745054.6540015,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745056.701272,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745058.7488775,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745060.797356,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745062.8459039,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745064.8929691,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745066.9403043,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745068.9876106,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745071.0341296,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745073.0816839,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745075.1354353,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745077.1825826,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745079.2430565,
+          "active_pids": [],
+          "foreign_pids": []
+        }
+      ],
+      "exit_code": 0,
+      "end_epoch": 1796745081.2432466,
+      "rate": 24089.662087891244,
+      "peak_allocated": 41.09950017929077,
+      "startup": 21.91755223274231
+    },
+    {
+      "label": "pair3-baseline",
+      "role": "baseline",
+      "start_epoch": 1796745081.2510269,
+      "occupancy_samples": [
+        {
+          "epoch": 1796745081.3519552,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745083.3990884,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745085.4539752,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745087.4996967,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745089.553845,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745091.6012242,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745093.650991,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745095.6963298,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745097.7425172,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745099.788238,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745101.8349547,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745103.8849933,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745105.931589,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745107.979248,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745110.0303357,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745112.0775642,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745114.1250172,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745116.1732876,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745118.2214823,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745120.2691348,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745122.3166358,
+          "active_pids": [],
+          "foreign_pids": []
+        }
+      ],
+      "exit_code": 0,
+      "end_epoch": 1796745124.316962,
+      "rate": 24556.801649194906,
+      "peak_allocated": 41.09950017929077,
+      "startup": 21.689018487930298
+    },
+    {
+      "label": "pair3-candidate",
+      "role": "candidate",
+      "start_epoch": 1796745124.325292,
+      "occupancy_samples": [
+        {
+          "epoch": 1796745124.4235504,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745126.47101,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745128.5193968,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745130.5706732,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745132.6209326,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745134.6720862,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745136.720433,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745138.7767107,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745140.8236537,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745142.873326,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745144.9189296,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745146.9673223,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745149.0160384,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745151.0681937,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745153.1179974,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745155.169919,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745157.2202861,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745159.2711225,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745161.3192675,
+          "active_pids": [],
+          "foreign_pids": []
+        },
+        {
+          "epoch": 1796745163.365459,
+          "active_pids": [],
+          "foreign_pids": []
+        }
+      ],
+      "exit_code": 0,
+      "end_epoch": 1796745165.3656418,
+      "rate": 31634.501381525097,
+      "peak_allocated": 36.15022325515747,
+      "startup": 22.961151599884033
+    }
+  ],
+  "scope": "LocalGB200 GPU3 originalbaseline37fee; CPU72-143 OMP4; warmupsdiscarded; otherGPUprocesses polled every2seconds andinvalidate queue; notofficialsubmission"
+}

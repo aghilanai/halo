@@ -1,0 +1,27 @@
+{
+  "status": "prepared_waiting_other_cpu_checks",
+  "created_epoch": 1796744405.369087,
+  "command": [
+    "python3",
+    "/root/halo-runs/research-20261208/cudagraph/run_paired.py",
+    "paired-04"
+  ],
+  "physical_gpu": 3,
+  "isolation": "Start onlyafter trace_analysis clears heavyCPUchecks; allGPUapps initiallyempty; frozen driver polls allGPUcomputeprocesses every2seconds and stopsits own container ifforeign process appears.",
+  "image": "sha256:6dc97cb23334a740dec46cc5512f06858feb730d49e9daabcfeba2010939b3a4",
+  "source_commit": "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+  "source_dirty": "",
+  "files_sha256": {
+    "/root/halo-runs/research-20261208/cudagraph/run_paired.py": "c2e0ea338f5fb8fbd1be717d165669e9f975e83bfbab81c9e5f6be9ab2ccf273",
+    "/root/halo-runs/research-20261208/cudagraph/run_screen.py": "16d4e02cbf53bf7d34fc85a01a2645f67899fa17dca82e05cb41ccc5689d62da",
+    "/root/halo-runs/research-20261208/cudagraph/layer_training.py": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+    "/root/halo-runs/research-20261208/cudagraph/audit_paired.py": "f0a8c7cda6c527223c324fee5c36f870e0ef1f4bb1743ed1ec1f0e8e4507ed07",
+    "/root/halo-runs/research-20261208/cudagraph/lifecycle04-01/independent-audit.json": "dcf8d19bba166ba6901e23aa71d3eceae8945a4579197433a1b1750fe437944a"
+  },
+  "warmups_discarded": 2,
+  "measured_pairs": 3,
+  "training_steps_per_run": 100,
+  "steady_steps": "6..100 inclusive95steps",
+  "workload": "Qwen3-4B pinnedofficialcanonical4096batch1, original37fee unchanged, fixedsingleGPU externalwholedecodergraphwrapper; normalFA4 in timedruns.",
+  "scope": "Local ARMGB200 research result only; no productionintegration, officialmatrix, or submittedscore."
+}

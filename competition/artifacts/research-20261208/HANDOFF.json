@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-08T15:48:22.126898+00:00",
+  "updated_utc": "2026-12-08T15:55:48.567887+00:00",
   "submission_status": "PREPARATION_RESUMED_BY_USER: write-up, compact summary, attribution, common ragged workload and evidence audit prepared; no completed public/judged submission.",
-  "research_status": "GPTOSS evidence re-audited. Qwen deterministic actual-layer lifecycle passed; isolated paired-04 queue running on GPU3 after all heavy CPU checks cleared. No new research feature promoted to production.",
+  "research_status": "Qwen graph paired04 completed all8runs without interference; stock audit and corrected integrity audit142/142 passed. Repeated local performance observed, full-model gradient-norm excursions unresolved; no production promotion. All local task GPU jobs finished.",
   "authorization": {
     "modal_total_cap_usd": 600,
     "local_gpus": [
@@ -44,14 +44,14 @@
     "volume_id": "vo-E7JLLiIlPhZ3492JGA7vY8",
     "all_task_apps_stopped": false,
     "gpu_jobs_launched": 0,
-    "last_reported_spend_usd": 0.33630063,
+    "last_reported_spend_usd": 0.5380722,
     "billing_may_lag": true,
     "image_digest": "sha256:828187917641e74394a435d907de31fb69a8d3d579dc8cf974fc009e16f4040c",
     "model_caches_complete": [
       "openai/gpt-oss-20b@6cee5e81ee83917806bbde320786a8fb61efebee",
       "unsloth/gpt-oss-20b-BF16@cc89b3e7fd423253264883a80a4fa5abc619649f"
     ],
-    "canonical_preparation": "Bounded CPU-only resume03 active after clean-source and pinned-model-shard checks. EP1 1024/2048 reused by hash; missing lengths built through unchanged stock CLI.",
+    "canonical_preparation": "Bounded CPU-only resume03 ongoing at15:52UTC: EP1 1024/2048 reused,4096/8192 published; longerlengths and finalcompleteaudit pending. NoGPUlaunch.",
     "planned_rows": [
       "gpt-oss-20b-sft-par-ep1"
     ],
@@ -106,8 +106,8 @@
     },
     {
       "candidate": "Qwen layer CUDAgraphs",
-      "status": "Promising single-pair screen, no repeated verification or productionpromotion",
-      "detail": "Qwen3-4B canonical4096batch1GPU3: matchingwrapperbaseline24864.8692tok/s vsgraph31628.0747tok/s (+27.1998%).100stepstockloss/data checks pass;firstlossidentical;36layersx100calls. Norm/rawgradientdifferences needdeterministicA/Acontrol. Allocatedpeak41.10\u219236.15GiB butreserved41.16\u219250.57GiB; capture1.83s plusstartupcost. Allinitialharnessfailures and externalOOM retained."
+      "status": "Repeated local throughput improvement in external prototype; unresolved full-model norm excursions, no production promotion",
+      "detail": "Qwen3-4B canonical4096batch1 GPU3: discardedbaseline/candidate warmups then3isolatedpairs, all100steps. Median24211.245995090343\u219231653.090147127994tok/s (+30.7371382437184%), noise1.2243332898003194%. Stockloss/data/source checks pass, corrected independentintegrity142/142. Originalintegrityauditor misparsed equivalent Docker CPUflag syntax; failurepreserved andparserfixed withoutchanginggates. Deterministic single-layer464metrics exact separately. FullmodelnormalFA4 notbitwise; onecandidate gradnorm ratio2.1474x vsbaseline repeats1.6895x remainsunresolved. Reservedmemory41.16\u219250.57GiB; no officialresult."
     },
     {
       "candidate": "Dense deferred clipping",
@@ -1708,7 +1708,7 @@
   ],
   "limitations": "Research artifacts include negative/incomplete experiments; none is an additional qualifying score. Rawtraces, modelweights, publicsourceclones and dependencies remain outsidegit; see recordedpaths/pins.",
   "next_local_experiments": [
-    "Complete isolated Qwen graph paired-04 queue and retain all outcomes; no production promotion from a single pair.",
+    "Investigate Qwen full-model norm excursions and production lifecycle/admission before anygraph promotion; repeatgain is now recorded inpreparation-20261208/qwen-paired04.",
     "Deterministic single-layer Qwen eager A/A and graph A/B lifecycle04 passed14checks and464exact finite numerical comparisons; full-model training remains non-bitwise.",
     "Run the prepared shadow optimizer test before considering dense deferred clipping.",
     "Complete eligible B200 base/candidate benchmark coverage and clean-image reproduce command before official result fields or final review."

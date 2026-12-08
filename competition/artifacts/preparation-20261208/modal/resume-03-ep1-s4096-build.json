@@ -1,0 +1,17 @@
+{
+ "row": "gpt-oss-20b-sft-par-ep1",
+ "model": {
+  "id": "unsloth/gpt-oss-20b-BF16",
+  "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+ },
+ "dataset": {
+  "id": "HuggingFaceH4/ultrachat_200k",
+  "config": null,
+  "split": "train_sft",
+  "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+ },
+ "seq": 4096,
+ "rows": 6400,
+ "data_parallel_size": 8,
+ "sha256": "7c035f0c7f1b9b3b4fef5143622f866210521078ac47a2b33a48ac691b5d85b0"
+}

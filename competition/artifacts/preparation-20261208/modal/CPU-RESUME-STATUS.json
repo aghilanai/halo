@@ -1,7 +1,7 @@
 {
-  "updated_utc": "2026-12-08T15:47:07.856526+00:00",
+  "updated_utc": "2026-12-08T15:52:54.054289+00:00",
   "purpose": "Submission validation CPU preparation only",
-  "status": "resume03_building_missing_canonical_lengths",
+  "status": "ongoing_resume03_cpu_only_builder_healthy",
   "app_id": "ap-tcbaRFTu9TeUEmb3nuUw4w",
   "modal_environment": "halo-submission-20261208",
   "volume": "halo-submission-20261208",
@@ -19,10 +19,12 @@
     "current_attempt_reserved_usd": 1.8554946666666667,
     "all_conservative_reservations_usd": 179.12498976,
     "unreserved_usd": 420.87501024,
-    "last_environment_billing_usd": 0.28772923,
+    "last_environment_billing_usd": 0.5380722,
     "prior_higher_reported_spend_usd": 0.33630063,
     "billing_may_lag": true,
-    "environment_budget_api": "Unavailable on workspace; local reservations and hard remote timeouts enforce limits"
+    "environment_budget_api": "Unavailable on workspace; local reservations and hard remote timeouts enforce limits",
+    "billing_query_utc": "2026-12-08T15:52:37.058824+00:00",
+    "observed_cap_minus_metered_usd": 599.4619278
   },
   "bounds": {
     "gpus": 0,
@@ -34,7 +36,8 @@
     "worker_subprocess_timeout_s": 6600,
     "client_absolute_deadline_s": 7500,
     "retries": 0,
-    "max_containers": 1
+    "max_containers": 1,
+    "approx_client_absolute_stop_utc": "2026-12-08T17:42:22Z (7500s from launch, plus small startup of client spawn; container7200s bound is earlier)"
   },
   "completed_before_resume": {
     "gpt-oss-20b-sft-par-ep1": [
@@ -139,5 +142,73 @@
     "worker_sha256": "6c80f8dd7579d3bdc7c73d5b3528adda346e7b23ba155429be7773a42de5274a",
     "attempt": "resume-03",
     "gpu_requested": false
-  }
+  },
+  "newly_published_build_records": {
+    "gpt-oss-20b-sft-par-ep1/s4096": {
+      "row": "gpt-oss-20b-sft-par-ep1",
+      "model": {
+        "id": "unsloth/gpt-oss-20b-BF16",
+        "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+      },
+      "dataset": {
+        "id": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "train_sft",
+        "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+      },
+      "seq": 4096,
+      "rows": 6400,
+      "data_parallel_size": 8,
+      "sha256": "7c035f0c7f1b9b3b4fef5143622f866210521078ac47a2b33a48ac691b5d85b0"
+    },
+    "gpt-oss-20b-sft-par-ep1/s8192": {
+      "row": "gpt-oss-20b-sft-par-ep1",
+      "model": {
+        "id": "unsloth/gpt-oss-20b-BF16",
+        "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+      },
+      "dataset": {
+        "id": "HuggingFaceH4/ultrachat_200k",
+        "config": null,
+        "split": "train_sft",
+        "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+      },
+      "seq": 8192,
+      "rows": 6400,
+      "data_parallel_size": 8,
+      "sha256": "24c4a9b100e6c8e0177dad69d371a9ebab04ab4b7c32cb79dbdb87b7df1650d9"
+    }
+  },
+  "completion_claim": "ONGOING, not complete.1024/2048 cached canonical hashes verified before reuse.4096/8192 stock build records published and downloaded; final require_data hash audit runs after full row generation.16k/32k EP1 and allEP2 still pending at snapshot.",
+  "active_app_snapshot": {
+    "app_id": "ap-tcbaRFTu9TeUEmb3nuUw4w",
+    "state": "ephemeral",
+    "containers": 1,
+    "created_utc": "2026-12-08T15:37:22Z",
+    "gpu_requested": false
+  },
+  "published_lengths_observed": {
+    "gpt-oss-20b-sft-par-ep1": [
+      1024,
+      2048,
+      4096,
+      8192
+    ],
+    "gpt-oss-20b-sft-ep2": []
+  },
+  "remaining_lengths": {
+    "gpt-oss-20b-sft-par-ep1": [
+      16384,
+      32768
+    ],
+    "gpt-oss-20b-sft-ep2": [
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768
+    ]
+  },
+  "handoff": "Keep this existing healthy bounded CPU job. Do not launch another app or any GPU. No further attempt authorized in this turn handoff. Check final result/local log and remote attempt audit; cancel only the ownedapp if needed."
 }

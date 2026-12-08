@@ -1,0 +1,294 @@
+{
+  "passed": true,
+  "checks": {
+    "warmup-baseline/source": true,
+    "warmup-baseline/complete": true,
+    "warmup-baseline/coverage": true,
+    "warmup-baseline/captures": true,
+    "warmup-baseline/finite": true,
+    "warmup-baseline/config": true,
+    "warmup-baseline/batch_digests": true,
+    "warmup-baseline/layout_digests": true,
+    "warmup-baseline/tokens_per_step_list": true,
+    "warmup-baseline/samples_per_step_list": true,
+    "warmup-baseline/data_verification": true,
+    "warmup-baseline/order_verification": true,
+    "warmup-baseline/halo_commit": true,
+    "warmup-baseline/data": true,
+    "warmup-candidate/source": true,
+    "warmup-candidate/complete": true,
+    "warmup-candidate/coverage": true,
+    "warmup-candidate/captures": true,
+    "warmup-candidate/finite": true,
+    "warmup-candidate/config": true,
+    "warmup-candidate/batch_digests": true,
+    "warmup-candidate/layout_digests": true,
+    "warmup-candidate/tokens_per_step_list": true,
+    "warmup-candidate/samples_per_step_list": true,
+    "warmup-candidate/data_verification": true,
+    "warmup-candidate/order_verification": true,
+    "warmup-candidate/halo_commit": true,
+    "warmup-candidate/data": true,
+    "pair1-baseline/source": true,
+    "pair1-baseline/complete": true,
+    "pair1-baseline/coverage": true,
+    "pair1-baseline/captures": true,
+    "pair1-baseline/finite": true,
+    "pair1-baseline/config": true,
+    "pair1-baseline/batch_digests": true,
+    "pair1-baseline/layout_digests": true,
+    "pair1-baseline/tokens_per_step_list": true,
+    "pair1-baseline/samples_per_step_list": true,
+    "pair1-baseline/data_verification": true,
+    "pair1-baseline/order_verification": true,
+    "pair1-baseline/halo_commit": true,
+    "pair1-baseline/data": true,
+    "pair1-candidate/source": true,
+    "pair1-candidate/complete": true,
+    "pair1-candidate/coverage": true,
+    "pair1-candidate/captures": true,
+    "pair1-candidate/finite": true,
+    "pair1-candidate/config": true,
+    "pair1-candidate/batch_digests": true,
+    "pair1-candidate/layout_digests": true,
+    "pair1-candidate/tokens_per_step_list": true,
+    "pair1-candidate/samples_per_step_list": true,
+    "pair1-candidate/data_verification": true,
+    "pair1-candidate/order_verification": true,
+    "pair1-candidate/halo_commit": true,
+    "pair1-candidate/data": true,
+    "pair2-candidate/source": true,
+    "pair2-candidate/complete": true,
+    "pair2-candidate/coverage": true,
+    "pair2-candidate/captures": true,
+    "pair2-candidate/finite": true,
+    "pair2-candidate/config": true,
+    "pair2-candidate/batch_digests": true,
+    "pair2-candidate/layout_digests": true,
+    "pair2-candidate/tokens_per_step_list": true,
+    "pair2-candidate/samples_per_step_list": true,
+    "pair2-candidate/data_verification": true,
+    "pair2-candidate/order_verification": true,
+    "pair2-candidate/halo_commit": true,
+    "pair2-candidate/data": true,
+    "pair2-baseline/source": true,
+    "pair2-baseline/complete": true,
+    "pair2-baseline/coverage": true,
+    "pair2-baseline/captures": true,
+    "pair2-baseline/finite": true,
+    "pair2-baseline/config": true,
+    "pair2-baseline/batch_digests": true,
+    "pair2-baseline/layout_digests": true,
+    "pair2-baseline/tokens_per_step_list": true,
+    "pair2-baseline/samples_per_step_list": true,
+    "pair2-baseline/data_verification": true,
+    "pair2-baseline/order_verification": true,
+    "pair2-baseline/halo_commit": true,
+    "pair2-baseline/data": true,
+    "pair3-baseline/source": true,
+    "pair3-baseline/complete": true,
+    "pair3-baseline/coverage": true,
+    "pair3-baseline/captures": true,
+    "pair3-baseline/finite": true,
+    "pair3-baseline/config": true,
+    "pair3-baseline/batch_digests": true,
+    "pair3-baseline/layout_digests": true,
+    "pair3-baseline/tokens_per_step_list": true,
+    "pair3-baseline/samples_per_step_list": true,
+    "pair3-baseline/data_verification": true,
+    "pair3-baseline/order_verification": true,
+    "pair3-baseline/halo_commit": true,
+    "pair3-baseline/data": true,
+    "pair3-candidate/source": true,
+    "pair3-candidate/complete": true,
+    "pair3-candidate/coverage": true,
+    "pair3-candidate/captures": true,
+    "pair3-candidate/finite": true,
+    "pair3-candidate/config": true,
+    "pair3-candidate/batch_digests": true,
+    "pair3-candidate/layout_digests": true,
+    "pair3-candidate/tokens_per_step_list": true,
+    "pair3-candidate/samples_per_step_list": true,
+    "pair3-candidate/data_verification": true,
+    "pair3-candidate/order_verification": true,
+    "pair3-candidate/halo_commit": true,
+    "pair3-candidate/data": true,
+    "quality/step1": true,
+    "quality/1/series": true,
+    "quality/1/mean": true,
+    "quality/2/series": true,
+    "quality/2/mean": true,
+    "quality/3/series": true,
+    "quality/3/mean": true
+  },
+  "quality": {
+    "step1": {
+      "head": [
+        1.8138465881347656,
+        1.8138465881347656,
+        1.8138465881347656
+      ],
+      "band": [
+        1.795708122253418,
+        1.8319850540161133
+      ],
+      "outside": [],
+      "pass": true
+    },
+    "1/series": {
+      "pass": true,
+      "outside": []
+    },
+    "1/mean": {
+      "pass": true,
+      "outside": []
+    },
+    "2/series": {
+      "pass": true,
+      "outside": []
+    },
+    "2/mean": {
+      "pass": true,
+      "outside": []
+    },
+    "3/series": {
+      "pass": true,
+      "outside": []
+    },
+    "3/mean": {
+      "pass": true,
+      "outside": []
+    }
+  },
+  "pairs": [
+    {
+      "pair": 1,
+      "baseline_tps": 24211.245995090343,
+      "candidate_tps": 31653.090147127994,
+      "ratio": 1.307371382437184,
+      "baseline_step_ms": 169.17757974251322,
+      "candidate_step_ms": 129.4028475880623,
+      "mean2plus_loss_delta": -0.00034545903861216143,
+      "max_relative_loss_delta": 0.009698336136892083,
+      "norm_ratio_range": [
+        0.8823529411764706,
+        2.1473684210526316
+      ],
+      "allocated_gib": [
+        41.09950017929077,
+        36.15022325515747
+      ],
+      "reserved_gib": [
+        41.16015625,
+        50.5703125
+      ],
+      "startup_s": [
+        23.547858476638794,
+        24.215104341506958
+      ]
+    },
+    {
+      "pair": 2,
+      "baseline_tps": 24089.662087891244,
+      "candidate_tps": 31687.90448625189,
+      "ratio": 1.3154150677015901,
+      "baseline_step_ms": 170.0314427431869,
+      "candidate_step_ms": 129.26067742273995,
+      "mean2plus_loss_delta": 0.00031619857111175875,
+      "max_relative_loss_delta": 0.006959708237212148,
+      "norm_ratio_range": [
+        0.5891891891891892,
+        1.525
+      ],
+      "allocated_gib": [
+        41.09950017929077,
+        36.15022325515747
+      ],
+      "reserved_gib": [
+        41.16015625,
+        50.5703125
+      ],
+      "startup_s": [
+        21.91755223274231,
+        22.9144868850708
+      ]
+    },
+    {
+      "pair": 3,
+      "baseline_tps": 24556.801649194906,
+      "candidate_tps": 31634.501381525097,
+      "ratio": 1.2882174899418237,
+      "baseline_step_ms": 166.7969656029814,
+      "candidate_step_ms": 129.47888606178918,
+      "mean2plus_loss_delta": 0.0002905534157122691,
+      "max_relative_loss_delta": 0.006933416017065985,
+      "norm_ratio_range": [
+        0.6455026455026455,
+        1.205607476635514
+      ],
+      "allocated_gib": [
+        41.09950017929077,
+        36.15022325515747
+      ],
+      "reserved_gib": [
+        41.16015625,
+        50.5703125
+      ],
+      "startup_s": [
+        21.689018487930298,
+        22.961151599884033
+      ]
+    }
+  ],
+  "median_baseline_tps": 24211.245995090343,
+  "median_candidate_tps": 31653.090147127994,
+  "median_rate_ratio": 1.307371382437184,
+  "median_paired_ratio": 1.307371382437184,
+  "noise_margin": 0.012243332898003194,
+  "within_noise": false,
+  "noise_adjusted_speedup": 1.307371382437184,
+  "hashes": {
+    "warmup-baseline/recording.json": "44a6544dba79e74a1b796fb2b4e45ddd6870c1582ae4468ea5e78ed7d0cc94a8",
+    "warmup-baseline/graph-observation.json": "d28175a2e61c29e6fe37dc943c779619fcc0c9d4daa2ab0b164950eb3dc2eb18",
+    "warmup-baseline/launch.json": "2701d84cd616e72bb549056de76f12fcbe39685de5cd9279ff5f2d23f94b2a1d",
+    "warmup-baseline/config.yaml": "9790134277d1e82f4713caad2f57d01746622504bb7b18fe432c22de4fceeee3",
+    "warmup-baseline/layer_training.py": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+    "warmup-candidate/recording.json": "60ac2decdfad004073a33691bef05779a63d6cc38e264d2cd74e4a6873fef6bf",
+    "warmup-candidate/graph-observation.json": "5b6ef2be04705f7ca04d2d92b1ce814ebd7380e015970cc782972af865080da4",
+    "warmup-candidate/launch.json": "d4ac1bd3bd549dc2410c3ed6e23fba741979e0caf0c05cc238ac80bbc4f6fdd7",
+    "warmup-candidate/config.yaml": "7ff9f3485b6d4a6c53c152767050177ecf455c13e4031e8132240cfbb4bb7781",
+    "warmup-candidate/layer_training.py": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+    "pair1-baseline/recording.json": "8d091c5fd2b17cde2a106379fdacd2c47aabc4e661b0cb077a6e60b727a5cf44",
+    "pair1-baseline/graph-observation.json": "8b0b516222f515aff9f182fe8d2264517829b0f65f9d383d059b382e31c19ec8",
+    "pair1-baseline/launch.json": "c74cff848354a2287e4d85eada9d4f7b6d04a106832d98288591017e04eda8bb",
+    "pair1-baseline/config.yaml": "d985e3554d486419df3c2f1c041f8d52dedf8e6344914930d9d2c7bc874f274f",
+    "pair1-baseline/layer_training.py": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+    "pair1-candidate/recording.json": "2856ed313262d9abf0ff8ba5b387242b06d2c4903141ae757eb1a847058d5eb9",
+    "pair1-candidate/graph-observation.json": "ba06ad89621647dc3f335cfc03b08764d05c661a2c50bad36d51a43c1c4fde7d",
+    "pair1-candidate/launch.json": "29040818a856a4c3b65ddde095dee3b6376b6f25db33b8830f0611f441e645e8",
+    "pair1-candidate/config.yaml": "cc0f48b2e39eead8f60c95b83c0663aef083f201faf70509751fc976f544d9e5",
+    "pair1-candidate/layer_training.py": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+    "pair2-candidate/recording.json": "1e7bedd0f630a393b9305232e6884b1b2ba51f00b5827ae32acbd4327afaa0a5",
+    "pair2-candidate/graph-observation.json": "df2a9a174979631b5bb4b56c8612e925edc170b619d67e56a2f89d04449a0257",
+    "pair2-candidate/launch.json": "13d176bac88b820d0c4d2acc5a655cc31e32bdb4e907284b4c7e60188812a179",
+    "pair2-candidate/config.yaml": "98aa0eb1f82b75700217c69feda0f57c24e308f401371b51cdcfd089977470c8",
+    "pair2-candidate/layer_training.py": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+    "pair2-baseline/recording.json": "a0882c805b55b9e2f9765b41a61ce9b3c7e8978448901b5034fd088d0cb2d823",
+    "pair2-baseline/graph-observation.json": "5f9538161481e3851ee5c42064699c9acf6cd9f49355b59e91cb3710192d0050",
+    "pair2-baseline/launch.json": "340401adf6a3a1ce7f2c6acb120d06b6f9e10b2b110517e1d6a5bcf6af8b4ae8",
+    "pair2-baseline/config.yaml": "32a40ee0a2426d59c979225ee0781d1657ba1551396bac74322475f7ea0d5b97",
+    "pair2-baseline/layer_training.py": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+    "pair3-baseline/recording.json": "eee5b175142e36c00bd32ee9a6a2afbdae371ee0cfa39321eed6eef6e1da8475",
+    "pair3-baseline/graph-observation.json": "951d0017f9340edc9ba118b5983db3e2d62c204afc077e5cec20e2d4a9095f67",
+    "pair3-baseline/launch.json": "f134002af923201098cff4a642210eb2cc06186d1bfef635057d6223c853ab76",
+    "pair3-baseline/config.yaml": "27adf3f2d86496b816cb107d6082fae588018cddefdc4a5dc80f61101775c506",
+    "pair3-baseline/layer_training.py": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557",
+    "pair3-candidate/recording.json": "5c310b1b592e2e5fb67dad48b1ef32b2a56a3349272ef9beafcee889873fffbd",
+    "pair3-candidate/graph-observation.json": "4137bcf48e00fe87ea3f0100edf6df1541642f4eaa17983f3cbea1e3c54ce1ec",
+    "pair3-candidate/launch.json": "5a6ae2bda9a907183c3e6f56e6563d2a1b793b6d48b842ab00192849438bb980",
+    "pair3-candidate/config.yaml": "2b12ba66bc2b6a0772ee2b2fde51666f3c9aaa07a82c2110b052846d4f422ee3",
+    "pair3-candidate/layer_training.py": "a60a9756098964f0182c169ba80c44de79100178efadc174cf0a4f029c26b557"
+  },
+  "judging_sha256": "9c264a14fd3ab4725260dfc571d1169556bf2efd1415e9d5411c67b224b3ef0d",
+  "scope": "Local ARM GB200 GPU3 original37fee fixedcanonicalQwen4B4096batch1; externalgraphprototype; stockloss checks do not prove longtrainingquality or rawgradientidentity; no official result block."
+}
