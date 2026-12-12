@@ -1,0 +1,19 @@
+{
+  "created_utc": "2026-12-12T23:14:13.574022+00:00",
+  "user_cap_usd": 600,
+  "all_old_apps_stopped": true,
+  "metered_usd": 37.93614072,
+  "conservative_prior_usd_including_full_app_scheduling_lifetimes": 38.131148477777785,
+  "additional_prior_lag_padding_usd": 2,
+  "prior_usage_reserved_usd": 40.131148477777785,
+  "current_running_reservations_usd": 0,
+  "new_full04_reservation_usd": 478.71220977777784,
+  "new_timeout_s": 25200,
+  "new_startup_s": 300,
+  "new_scaledown_s": 2,
+  "reserve_margin_usd": 50,
+  "total_worstcase_usd_with_margin": 568.8433582555556,
+  "remaining_unallocated_usd": 31.156641744444414,
+  "source_sha256": "b99f754284972c78a67cfe259820312cd8c11e5c259832e75617065494c348cf",
+  "smoke_disclosure": "Independent1024x1 smoke stock gates pass; speedup0.9203596474, negativepoint retained. Fresh wholematrix is not a selected favorable repeat."
+}

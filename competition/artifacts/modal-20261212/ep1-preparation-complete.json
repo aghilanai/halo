@@ -1,0 +1,366 @@
+{
+  "status": "completed",
+  "plan": {
+    "base_commit": "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+    "base_tree": "30998a9fbc83e650d57cc439b1cf35906b46f5b1",
+    "script_sha256": "56d20029873304273a444d3e3cde77859979a12e0d76d523ab9a6beaa7558fa3",
+    "kit_sha256": {
+      "scripts/benchmarks/reference/compare.py": "e3eb61ee95a1f9976fe4c6fa3c48e31bfaa6fee0a0739c854438d6dcb4cbeaf2",
+      "scripts/benchmarks/reference/rows.py": "760f881f23db1ede9c0a21708ca598f7cda6d32f4bcecda1d50ce3fcf8c19940",
+      "scripts/benchmarks/reference/provenance.py": "936abff5c178d978b378aed7ce4ba600810cd8bbc6defe8cb1c5a99e424a5c8b",
+      "scripts/benchmarks/reference/launching.py": "64df16b407aae775ebebaab3652105cae1c18a2d09a74da834053cd134acc0a2",
+      "scripts/benchmarks/reference/judging.py": "9c264a14fd3ab4725260dfc571d1169556bf2efd1415e9d5411c67b224b3ef0d",
+      "scripts/benchmarks/reference/recording.py": "16f0219325679e378c1dd8e7b9c495f4e874fce2b499f6d552c6ff5c43579ec8",
+      "scripts/benchmarks/reference/data.py": "6612ccef1a3e1f726aaf0b6d9534cae97c51023ac8757ce21a0f581508c74ef8",
+      "scripts/benchmarks/reference/canonical.py": "334a061279052b0dcccd49f5812c45c4071773c7648d0c2396c847d108c415ec",
+      "scripts/benchmarks/reference/preference_data.py": "c7ba841ee4e64ef36878e51173814565fc6e4b5efada06509e70ab75fbfa29e8",
+      "scripts/benchmarks/reference/labelled_data.py": "5f805ca7d197b885c8a89590a7e0ab9441c137e8d6f9771527d6178c18db50bc",
+      "scripts/benchmarks/reference/rollouts.py": "94ac934bc24f882aed3ab40bf56e43b8715d9045ec13da1824cb1867c8875a47",
+      "scripts/benchmarks/reference/preparation.py": "87d0078ca92f6e325ff0c24ee74c8b5c9f8353a07e3cd306bf5de746d509f413",
+      "scripts/benchmarks/reference/rl_metrics.py": "42f6de184b6e1bc6ca88806fdbfbe95035e30c7a191ad3b22b329425c3470f65",
+      "scripts/benchmarks/reference/rows.yaml": "8e7d7a824e3634ca58bef528485d2b064b61a607b64bbaee5ac2d7fe969fe79c",
+      "tests/common/equivalence/revisions.py": "34a84b78f94219ccbb5ab2322cba199fb55440cf31d5eed713fb4a019c9def56",
+      "tests/common/ports.py": "d16162ddf249b2407162d50b7ef5f47e7e6e5f07b422445e16ef374e32973507"
+    },
+    "rows": [
+      {
+        "id": "gpt-oss-20b-sft-par-ep1",
+        "ranks": 8,
+        "data_parallel_size": 8,
+        "expert_parallel_size": 1,
+        "expert_tensor_parallel_size": 1,
+        "tensor_parallel_size": 1,
+        "context_parallel_size": 1,
+        "gradient_checkpointing": true,
+        "model": {
+          "id": "unsloth/gpt-oss-20b-BF16",
+          "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+        },
+        "dataset": {
+          "id": "HuggingFaceH4/ultrachat_200k",
+          "config": null,
+          "split": "train_sft",
+          "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+        },
+        "config_sha256": "647859653f73042b40e42d4285ad7615ffb94b56bfcda7357b84c4a0c4329d19",
+        "steps": 25,
+        "points": [
+          {
+            "seq": 1024,
+            "canonical_rows": 6400,
+            "search_cap_batch": 32,
+            "canonical_tokens": 6553600,
+            "batch1_rows_consumed": 200
+          },
+          {
+            "seq": 2048,
+            "canonical_rows": 6400,
+            "search_cap_batch": 32,
+            "canonical_tokens": 13107200,
+            "batch1_rows_consumed": 200
+          },
+          {
+            "seq": 4096,
+            "canonical_rows": 6400,
+            "search_cap_batch": 32,
+            "canonical_tokens": 26214400,
+            "batch1_rows_consumed": 200
+          },
+          {
+            "seq": 8192,
+            "canonical_rows": 6400,
+            "search_cap_batch": 32,
+            "canonical_tokens": 52428800,
+            "batch1_rows_consumed": 200
+          },
+          {
+            "seq": 16384,
+            "canonical_rows": 6400,
+            "search_cap_batch": 32,
+            "canonical_tokens": 104857600,
+            "batch1_rows_consumed": 200
+          },
+          {
+            "seq": 32768,
+            "canonical_rows": 6400,
+            "search_cap_batch": 32,
+            "canonical_tokens": 209715200,
+            "batch1_rows_consumed": 200
+          }
+        ]
+      }
+    ],
+    "models": {
+      "unsloth/gpt-oss-20b-BF16": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+    },
+    "total_canonical_tokens": 412876800,
+    "logical_ids_labels_int32_bytes": 3303014400,
+    "size_note": "Logical token/label bytes only; canonical JSON, Arrow masks/metadata, HF caches and weights are additional.",
+    "protocol_note": "Official data size is the complete search-cap dataset even for measure batch1. No prefix truncation, row edits or custom sharding."
+  },
+  "prepared": {
+    "gpt-oss-20b-sft-par-ep1": {
+      "1024": {
+        "canonical_sha256": "5df81b4555e49ea22b779664080ac871f624b1ec4dccc0d16bfdcd8faffd29b1",
+        "build": {
+          "row": "gpt-oss-20b-sft-par-ep1",
+          "model": {
+            "id": "unsloth/gpt-oss-20b-BF16",
+            "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+          },
+          "dataset": {
+            "id": "HuggingFaceH4/ultrachat_200k",
+            "config": null,
+            "split": "train_sft",
+            "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+          },
+          "seq": 1024,
+          "rows": 6400,
+          "data_parallel_size": 8,
+          "sha256": "5df81b4555e49ea22b779664080ac871f624b1ec4dccc0d16bfdcd8faffd29b1"
+        },
+        "files": 54,
+        "bytes": 123047314
+      },
+      "2048": {
+        "canonical_sha256": "c4c6beff7dd5c1df9d19acab166e9dde90acde55c3e8720cc1344eb995eff72e",
+        "build": {
+          "row": "gpt-oss-20b-sft-par-ep1",
+          "model": {
+            "id": "unsloth/gpt-oss-20b-BF16",
+            "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+          },
+          "dataset": {
+            "id": "HuggingFaceH4/ultrachat_200k",
+            "config": null,
+            "split": "train_sft",
+            "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+          },
+          "seq": 2048,
+          "rows": 6400,
+          "data_parallel_size": 8,
+          "sha256": "c4c6beff7dd5c1df9d19acab166e9dde90acde55c3e8720cc1344eb995eff72e"
+        },
+        "files": 54,
+        "bytes": 245566070
+      },
+      "4096": {
+        "canonical_sha256": "7c035f0c7f1b9b3b4fef5143622f866210521078ac47a2b33a48ac691b5d85b0",
+        "build": {
+          "row": "gpt-oss-20b-sft-par-ep1",
+          "model": {
+            "id": "unsloth/gpt-oss-20b-BF16",
+            "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+          },
+          "dataset": {
+            "id": "HuggingFaceH4/ultrachat_200k",
+            "config": null,
+            "split": "train_sft",
+            "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+          },
+          "seq": 4096,
+          "rows": 6400,
+          "data_parallel_size": 8,
+          "sha256": "7c035f0c7f1b9b3b4fef5143622f866210521078ac47a2b33a48ac691b5d85b0"
+        },
+        "files": 54,
+        "bytes": 490579933
+      },
+      "8192": {
+        "canonical_sha256": "24c4a9b100e6c8e0177dad69d371a9ebab04ab4b7c32cb79dbdb87b7df1650d9",
+        "build": {
+          "row": "gpt-oss-20b-sft-par-ep1",
+          "model": {
+            "id": "unsloth/gpt-oss-20b-BF16",
+            "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+          },
+          "dataset": {
+            "id": "HuggingFaceH4/ultrachat_200k",
+            "config": null,
+            "split": "train_sft",
+            "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+          },
+          "seq": 8192,
+          "rows": 6400,
+          "data_parallel_size": 8,
+          "sha256": "24c4a9b100e6c8e0177dad69d371a9ebab04ab4b7c32cb79dbdb87b7df1650d9"
+        },
+        "files": 54,
+        "bytes": 980642215
+      },
+      "16384": {
+        "canonical_sha256": "e35b8bbf5f1758820a5525cd1a7a3639cf9d767d12178d80191ec0136f23bf85",
+        "build": {
+          "row": "gpt-oss-20b-sft-par-ep1",
+          "model": {
+            "id": "unsloth/gpt-oss-20b-BF16",
+            "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+          },
+          "dataset": {
+            "id": "HuggingFaceH4/ultrachat_200k",
+            "config": null,
+            "split": "train_sft",
+            "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+          },
+          "seq": 16384,
+          "rows": 6400,
+          "data_parallel_size": 8,
+          "sha256": "e35b8bbf5f1758820a5525cd1a7a3639cf9d767d12178d80191ec0136f23bf85"
+        },
+        "files": 54,
+        "bytes": 1960653435
+      },
+      "32768": {
+        "canonical_sha256": "4e501ed25e30880cf11e45249c18f509b87e05ac5ac1e75840a11758f5bf020c",
+        "build": {
+          "row": "gpt-oss-20b-sft-par-ep1",
+          "model": {
+            "id": "unsloth/gpt-oss-20b-BF16",
+            "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+          },
+          "dataset": {
+            "id": "HuggingFaceH4/ultrachat_200k",
+            "config": null,
+            "split": "train_sft",
+            "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+          },
+          "seq": 32768,
+          "rows": 6400,
+          "data_parallel_size": 8,
+          "sha256": "4e501ed25e30880cf11e45249c18f509b87e05ac5ac1e75840a11758f5bf020c"
+        },
+        "files": 54,
+        "bytes": 3920711414
+      }
+    }
+  },
+  "complete": true,
+  "cached": {
+    "1024": {
+      "canonical_sha256": "5df81b4555e49ea22b779664080ac871f624b1ec4dccc0d16bfdcd8faffd29b1",
+      "build": {
+        "row": "gpt-oss-20b-sft-par-ep1",
+        "model": {
+          "id": "unsloth/gpt-oss-20b-BF16",
+          "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+        },
+        "dataset": {
+          "id": "HuggingFaceH4/ultrachat_200k",
+          "config": null,
+          "split": "train_sft",
+          "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+        },
+        "seq": 1024,
+        "rows": 6400,
+        "data_parallel_size": 8,
+        "sha256": "5df81b4555e49ea22b779664080ac871f624b1ec4dccc0d16bfdcd8faffd29b1"
+      },
+      "files": 54,
+      "bytes": 123047314
+    },
+    "2048": {
+      "canonical_sha256": "c4c6beff7dd5c1df9d19acab166e9dde90acde55c3e8720cc1344eb995eff72e",
+      "build": {
+        "row": "gpt-oss-20b-sft-par-ep1",
+        "model": {
+          "id": "unsloth/gpt-oss-20b-BF16",
+          "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+        },
+        "dataset": {
+          "id": "HuggingFaceH4/ultrachat_200k",
+          "config": null,
+          "split": "train_sft",
+          "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+        },
+        "seq": 2048,
+        "rows": 6400,
+        "data_parallel_size": 8,
+        "sha256": "c4c6beff7dd5c1df9d19acab166e9dde90acde55c3e8720cc1344eb995eff72e"
+      },
+      "files": 54,
+      "bytes": 245566070
+    },
+    "4096": {
+      "canonical_sha256": "7c035f0c7f1b9b3b4fef5143622f866210521078ac47a2b33a48ac691b5d85b0",
+      "build": {
+        "row": "gpt-oss-20b-sft-par-ep1",
+        "model": {
+          "id": "unsloth/gpt-oss-20b-BF16",
+          "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+        },
+        "dataset": {
+          "id": "HuggingFaceH4/ultrachat_200k",
+          "config": null,
+          "split": "train_sft",
+          "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+        },
+        "seq": 4096,
+        "rows": 6400,
+        "data_parallel_size": 8,
+        "sha256": "7c035f0c7f1b9b3b4fef5143622f866210521078ac47a2b33a48ac691b5d85b0"
+      },
+      "files": 54,
+      "bytes": 490579933
+    },
+    "8192": {
+      "canonical_sha256": "24c4a9b100e6c8e0177dad69d371a9ebab04ab4b7c32cb79dbdb87b7df1650d9",
+      "build": {
+        "row": "gpt-oss-20b-sft-par-ep1",
+        "model": {
+          "id": "unsloth/gpt-oss-20b-BF16",
+          "revision": "cc89b3e7fd423253264883a80a4fa5abc619649f"
+        },
+        "dataset": {
+          "id": "HuggingFaceH4/ultrachat_200k",
+          "config": null,
+          "split": "train_sft",
+          "revision": "8049631c405ae6576f93f445c6b8166f76f5505a"
+        },
+        "seq": 8192,
+        "rows": 6400,
+        "data_parallel_size": 8,
+        "sha256": "24c4a9b100e6c8e0177dad69d371a9ebab04ab4b7c32cb79dbdb87b7df1650d9"
+      },
+      "files": 54,
+      "bytes": 980642215
+    }
+  },
+  "preserved_incomplete": [
+    {
+      "seq": 16384,
+      "path": "/submission/final-20261212/cpu-ep1-01/preserved-incomplete-s16384",
+      "files": [
+        {
+          "path": "canonical.jsonl",
+          "bytes": 1015642689
+        }
+      ]
+    }
+  ],
+  "worker_sha256": "84dd43c049627f1c796022133832a005b6f15c332238f1d1ec1590c4f3cdf567",
+  "started": 1797114793.3518958,
+  "local_scratch": "/tmp/halo-final-prepare",
+  "command": [
+    "/usr/bin/python",
+    "-B",
+    "scripts/benchmarks/reference/compare.py",
+    "data",
+    "gpt-oss-20b-sft-par-ep1",
+    "--root",
+    "/tmp/halo-final-prepare/data-root",
+    "--seq",
+    "16384",
+    "--seq",
+    "32768"
+  ],
+  "missing_lengths": [
+    16384,
+    32768
+  ],
+  "returncode": 0,
+  "published": [
+    16384,
+    32768
+  ],
+  "finished": 1797116410.1973603
+}

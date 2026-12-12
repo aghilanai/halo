@@ -22,7 +22,7 @@ Four GB200 GPUs; BF16 EP1/FSDP2; batch 16 per rank/global 64; accumulation one; 
 
 ## Reproduction and limits
 
-The [report and launch records](artifacts/arm64-20261204/checkpoint-production/RESULT.json) preserve the local commands and source pins. The write-up gives the planned common base/candidate command. An eligible x86 rerun, the required length/batch matrix and clean public-image reproduction remain incomplete, so `run.command`, `run.hardware` and official `result` fields remain empty. Fixed-length reference rows exercise bias fusion but offer no padding-removal opportunity.
+The [report and launch records](artifacts/arm64-20261204/checkpoint-production/RESULT.json) preserve the local commands and source pins. The write-up gives the planned common base/candidate command. Clean base and d109 reproduction now pass on eight x86 B200s. A preliminary canonical 1024x1 comparison passed correctness but regressed to 0.9203596474101808× baseline throughput (manifest `extra.modal_preliminary_smoke`). The complete length/batch matrix is running, so the official result fields remain empty. Fixed-length reference rows exercise bias fusion but offer no padding-removal opportunity.
 
 Full-model trajectories differ; short runs do not establish long-run convergence. MXFP8, CuTeMoK and newer Qwen prototypes are research artifacts and contribute no claimed GPT-OSS gain.
 
