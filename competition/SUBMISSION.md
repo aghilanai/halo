@@ -28,8 +28,8 @@ Full-model trajectories differ; short runs do not establish long-run convergence
 
 ## Reuse and platforms
 
-Built on Halo and its existing PyTorch, Triton, Transformers, FlashAttention and Liger stack, with OpenAI weights and UltraChat data. The write-up and manifest credit exploratory dependencies separately. The participant confirmed no additional work to credit. Measurements used the local ARM64 GB200 node; Modal is used for submission preparation and planned x86 validation. No partner track is claimed.
+Built on Halo and its existing PyTorch, Triton, Transformers, FlashAttention and Liger stack, with OpenAI weights and UltraChat data. The write-up and manifest credit exploratory dependencies separately. The participant confirmed no additional work to credit. Measurements used the local ARM64 GB200 node; Modal is used for submission preparation and planned x86 validation. Modal partner-track finalization is in progress. Sanitized public agent interaction excerpts are included.
 
 ## Acknowledgment
 
-Rules and Terms read and accepted by @aghilanai on 2026-12-01; App access on both repositories confirmed. Submission preparation and private progress pushes are authorized. The current cutoff is December 14 at 07:59 UTC.
+Rules and Terms read and accepted by @aghilanai on 2026-12-01; App access on both repositories confirmed. Final submission and public publication were authorized on 2026-12-12. The current cutoff is December 14 at 07:59 UTC.

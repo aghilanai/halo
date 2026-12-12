@@ -148,7 +148,7 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
+trajectories: ["competition/trajectories/halo-public-interactions.tar.gz"]
 builds_on:
   - "White Circle Halo at 37fee13fca39a47b7ee4d3b357ec468f66b514ff, including grouped GEMMs, GLU derivatives, routing, FSDP and the training loop: https://github.com/whitecircle/halo"
   - "Existing training stack: PyTorch 2.11.0+cu130 native grouped MM, Triton 3.6.0+git5d72932fc5.nv26.3, Transformers 5.24.1, FlashAttention-4 4.0.0b37, CUTLASS DSL 4.6.2 and Liger-Kernel 0.8.4; standalone comparison also uses QuACK 0.6.4. Source links and local image digest in competition/WRITEUP.md"
@@ -162,7 +162,7 @@ writeup: ""         # address of your writeup on your HuggingFace Space or on Lo
                     # a "Platforms used" section.
 artifacts: ["competition/artifacts/arm64-20261204", "competition/artifacts/research-20261208", "competition/artifacts/preparation-20261208"]
 agents: [{name: "Codex", model: "GPT-6"}]
-notes: "Submission preparation resumed at participant request on 2026-12-08; final_review remains false. Measured code is 9631d7fc524046c4230e051975260ffb39f7310e against base_commit; d1099a05fbbdb2fff704645a3eeed76978b12589 later adds the baseline-compatible environment opt-in. Local ARM64 evidence is separated in extra; official result and run.command/hardware remain empty pending eligible measurement. Reused-work confirmation is recorded. competition/WRITEUP.md is prepared privately; public hosting and final public branch are pending. Historical absolute paths are provenance, not a portable rerun."
+notes: "Final submission and public publication authorized by the participant on 2026-12-12; eligible Modal validation is in progress and final_review remains false pending results. Measured code is 9631d7fc524046c4230e051975260ffb39f7310e against base_commit; d1099a05fbbdb2fff704645a3eeed76978b12589 later adds the baseline-compatible environment opt-in. Local ARM64 evidence is separated in extra; official result and run.command/hardware remain empty pending eligible measurement. Reused-work confirmation is recorded. competition/WRITEUP.md is prepared privately; public hosting and final public branch are pending. Historical absolute paths are provenance, not a portable rerun."
 limitations: "GB200 ARM64 and the custom image are not listed eligible hardware/image. Required SFT sequence-length/batch matrix and clean public-image base/change reproduction are incomplete. Local total gain includes disabling gradient checkpointing, with higher memory; the same-checkpointing code gain is reported separately. Short full-model trajectories differ and do not establish long-run convergence or held-out quality for noGC. Expert unpadding is limited to supported unpacked BF16 FA4 EP1/ETP1 accumulation-one training. Alternate strategy screens and unsuccessful MXFP8 recipes are retained as exploratory evidence. Raw profiler traces, model tensors, datasets and private correspondence remain local."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
