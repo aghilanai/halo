@@ -1,0 +1,163 @@
+{
+  "point": {
+    "point": "seq 1k, batch 32",
+    "key": "1024x32",
+    "fit_problems": [],
+    "base_fits": true,
+    "base_peak_allocated_gib": 98.15529108047485,
+    "head_fits": true,
+    "head_peak_allocated_gib": 98.15329217910767,
+    "base_rate": 25627.842062592837,
+    "base_repeats": [
+      25577.99295863028,
+      25627.842062592837,
+      25655.185307757416
+    ],
+    "base_time_to_first_step_s": 83.94609928131104,
+    "base_launches": [
+      {
+        "tokens_per_second_per_gpu": 25577.99295863028,
+        "peak_mem_allocated_gib": 98.1519227027893,
+        "peak_mem_reserved_gib": 131.544921875,
+        "time_to_first_step_s": 84.02717566490173,
+        "step1_loss": 5.227626800537109,
+        "loss_mean": 1.1521126478910446,
+        "grad_norm_median": 1.1721555590629578,
+        "dir": null
+      },
+      {
+        "tokens_per_second_per_gpu": 25627.842062592837,
+        "peak_mem_allocated_gib": 98.15260553359985,
+        "peak_mem_reserved_gib": 131.544921875,
+        "time_to_first_step_s": 82.90253806114197,
+        "step1_loss": 5.227626800537109,
+        "loss_mean": 1.1532013242443402,
+        "grad_norm_median": 1.2638692259788513,
+        "dir": null
+      },
+      {
+        "tokens_per_second_per_gpu": 25655.185307757416,
+        "peak_mem_allocated_gib": 98.15529108047485,
+        "peak_mem_reserved_gib": 131.544921875,
+        "time_to_first_step_s": 83.94609928131104,
+        "step1_loss": 5.227626800537109,
+        "loss_mean": 1.150756301979224,
+        "grad_norm_median": 1.174094021320343,
+        "dir": null
+      }
+    ],
+    "head_rate": 26413.13002794213,
+    "head_repeats": [
+      26412.858818165794,
+      26494.94289297587,
+      26413.13002794213
+    ],
+    "head_time_to_first_step_s": 85.83107614517212,
+    "head_launches": [
+      {
+        "tokens_per_second_per_gpu": 26412.858818165794,
+        "peak_mem_allocated_gib": 98.15228700637817,
+        "peak_mem_reserved_gib": 130.056640625,
+        "time_to_first_step_s": 83.14045667648315,
+        "step1_loss": 5.227626800537109,
+        "loss_mean": 1.1530074204007785,
+        "grad_norm_median": 1.2630807161331177,
+        "dir": null
+      },
+      {
+        "tokens_per_second_per_gpu": 26494.94289297587,
+        "peak_mem_allocated_gib": 98.1520562171936,
+        "peak_mem_reserved_gib": 130.056640625,
+        "time_to_first_step_s": 86.68337059020996,
+        "step1_loss": 5.227626800537109,
+        "loss_mean": 1.1539159541328747,
+        "grad_norm_median": 1.3095004558563232,
+        "dir": null
+      },
+      {
+        "tokens_per_second_per_gpu": 26413.13002794213,
+        "peak_mem_allocated_gib": 98.15329217910767,
+        "peak_mem_reserved_gib": 130.056640625,
+        "time_to_first_step_s": 85.83107614517212,
+        "step1_loss": 5.227626800537109,
+        "loss_mean": 1.1533663521210353,
+        "grad_norm_median": 1.2795290350914001,
+        "dir": null
+      }
+    ],
+    "noise_margin": 0.01,
+    "within_noise": false,
+    "speedup": 1.0306419855183797,
+    "checks": {
+      "finite_loss": {
+        "pass": true,
+        "problems": []
+      },
+      "batch_digests": {
+        "pass": true,
+        "problems": []
+      },
+      "order": {
+        "pass": true,
+        "repeats": {}
+      },
+      "data": {
+        "pass": true,
+        "repeats": {}
+      },
+      "step1_loss": {
+        "head": [
+          5.227626800537109,
+          5.227626800537109,
+          5.227626800537109
+        ],
+        "band": [
+          5.175350532531739,
+          5.27990306854248
+        ],
+        "outside": [],
+        "pass": true
+      },
+      "loss_band": {
+        "pass": true,
+        "outside": []
+      },
+      "loss_mean": {
+        "pass": true,
+        "outside": []
+      }
+    }
+  },
+  "single_point_verdict": {
+    "gain": 1.0306419855183797,
+    "points_measured": 1,
+    "points_outside_noise": 1,
+    "points_fit_on_head_only": [],
+    "failed": [],
+    "pass": true
+  },
+  "integrity": {
+    "outcome/base-1": true,
+    "config/base-1": true,
+    "shape/base-1": true,
+    "outcome/base-2": true,
+    "config/base-2": true,
+    "shape/base-2": true,
+    "outcome/base-3": true,
+    "config/base-3": true,
+    "shape/base-3": true,
+    "outcome/head-1": true,
+    "config/head-1": true,
+    "shape/head-1": true,
+    "outcome/head-2": true,
+    "config/head-2": true,
+    "shape/head-2": true,
+    "outcome/head-3": true,
+    "config/head-3": true,
+    "shape/head-3": true
+  },
+  "passed": true,
+  "judge_source": "/workspace/scripts/benchmarks/reference/judging.py",
+  "judge_source_sha256": "9c264a14fd3ab4725260dfc571d1169556bf2efd1415e9d5411c67b224b3ef0d",
+  "qualification": "Incremental completed-point audit only; full stock matrix remains authoritative. Throughput regressions are retained and are not treated as correctness failures."
+}

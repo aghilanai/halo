@@ -1,0 +1,42 @@
+{
+  "measured_commit": "d1099a05fbbdb2fff704645a3eeed76978b12589",
+  "checked_parent_commit": "855ef713f1770fbd534bdd285ddf1bc55f98a343",
+  "checked_utc": "2026-12-13T01:10:17.784456+00:00",
+  "runtime_diff": [],
+  "paths": {
+    "halo": {
+      "measured": "db8c4df9715aaf09ba5ddce3a5f43d5cfe8b7a61",
+      "checked": "db8c4df9715aaf09ba5ddce3a5f43d5cfe8b7a61"
+    },
+    "scripts/training": {
+      "measured": "b14bea4300810a93cb3ab5d584b19c266e7f6b3f",
+      "checked": "b14bea4300810a93cb3ab5d584b19c266e7f6b3f"
+    },
+    "scripts/benchmarks/reference": {
+      "measured": "8e4068347a11e976726b9e82b0f7c29e7334023f",
+      "checked": "8e4068347a11e976726b9e82b0f7c29e7334023f"
+    },
+    "tests/common": {
+      "measured": "048c6337ad0c4479626442d9594cc6e933c9b10b",
+      "checked": "048c6337ad0c4479626442d9594cc6e933c9b10b"
+    },
+    "jinja-templates": {
+      "measured": "518a8b8f09ad290ec3deed6aeb1ce2876715aadd",
+      "checked": "518a8b8f09ad290ec3deed6aeb1ce2876715aadd"
+    },
+    "pyproject.toml": {
+      "measured": "98769ee7f7355ec97e271bb1e5a4669c787a4c26",
+      "checked": "98769ee7f7355ec97e271bb1e5a4669c787a4c26"
+    },
+    "uv.lock": {
+      "measured": "c5c4b4a8adb7cdb53c81ab5f37cc93aad5a044dd",
+      "checked": "c5c4b4a8adb7cdb53c81ab5f37cc93aad5a044dd"
+    },
+    "Dockerfile": {
+      "measured": "4b4ff906585c4624a2539dd4d891d477c42ae9bc",
+      "checked": "4b4ff906585c4624a2539dd4d891d477c42ae9bc"
+    }
+  },
+  "nonruntime_changes": "competition documentation/evidence and standalone scripts/benchmarks/gptoss_grouped_gemm.py only",
+  "final_binding": "The post-commit final validation and public publication receipt bind the final submitted revision separately; this file does not self-reference its own Git commit."
+}

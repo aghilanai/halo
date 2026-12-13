@@ -1,0 +1,78 @@
+{
+  "point": {
+    "point": "seq 2k, batch 32",
+    "key": "2048x32",
+    "fit_problems": [],
+    "base_fits": true,
+    "base_peak_allocated_gib": 139.64533472061157,
+    "head_fits": false,
+    "head_peak_allocated_gib": null,
+    "base_rate": 25748.90661442796,
+    "base_repeats": [
+      25748.90661442796,
+      25775.250981256337,
+      25675.281583462587
+    ],
+    "base_time_to_first_step_s": 88.39801979064941,
+    "base_launches": [
+      {
+        "tokens_per_second_per_gpu": 25748.90661442796,
+        "peak_mem_allocated_gib": 139.64533472061157,
+        "peak_mem_reserved_gib": 155.482421875,
+        "time_to_first_step_s": 88.39801979064941,
+        "step1_loss": 4.996769905090332,
+        "loss_mean": 1.1194711104035378,
+        "grad_norm_median": 0.9218428134918213,
+        "dir": null
+      },
+      {
+        "tokens_per_second_per_gpu": 25775.250981256337,
+        "peak_mem_allocated_gib": 139.64439630508423,
+        "peak_mem_reserved_gib": 155.482421875,
+        "time_to_first_step_s": 89.91795873641968,
+        "step1_loss": 4.996769905090332,
+        "loss_mean": 1.1197959408164024,
+        "grad_norm_median": 0.9416859149932861,
+        "dir": null
+      },
+      {
+        "tokens_per_second_per_gpu": 25675.281583462587,
+        "peak_mem_allocated_gib": 139.64466333389282,
+        "peak_mem_reserved_gib": 155.482421875,
+        "time_to_first_step_s": 84.17985701560974,
+        "step1_loss": 4.996769905090332,
+        "loss_mean": 1.1196125398079555,
+        "grad_norm_median": 0.9223544299602509,
+        "dir": null
+      }
+    ]
+  },
+  "single_point_verdict": {
+    "gain": null,
+    "points_measured": 0,
+    "points_outside_noise": 0,
+    "points_fit_on_head_only": [],
+    "failed": [
+      "seq 2k, batch 32: fits on the base, not on the head"
+    ],
+    "pass": false
+  },
+  "integrity": {
+    "outcome/base-1": true,
+    "config/base-1": true,
+    "shape/base-1": true,
+    "outcome/base-2": true,
+    "config/base-2": true,
+    "shape/base-2": true,
+    "outcome/base-3": true,
+    "config/base-3": true,
+    "shape/base-3": true,
+    "outcome/head-1": true,
+    "outcome/head-2": true,
+    "outcome/head-3": true
+  },
+  "passed": false,
+  "judge_source": "/workspace/scripts/benchmarks/reference/judging.py",
+  "judge_source_sha256": "9c264a14fd3ab4725260dfc571d1169556bf2efd1415e9d5411c67b224b3ef0d",
+  "qualification": "Incremental completed-point audit only; full stock matrix remains authoritative. Throughput regressions are retained and are not treated as correctness failures."
+}

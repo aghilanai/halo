@@ -1,0 +1,1759 @@
+{
+  "status": "failed_incomplete",
+  "reason": "Stock2048x32 basefits/headOOM all3; allocation deliberately stopped; no finalfullmatrixresult",
+  "archives": [
+    {
+      "path": "failed-full04-01.tar.gz",
+      "bytes": 1020352,
+      "sha256": "4be3fa60b8c37b763ee759645cf65cc29a81a03113cfd7112a28bd879ed192b9"
+    },
+    {
+      "path": "failed-full04-02.tar.gz",
+      "bytes": 1303804,
+      "sha256": "4e97c6c7f1c868a3489d1fcd9a39919c7fb7030ce1356c91e0e7a5714a0aab00"
+    },
+    {
+      "path": "failed-full04-03.tar.gz",
+      "bytes": 846056,
+      "sha256": "f76f29c76af7bb3c5fc8951d7b2e6ac4511907d6141f0d253e6afc4568719a3c"
+    }
+  ],
+  "files": [
+    {
+      "path": "DOWNLOAD-MANIFEST.json",
+      "member": "failed-full04/DOWNLOAD-MANIFEST.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 48940,
+      "sha256": "91b43ec0e98db80002a76fa1ba532fd835b1a9c23a6d020732b3ca89e1d3db41"
+    },
+    {
+      "path": "claim.json",
+      "member": "failed-full04/claim.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 401,
+      "sha256": "85f7466bcb55b3d234e7e39545b0da4372b48acd74204ff9b86005be0e54c129"
+    },
+    {
+      "path": "comparison/1024x1/base-1/config.yaml",
+      "member": "failed-full04/comparison/1024x1/base-1/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "3a0e3230b7cb768b87c5ece6d1eb67ca95c2fa087a387512e9b63f99aefbcff4"
+    },
+    {
+      "path": "comparison/1024x1/base-1/launch.json",
+      "member": "failed-full04/comparison/1024x1/base-1/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "678ac9634f0f59c6601de58a5c1ab6d4d156436f7098ab495789c0fbe2751b02"
+    },
+    {
+      "path": "comparison/1024x1/base-1/launch.log",
+      "member": "failed-full04/comparison/1024x1/base-1/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 164002,
+      "sha256": "5f45c597b9847450baf9dce81c9c7898257d25e6ea3c54846ff457093a13f295"
+    },
+    {
+      "path": "comparison/1024x1/base-1/recording.json",
+      "member": "failed-full04/comparison/1024x1/base-1/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14464,
+      "sha256": "5dfedd2e8a81006ce3aba23b1780402a166d584362644568e62b3736e2b1d38f"
+    },
+    {
+      "path": "comparison/1024x1/base-2/config.yaml",
+      "member": "failed-full04/comparison/1024x1/base-2/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "3a6d5b6e473831f9c6aff2e2af2ed0e139075d5cdd3e6e38dd0ab7af88b7a818"
+    },
+    {
+      "path": "comparison/1024x1/base-2/launch.json",
+      "member": "failed-full04/comparison/1024x1/base-2/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 116,
+      "sha256": "f57478089db08222d249549d42ccd9f2cf71a55a47a501c0f7a9ceac04407b86"
+    },
+    {
+      "path": "comparison/1024x1/base-2/launch.log",
+      "member": "failed-full04/comparison/1024x1/base-2/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 163420,
+      "sha256": "a95be069f4ee2677d48816452d2afccc1dd2b08480ace29c4e8be29d2f26e82a"
+    },
+    {
+      "path": "comparison/1024x1/base-2/recording.json",
+      "member": "failed-full04/comparison/1024x1/base-2/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14469,
+      "sha256": "a00f14a66f89e08dda25471d8830dad9b3311b0faa7eb5e500b2ccc02ec178fe"
+    },
+    {
+      "path": "comparison/1024x1/base-3/config.yaml",
+      "member": "failed-full04/comparison/1024x1/base-3/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "4c85ac5eada35e9a8f1a72fcee327fb045fa6bf7242dbe47beb2021b03d5292d"
+    },
+    {
+      "path": "comparison/1024x1/base-3/launch.json",
+      "member": "failed-full04/comparison/1024x1/base-3/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 116,
+      "sha256": "12f7480a30b2d70e3746ee6769debe94d08dec65bd86f456fe9e01d0d0fc1087"
+    },
+    {
+      "path": "comparison/1024x1/base-3/launch.log",
+      "member": "failed-full04/comparison/1024x1/base-3/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 162789,
+      "sha256": "3dbe6c575ac7c8e632cde675269eb35ba7e90cde56692dc03d4669dda886d046"
+    },
+    {
+      "path": "comparison/1024x1/base-3/recording.json",
+      "member": "failed-full04/comparison/1024x1/base-3/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14468,
+      "sha256": "37cacd6968fd507e37d507b296bae750331a28c14cb81c8cc07a3acb4ce0a90d"
+    },
+    {
+      "path": "comparison/1024x1/head-1/config.yaml",
+      "member": "failed-full04/comparison/1024x1/head-1/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "3e90d827924bac51f1e670580c06eda7c4e5908ef1d1f14cad9156a8ba562eaa"
+    },
+    {
+      "path": "comparison/1024x1/head-1/launch.json",
+      "member": "failed-full04/comparison/1024x1/head-1/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 116,
+      "sha256": "604590c42bd2c00ca784b66d1d3101dcab7fcf60a8941d0107c4f2c17e5a840f"
+    },
+    {
+      "path": "comparison/1024x1/head-1/launch.log",
+      "member": "failed-full04/comparison/1024x1/head-1/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 162885,
+      "sha256": "a26df2b9eaea05973e361f812b410991e470e0a451db94570c9109c613a54efc"
+    },
+    {
+      "path": "comparison/1024x1/head-1/recording.json",
+      "member": "failed-full04/comparison/1024x1/head-1/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14514,
+      "sha256": "7b28c2b79aca97ceed60e5c36c068ae26f48e6dbd72386dfdc3c81d34d0411c8"
+    },
+    {
+      "path": "comparison/1024x1/head-2/config.yaml",
+      "member": "failed-full04/comparison/1024x1/head-2/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "0ee6d9935ae1480f0d0af594f6823c47bbd038751b24c7fc98b8dc5e08011468"
+    },
+    {
+      "path": "comparison/1024x1/head-2/launch.json",
+      "member": "failed-full04/comparison/1024x1/head-2/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 116,
+      "sha256": "6c4b6584f309d37ffd9e309324d9630400c4be4451bba1a56530f2a1bd89214a"
+    },
+    {
+      "path": "comparison/1024x1/head-2/launch.log",
+      "member": "failed-full04/comparison/1024x1/head-2/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 162411,
+      "sha256": "83e4662807b36cc8bf999f4ba46816c64927288d0188e9c6d55db5b1cd8f7848"
+    },
+    {
+      "path": "comparison/1024x1/head-2/recording.json",
+      "member": "failed-full04/comparison/1024x1/head-2/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14503,
+      "sha256": "6b4434e788ddf4aff96623283e57acd0954742467a7933337e3a28d1e693b090"
+    },
+    {
+      "path": "comparison/1024x1/head-3/config.yaml",
+      "member": "failed-full04/comparison/1024x1/head-3/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "57f1666453be3743c07611049a508c4fde2251d06745d0f08994a2bf83cd17cf"
+    },
+    {
+      "path": "comparison/1024x1/head-3/launch.json",
+      "member": "failed-full04/comparison/1024x1/head-3/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "c5c2e4375be3af4a81f86b16a3babd1283320fc31a4b95f497d8a79c87abddaf"
+    },
+    {
+      "path": "comparison/1024x1/head-3/launch.log",
+      "member": "failed-full04/comparison/1024x1/head-3/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 164277,
+      "sha256": "991eaf59038af06cbf27dd32855837891e15d030d421eeb0cc972c4ccfcb434d"
+    },
+    {
+      "path": "comparison/1024x1/head-3/recording.json",
+      "member": "failed-full04/comparison/1024x1/head-3/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14511,
+      "sha256": "6626dac0688f2d1d95079d43fb9ef15a2967b7ae59fde668d76c25eec315bd89"
+    },
+    {
+      "path": "comparison/1024x1/warm-up-base/config.yaml",
+      "member": "failed-full04/comparison/1024x1/warm-up-base/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1862,
+      "sha256": "db750047d4994f6c28ed0918072b4d89d004d869394c52aba57c8b99cf37bce6"
+    },
+    {
+      "path": "comparison/1024x1/warm-up-base/launch.json",
+      "member": "failed-full04/comparison/1024x1/warm-up-base/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 116,
+      "sha256": "d5b90e4d2830ce6f29f68952abf6f4844a1d07def9f2f500c4e461d5e6dcf672"
+    },
+    {
+      "path": "comparison/1024x1/warm-up-base/launch.log",
+      "member": "failed-full04/comparison/1024x1/warm-up-base/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 162658,
+      "sha256": "0d3892e23d8c544bac890393513627c560487415ab3cc36a9fc7f350a6ed3d10"
+    },
+    {
+      "path": "comparison/1024x1/warm-up-base/recording.json",
+      "member": "failed-full04/comparison/1024x1/warm-up-base/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14475,
+      "sha256": "87a18dd25875289fd2c9c21e9a3f80c09f108da69e71dab967644e067b2f836f"
+    },
+    {
+      "path": "comparison/1024x1/warm-up-head/config.yaml",
+      "member": "failed-full04/comparison/1024x1/warm-up-head/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1862,
+      "sha256": "18f6e2d600905ec6c48cc0a95a12b6d42ed3c5d5552add7ba3458271ec87ade4"
+    },
+    {
+      "path": "comparison/1024x1/warm-up-head/launch.json",
+      "member": "failed-full04/comparison/1024x1/warm-up-head/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "cb5d3bb74b997b855333a0b0eef3639ed89dafcab4f4eb1eaa50c1d85d2c2573"
+    },
+    {
+      "path": "comparison/1024x1/warm-up-head/launch.log",
+      "member": "failed-full04/comparison/1024x1/warm-up-head/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 163791,
+      "sha256": "6fef0f625f324f3b1c8b86488a326d7cab86f4eebd2724eb9667858609c6a065"
+    },
+    {
+      "path": "comparison/1024x1/warm-up-head/recording.json",
+      "member": "failed-full04/comparison/1024x1/warm-up-head/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14502,
+      "sha256": "a7f6f39ddb8c7db245ea813b8df0bdaa56457a146bd92d4e752f1d1397f0c722"
+    },
+    {
+      "path": "comparison/1024x32/base-1/config.yaml",
+      "member": "failed-full04/comparison/1024x32/base-1/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1858,
+      "sha256": "eb8ee593ba4b0bf6b5581b96dce65b596f304e18e022547c335d1152c503a1ef"
+    },
+    {
+      "path": "comparison/1024x32/base-1/launch.json",
+      "member": "failed-full04/comparison/1024x32/base-1/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "52ee21c688bd4a61f123b8823801f031455475bc32b0b8b0bea2b36eb472ac3c"
+    },
+    {
+      "path": "comparison/1024x32/base-1/launch.log",
+      "member": "failed-full04/comparison/1024x32/base-1/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 163901,
+      "sha256": "feeb5ff05296c1232df97f6be6e7de7d6af30c45789746f0895ec80cff2cfe89"
+    },
+    {
+      "path": "comparison/1024x32/base-1/recording.json",
+      "member": "failed-full04/comparison/1024x32/base-1/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 75768,
+      "sha256": "96a4d8c6ad672155501e6fc1af2aafa4923d00cc8ed2219cb7e148e15448b89b"
+    },
+    {
+      "path": "comparison/1024x32/base-2/config.yaml",
+      "member": "failed-full04/comparison/1024x32/base-2/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1858,
+      "sha256": "fe6afa4725e433be72a0ef3e831a97e3394e7a22f3f5568b4eef7c94ca691c0b"
+    },
+    {
+      "path": "comparison/1024x32/base-2/launch.json",
+      "member": "failed-full04/comparison/1024x32/base-2/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "5614783fa68496f3a5a3a85f1c629ad376426b24da9a58e511188956c21043a1"
+    },
+    {
+      "path": "comparison/1024x32/base-2/launch.log",
+      "member": "failed-full04/comparison/1024x32/base-2/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 163387,
+      "sha256": "cd21dd4cdb7ad25e56e6928bd2f46bc51a924c09249dd4c06d948e04be969647"
+    },
+    {
+      "path": "comparison/1024x32/base-2/recording.json",
+      "member": "failed-full04/comparison/1024x32/base-2/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 75769,
+      "sha256": "c123bbb9d182a2993c3888cd0be94dad75abe27ec77261666a0b7e8d3a984f2a"
+    },
+    {
+      "path": "comparison/1024x32/base-3/config.yaml",
+      "member": "failed-full04/comparison/1024x32/base-3/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1858,
+      "sha256": "ece3a770824d9e95c3ebfd2a825415a988c593803aebd7dbae48192a2a989d39"
+    },
+    {
+      "path": "comparison/1024x32/base-3/launch.json",
+      "member": "failed-full04/comparison/1024x32/base-3/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "f02ebb5f58ea3607a7dac583ae43475cd427a9b95822bd634d0e2ed7d8722a12"
+    },
+    {
+      "path": "comparison/1024x32/base-3/launch.log",
+      "member": "failed-full04/comparison/1024x32/base-3/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 163386,
+      "sha256": "126e670e9012b817da08512927a4f3738a4156d63df79eb231e6fc79da5d90f0"
+    },
+    {
+      "path": "comparison/1024x32/base-3/recording.json",
+      "member": "failed-full04/comparison/1024x32/base-3/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 75769,
+      "sha256": "ae527e7c9adb576a1fae88bf5a07edcaba5d0838634100da24f1801f6914f9d5"
+    },
+    {
+      "path": "comparison/1024x32/head-1/config.yaml",
+      "member": "failed-full04/comparison/1024x32/head-1/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1858,
+      "sha256": "b6c3d127f440cb5d77d06c8be25eb0d85ca1ffc68638ec28989c938891fa476a"
+    },
+    {
+      "path": "comparison/1024x32/head-1/launch.json",
+      "member": "failed-full04/comparison/1024x32/head-1/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "d9070edf597dc165ce3be4b60a4bc482f14db0ec816a96dce5da861bf50c49c4"
+    },
+    {
+      "path": "comparison/1024x32/head-1/launch.log",
+      "member": "failed-full04/comparison/1024x32/head-1/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 162057,
+      "sha256": "a0fd751b12446f946c262c300ede4a833efbc41765f42650df2fe6500b2ed2b6"
+    },
+    {
+      "path": "comparison/1024x32/head-1/recording.json",
+      "member": "failed-full04/comparison/1024x32/head-1/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 75804,
+      "sha256": "319e024d4b107fccb7b01921f3af748e70d7d41840cc0a9818adc78bb5952d6b"
+    },
+    {
+      "path": "comparison/1024x32/head-2/config.yaml",
+      "member": "failed-full04/comparison/1024x32/head-2/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1858,
+      "sha256": "486f8ca1fd3ccaaa94a47751d958a84ab7bb1751e5e1cd3cef9d085b3bbe1614"
+    },
+    {
+      "path": "comparison/1024x32/head-2/launch.json",
+      "member": "failed-full04/comparison/1024x32/head-2/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "cf2724cb87742e1b222af9f965219cd079c3fb52eeae432f3fe07c8971dae92c"
+    },
+    {
+      "path": "comparison/1024x32/head-2/launch.log",
+      "member": "failed-full04/comparison/1024x32/head-2/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 162662,
+      "sha256": "1cb7c7ec66499e2f80feced41c5899bed6ba3fbbb4f3d8025a2abaacdf034080"
+    },
+    {
+      "path": "comparison/1024x32/head-2/recording.json",
+      "member": "failed-full04/comparison/1024x32/head-2/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 75810,
+      "sha256": "3bebc438dad4d30958b6eee15aa9a5bbfbd7297e6a4625485e5ec82f6a0482b3"
+    },
+    {
+      "path": "comparison/1024x32/head-3/config.yaml",
+      "member": "failed-full04/comparison/1024x32/head-3/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1858,
+      "sha256": "db4dc29485fa9821de9b3ca7524345f000516f629671bad06f1fe1be1c02cb44"
+    },
+    {
+      "path": "comparison/1024x32/head-3/launch.json",
+      "member": "failed-full04/comparison/1024x32/head-3/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "4d7c6b0aeb1de29331ee216e3883e8e039c6ef5ba2fd9367941312d5b6d62e3e"
+    },
+    {
+      "path": "comparison/1024x32/head-3/launch.log",
+      "member": "failed-full04/comparison/1024x32/head-3/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 164399,
+      "sha256": "2b0a63d7531bfe44fdb32c7758439f99702273295093ac9cda0806f32f9ca19c"
+    },
+    {
+      "path": "comparison/1024x32/head-3/recording.json",
+      "member": "failed-full04/comparison/1024x32/head-3/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 75804,
+      "sha256": "fcdfdbbc1ab6d2da7fdaf7bc5db9b96bc359543df54c7472b6d24c26fa441208"
+    },
+    {
+      "path": "comparison/2048x1/base-1/config.yaml",
+      "member": "failed-full04/comparison/2048x1/base-1/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "c84997b6c0f277e92b3f447d7fe84a7bed1877c28d0cfc9bbdbaca3398d7345b"
+    },
+    {
+      "path": "comparison/2048x1/base-1/launch.json",
+      "member": "failed-full04/comparison/2048x1/base-1/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 116,
+      "sha256": "b69501476312449554a8a74a65c09cb1f6e4195f6fed060434989f9c5b29f546"
+    },
+    {
+      "path": "comparison/2048x1/base-1/launch.log",
+      "member": "failed-full04/comparison/2048x1/base-1/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 193757,
+      "sha256": "1586d93bdb672c7b16fc221557f6399b034e158c78e373d30ae5e00e8baac31b"
+    },
+    {
+      "path": "comparison/2048x1/base-1/recording.json",
+      "member": "failed-full04/comparison/2048x1/base-1/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14501,
+      "sha256": "7805539a3d0fab833290394f60b70e7d40b8c486ff85124c2aee2a1b1f472d05"
+    },
+    {
+      "path": "comparison/2048x1/base-2/config.yaml",
+      "member": "failed-full04/comparison/2048x1/base-2/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "610f42aa8ae3abe70191be8564cc6bd2ea69a174514380f2de81d252d2e07d45"
+    },
+    {
+      "path": "comparison/2048x1/base-2/launch.json",
+      "member": "failed-full04/comparison/2048x1/base-2/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "ac5b2928eae9a2034cd263b199511553683effe11510c3ec2a1e54f134246407"
+    },
+    {
+      "path": "comparison/2048x1/base-2/launch.log",
+      "member": "failed-full04/comparison/2048x1/base-2/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 192271,
+      "sha256": "f3ceb699efda16339b8af31abd973d515f67a604173dc46a1c138c772e698bc1"
+    },
+    {
+      "path": "comparison/2048x1/base-2/recording.json",
+      "member": "failed-full04/comparison/2048x1/base-2/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14505,
+      "sha256": "74acbe62b9cc076ccd6f55d1365b910f56134d8db83561e87bf2d354a4365595"
+    },
+    {
+      "path": "comparison/2048x1/base-3/config.yaml",
+      "member": "failed-full04/comparison/2048x1/base-3/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "3d76e3bc461b3724da690b833d956670b88b00962acf4e49b6ebc7d8b38826ea"
+    },
+    {
+      "path": "comparison/2048x1/base-3/launch.json",
+      "member": "failed-full04/comparison/2048x1/base-3/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 116,
+      "sha256": "afecc13428ff40e2e28918c92bbe817f34903cb9eccda978d629cb9599d201e5"
+    },
+    {
+      "path": "comparison/2048x1/base-3/launch.log",
+      "member": "failed-full04/comparison/2048x1/base-3/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 192931,
+      "sha256": "f323500d91126fc43f3f9e5be9a5c68bf986bbb44e9fa76b7d56a4b1171d3548"
+    },
+    {
+      "path": "comparison/2048x1/base-3/recording.json",
+      "member": "failed-full04/comparison/2048x1/base-3/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14499,
+      "sha256": "5f7ddcac898ee05098a11097f6517e2bf860ffe8fb7c45b960e2e3ede0342f71"
+    },
+    {
+      "path": "comparison/2048x1/head-1/config.yaml",
+      "member": "failed-full04/comparison/2048x1/head-1/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "7dadca243c126e2fcc3f4fe3a6f0fbdc03888ecf1de7ce07f994b41740310ff6"
+    },
+    {
+      "path": "comparison/2048x1/head-1/launch.json",
+      "member": "failed-full04/comparison/2048x1/head-1/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 116,
+      "sha256": "8894a791b53904c19cda2e6619732e56c99b4156180d218b98f80aefa1468591"
+    },
+    {
+      "path": "comparison/2048x1/head-1/launch.log",
+      "member": "failed-full04/comparison/2048x1/head-1/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 192520,
+      "sha256": "5a5b942be2ed8edaaadddfb953b58726581c3702d9ffcbf21462b923a47a2aa0"
+    },
+    {
+      "path": "comparison/2048x1/head-1/recording.json",
+      "member": "failed-full04/comparison/2048x1/head-1/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14545,
+      "sha256": "bf3145a08ecb2cfb415a8722650edbc72a866425654949a0b1ecd17e6e7a739d"
+    },
+    {
+      "path": "comparison/2048x1/head-2/config.yaml",
+      "member": "failed-full04/comparison/2048x1/head-2/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "46a990f0e2a7c8d5aa000aae88a7114d9c42bbfa022e25f6c7a0e1a52c8aa00b"
+    },
+    {
+      "path": "comparison/2048x1/head-2/launch.json",
+      "member": "failed-full04/comparison/2048x1/head-2/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 116,
+      "sha256": "968ae6d5f9fdc6cc8ca5929075f6fbcc3992a4913fc888eb014979606045c0dd"
+    },
+    {
+      "path": "comparison/2048x1/head-2/launch.log",
+      "member": "failed-full04/comparison/2048x1/head-2/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 194655,
+      "sha256": "adbd8a66fe14289463b9981bbd59b54acbb8d37f4b74220b41452983a6a75335"
+    },
+    {
+      "path": "comparison/2048x1/head-2/recording.json",
+      "member": "failed-full04/comparison/2048x1/head-2/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14540,
+      "sha256": "dfce4f07879d4e48fb908191aceca66d0775a288f64ea12f2521434ef9c8f7e3"
+    },
+    {
+      "path": "comparison/2048x1/head-3/config.yaml",
+      "member": "failed-full04/comparison/2048x1/head-3/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "7bdb21bba5c5b45ff79816f6639c956cac01849ba4d10c42fd2053e4ae6b1eaa"
+    },
+    {
+      "path": "comparison/2048x1/head-3/launch.json",
+      "member": "failed-full04/comparison/2048x1/head-3/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 116,
+      "sha256": "8d051037590b4dc7eeee7aa0bf62733a5ae765a82fddae0d686c74bf74012561"
+    },
+    {
+      "path": "comparison/2048x1/head-3/launch.log",
+      "member": "failed-full04/comparison/2048x1/head-3/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 192876,
+      "sha256": "398b4bb4190f7df16075d2ec688554d5200e311bdb7454a9a606bd77fd81d8af"
+    },
+    {
+      "path": "comparison/2048x1/head-3/recording.json",
+      "member": "failed-full04/comparison/2048x1/head-3/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14541,
+      "sha256": "c7a9da9f9631b8b5c1e9e2be679450a2744e61fd32a4d020917bb8de51e2f256"
+    },
+    {
+      "path": "comparison/2048x32/base-1/config.yaml",
+      "member": "failed-full04/comparison/2048x32/base-1/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1858,
+      "sha256": "7c04432599a7547538da2ec46e8e304e29edcd4543d847af5429c085d13f8c2c"
+    },
+    {
+      "path": "comparison/2048x32/base-1/launch.json",
+      "member": "failed-full04/comparison/2048x32/base-1/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "e537d89529d58b269a35db0a51677c25e2e21157e92b9ef5b603cfc52529f54e"
+    },
+    {
+      "path": "comparison/2048x32/base-1/launch.log",
+      "member": "failed-full04/comparison/2048x32/base-1/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 193618,
+      "sha256": "080b532d370835e08a875176858b57a84432e337aa926b0220429ff52795b1b0"
+    },
+    {
+      "path": "comparison/2048x32/base-1/recording.json",
+      "member": "failed-full04/comparison/2048x32/base-1/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 75775,
+      "sha256": "9aeed3ad1fccdc861fad8571c179d1b21830c54a7652c1855a602217be4898d8"
+    },
+    {
+      "path": "comparison/2048x32/base-2/config.yaml",
+      "member": "failed-full04/comparison/2048x32/base-2/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1858,
+      "sha256": "b475a574adec2cf72b1e8826968e945b8f376c8fea39815ddd84e9477be2c75a"
+    },
+    {
+      "path": "comparison/2048x32/base-2/launch.json",
+      "member": "failed-full04/comparison/2048x32/base-2/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "1aebd90e11928a57b2e1adadd4aab124f74435fa9c66854166003da176dfdc23"
+    },
+    {
+      "path": "comparison/2048x32/base-2/launch.log",
+      "member": "failed-full04/comparison/2048x32/base-2/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 195232,
+      "sha256": "d4eedebe5f8cae0dedc6b9709b22675a69b776102e3937b41f8e83cc9167d5bd"
+    },
+    {
+      "path": "comparison/2048x32/base-2/recording.json",
+      "member": "failed-full04/comparison/2048x32/base-2/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 75761,
+      "sha256": "95809d0b072c3a585dc846186afc4d8595cc67c55012ae1d5b98fc7b75d77b17"
+    },
+    {
+      "path": "comparison/2048x32/base-3/config.yaml",
+      "member": "failed-full04/comparison/2048x32/base-3/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1858,
+      "sha256": "bddb8340bdbfc8f701571b426598014839f4154a0303f329ad026ccf2e111400"
+    },
+    {
+      "path": "comparison/2048x32/base-3/launch.json",
+      "member": "failed-full04/comparison/2048x32/base-3/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "4e294a99de1ac8e82f2c032c4d1eff529ccc5e9d12bb30ef0cd38027621bc6d7"
+    },
+    {
+      "path": "comparison/2048x32/base-3/launch.log",
+      "member": "failed-full04/comparison/2048x32/base-3/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 193566,
+      "sha256": "cb0c2011f596a37d2e1f58feb16655f5b83adaefeb03cab3ef9efd8dcfc67a75"
+    },
+    {
+      "path": "comparison/2048x32/base-3/recording.json",
+      "member": "failed-full04/comparison/2048x32/base-3/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 75770,
+      "sha256": "9b97d49c36617d5d2ad71f420c71bdd6419e9df34332d8caa0ca4a62d2655801"
+    },
+    {
+      "path": "comparison/2048x32/head-1/config.yaml",
+      "member": "failed-full04/comparison/2048x32/head-1/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1858,
+      "sha256": "3332f5b1ddb6fdfe17e72467362988c356e718b73f296bf964b5e52f7cf60990"
+    },
+    {
+      "path": "comparison/2048x32/head-1/launch.json",
+      "member": "failed-full04/comparison/2048x32/head-1/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 124,
+      "sha256": "4d4bf381e05a1c9c2f0814585bc998889e586e975fd66ef645b9c34ea0fa0d19"
+    },
+    {
+      "path": "comparison/2048x32/head-1/launch.log",
+      "member": "failed-full04/comparison/2048x32/head-1/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 218407,
+      "sha256": "d4a066835e8749ec13ca47216b045b79c820f811ea61dd9e043bba8df6e80a03"
+    },
+    {
+      "path": "comparison/2048x32/head-2/config.yaml",
+      "member": "failed-full04/comparison/2048x32/head-2/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1858,
+      "sha256": "fa77214fc5d0a623080df373ea2371b2f343de57890b691dbe0791a0ededfdf2"
+    },
+    {
+      "path": "comparison/2048x32/head-2/launch.json",
+      "member": "failed-full04/comparison/2048x32/head-2/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 124,
+      "sha256": "cd311286f9aa0660e0d5f51a6eca2ec4b8d1d30511263505a61cdd8529b8e0b5"
+    },
+    {
+      "path": "comparison/2048x32/head-2/launch.log",
+      "member": "failed-full04/comparison/2048x32/head-2/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 219598,
+      "sha256": "4be4a2b624f5c0d9826f48053ab97b4114d8b41f9a0943aa7a2286e6a38c792b"
+    },
+    {
+      "path": "comparison/2048x32/head-3/config.yaml",
+      "member": "failed-full04/comparison/2048x32/head-3/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1858,
+      "sha256": "d3090a26e27f98407e6fd341b6a9e74490ad85e3af19cd07df0cb25792038e14"
+    },
+    {
+      "path": "comparison/2048x32/head-3/launch.json",
+      "member": "failed-full04/comparison/2048x32/head-3/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 124,
+      "sha256": "bfb87a2e526384b13a25800978e934efaa4011e31fffed0e30593c2dffddfe85"
+    },
+    {
+      "path": "comparison/2048x32/head-3/launch.log",
+      "member": "failed-full04/comparison/2048x32/head-3/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 225835,
+      "sha256": "546fdafac7fc12fed9356902facff2c6f6edc93c0d5bb48f937e47ab2f8d2852"
+    },
+    {
+      "path": "comparison/4096x1/base-1/config.yaml",
+      "member": "failed-full04/comparison/4096x1/base-1/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "9818b1e4bd56ac3553f86f4282a552214a899b36b453269b77b9ed3ab0a54e1d"
+    },
+    {
+      "path": "comparison/4096x1/base-1/launch.json",
+      "member": "failed-full04/comparison/4096x1/base-1/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "49babeb41eafeea9bdb98795defc956a3a40d009a3337777c3585cb4cb213633"
+    },
+    {
+      "path": "comparison/4096x1/base-1/launch.log",
+      "member": "failed-full04/comparison/4096x1/base-1/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 255547,
+      "sha256": "46c9a88001c6414d9c2cea0c91535053f665052307fa982b9ea04bf504dd5bc8"
+    },
+    {
+      "path": "comparison/4096x1/base-1/recording.json",
+      "member": "failed-full04/comparison/4096x1/base-1/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14505,
+      "sha256": "2a7a43cb4708d6dbceb2f828f4f9ea539e46eb7e5de8646f9abc31e132846e34"
+    },
+    {
+      "path": "comparison/4096x1/head-1/config.yaml",
+      "member": "failed-full04/comparison/4096x1/head-1/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1856,
+      "sha256": "8afab250b2ddc8a4b39d9fda169f949e781074c057d28bfe50b0d9626e051d8c"
+    },
+    {
+      "path": "comparison/4096x1/head-1/launch.log",
+      "member": "failed-full04/comparison/4096x1/head-1/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "comparison/max-batch/1024x1/config.yaml",
+      "member": "failed-full04/comparison/max-batch/1024x1/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1859,
+      "sha256": "5865abba447c910b14d9785da6e0be066ec0b05ea2e6aeb8404bc7516f107cc5"
+    },
+    {
+      "path": "comparison/max-batch/1024x1/launch.json",
+      "member": "failed-full04/comparison/max-batch/1024x1/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "fc3ff8ef9e8ae6ee62e5f80aad872bcdf0db77821c7c9563f3e8193480a798bf"
+    },
+    {
+      "path": "comparison/max-batch/1024x1/launch.log",
+      "member": "failed-full04/comparison/max-batch/1024x1/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 166741,
+      "sha256": "0de1581b95ef2259b838958c4c2edb776a880ddf18b99b38469bfd51a858ae7a"
+    },
+    {
+      "path": "comparison/max-batch/1024x1/recording.json",
+      "member": "failed-full04/comparison/max-batch/1024x1/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14466,
+      "sha256": "343759ae0626478d1213892cda135bd9c366749f633461ef0e932c6d8e5c3c3f"
+    },
+    {
+      "path": "comparison/max-batch/1024x16/config.yaml",
+      "member": "failed-full04/comparison/max-batch/1024x16/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1861,
+      "sha256": "6845f1689b2463d9c3cccb19aebe910016162d27b44fc520c8ebe023e2a90b01"
+    },
+    {
+      "path": "comparison/max-batch/1024x16/launch.json",
+      "member": "failed-full04/comparison/max-batch/1024x16/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "4a531823c6bab311fdb78316d2c539d33fbb394900a7a5d6bf33d53002d000a7"
+    },
+    {
+      "path": "comparison/max-batch/1024x16/launch.log",
+      "member": "failed-full04/comparison/max-batch/1024x16/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 161936,
+      "sha256": "4c3695247bdaf7683e2d72770f58dedeacaee898f6baa60f486595b4ee5db32f"
+    },
+    {
+      "path": "comparison/max-batch/1024x16/recording.json",
+      "member": "failed-full04/comparison/max-batch/1024x16/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 43769,
+      "sha256": "6dfe17e7375350776b468cc8ff65251ae8f215b52ce3016cc3ae9844d5956d01"
+    },
+    {
+      "path": "comparison/max-batch/1024x2/config.yaml",
+      "member": "failed-full04/comparison/max-batch/1024x2/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1859,
+      "sha256": "785e4ee177dc3a690f519ca8c361840426139489af9e0d7f25ecc0bc5e598473"
+    },
+    {
+      "path": "comparison/max-batch/1024x2/launch.json",
+      "member": "failed-full04/comparison/max-batch/1024x2/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 116,
+      "sha256": "5a12c1c70c63df94004c556c4d0e9f6d018897571d061ad52ccfeda2c5b26ff8"
+    },
+    {
+      "path": "comparison/max-batch/1024x2/launch.log",
+      "member": "failed-full04/comparison/max-batch/1024x2/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 161846,
+      "sha256": "218b1c9ef091eea804c19460a471dde74daa979402baf214aea29736b9919380"
+    },
+    {
+      "path": "comparison/max-batch/1024x2/recording.json",
+      "member": "failed-full04/comparison/max-batch/1024x2/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 16333,
+      "sha256": "bbb2af26c692be9484ef9d3509de1d6f17a5aae129c0aa152cdbf1e28aeab04f"
+    },
+    {
+      "path": "comparison/max-batch/1024x32/config.yaml",
+      "member": "failed-full04/comparison/max-batch/1024x32/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1861,
+      "sha256": "cf675aa0206ae80b355b35690253db9308e691ebc9d2acfea03ba0e38071896e"
+    },
+    {
+      "path": "comparison/max-batch/1024x32/launch.json",
+      "member": "failed-full04/comparison/max-batch/1024x32/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "eb0758f84a757f54e72899c206c96e2763b9d4aac6c7c05c99262efc24152f4f"
+    },
+    {
+      "path": "comparison/max-batch/1024x32/launch.log",
+      "member": "failed-full04/comparison/max-batch/1024x32/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 161920,
+      "sha256": "d60f9ca7173e267733cfbd06c730146b4d005c2b26fc7e2ed4a777b0b8d95ebd"
+    },
+    {
+      "path": "comparison/max-batch/1024x32/recording.json",
+      "member": "failed-full04/comparison/max-batch/1024x32/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 75777,
+      "sha256": "a034d31ccb59d169c7ba59705ff1fe1259673150686108899734543e7ff5d59d"
+    },
+    {
+      "path": "comparison/max-batch/1024x4/config.yaml",
+      "member": "failed-full04/comparison/max-batch/1024x4/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1859,
+      "sha256": "13d7ec157a4992dd6bb87da149f44fea59d5658368b58a0805d036458f6921ec"
+    },
+    {
+      "path": "comparison/max-batch/1024x4/launch.json",
+      "member": "failed-full04/comparison/max-batch/1024x4/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 116,
+      "sha256": "461c4fe06e989c29e2c13eea573d322429e0ba12373b29741b3acd781b83e52a"
+    },
+    {
+      "path": "comparison/max-batch/1024x4/launch.log",
+      "member": "failed-full04/comparison/max-batch/1024x4/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 162033,
+      "sha256": "0a18d8b69417708f31f61597bf5b41a9efb7d36e411ba275c790958c35e1f319"
+    },
+    {
+      "path": "comparison/max-batch/1024x4/recording.json",
+      "member": "failed-full04/comparison/max-batch/1024x4/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 19924,
+      "sha256": "214cfddd3279d0f712c2c1939fc46cbbc4b7868565301010bfd70703ee6d7067"
+    },
+    {
+      "path": "comparison/max-batch/1024x8/config.yaml",
+      "member": "failed-full04/comparison/max-batch/1024x8/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1859,
+      "sha256": "84d8e777f5fbd6528245d707c0ab2b6796d163ef0ac507022bfa171ffc72a787"
+    },
+    {
+      "path": "comparison/max-batch/1024x8/launch.json",
+      "member": "failed-full04/comparison/max-batch/1024x8/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "d1ad0ed84b7e3d1f4f6c7b0e29e1fbc8d5b57f1d76c44dd26a75b14fc2acc066"
+    },
+    {
+      "path": "comparison/max-batch/1024x8/launch.log",
+      "member": "failed-full04/comparison/max-batch/1024x8/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 161573,
+      "sha256": "1e346adce26ba2b4656892c224a20f8baeaa0f53e465d00a6aba11806f1105f4"
+    },
+    {
+      "path": "comparison/max-batch/1024x8/recording.json",
+      "member": "failed-full04/comparison/max-batch/1024x8/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 27733,
+      "sha256": "8eeeec1fea9696ace73b28971c172bbe994e7aa6dd0c02a6935e18d4c9c052ec"
+    },
+    {
+      "path": "comparison/max-batch/16384x1/config.yaml",
+      "member": "failed-full04/comparison/max-batch/16384x1/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1862,
+      "sha256": "e91f03ee52394b4e633f9b44316908c819455fd962151d670b34ec1a195d2b22"
+    },
+    {
+      "path": "comparison/max-batch/16384x1/launch.json",
+      "member": "failed-full04/comparison/max-batch/16384x1/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "851bc7e1ad23491bfba2acf97a149cdbe61eff1f01ab17c9bd4542346921a0b7"
+    },
+    {
+      "path": "comparison/max-batch/16384x1/launch.log",
+      "member": "failed-full04/comparison/max-batch/16384x1/launch.log",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 615786,
+      "sha256": "c09d580d1b531b5bcb8a3847f3142a7fded5e71944249ff053373eb9cd7cc347"
+    },
+    {
+      "path": "comparison/max-batch/16384x1/recording.json",
+      "member": "failed-full04/comparison/max-batch/16384x1/recording.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 14524,
+      "sha256": "22dd2d1936a159014a1b45147e8f3735f41cf8ecd96207f77003a8de3fc776c9"
+    },
+    {
+      "path": "comparison/max-batch/16384x2/config.yaml",
+      "member": "failed-full04/comparison/max-batch/16384x2/config.yaml",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 1862,
+      "sha256": "018da9d96205191075148f8f5d20b75d4f86b8d452b36100bd78c0a72cd2a138"
+    },
+    {
+      "path": "comparison/max-batch/16384x2/launch.json",
+      "member": "failed-full04/comparison/max-batch/16384x2/launch.json",
+      "archive": "failed-full04-01.tar.gz",
+      "bytes": 117,
+      "sha256": "c98456bd47a58a1bd1fad6d037bf61dd269e96f5cc040901264e29af5094b8a1"
+    },
+    {
+      "path": "comparison/max-batch/16384x2/launch.log",
+      "member": "failed-full04/comparison/max-batch/16384x2/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 617674,
+      "sha256": "5d6a169668f28019fb23ab63e9f7d2ddc19222fb5e34e15b56fcdde371273ac7"
+    },
+    {
+      "path": "comparison/max-batch/16384x2/recording.json",
+      "member": "failed-full04/comparison/max-batch/16384x2/recording.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 16340,
+      "sha256": "0c9b67dbfffe051a5528233ce9099e3fc74b0712d438b8ac71e567edec72b9cb"
+    },
+    {
+      "path": "comparison/max-batch/16384x4/config.yaml",
+      "member": "failed-full04/comparison/max-batch/16384x4/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1862,
+      "sha256": "414a1ba001b38992f567faaadec4d61371457839e2f4592e9f320342cba5b1ae"
+    },
+    {
+      "path": "comparison/max-batch/16384x4/launch.json",
+      "member": "failed-full04/comparison/max-batch/16384x4/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 117,
+      "sha256": "1c0b70ac1aef3a09531039a623fd0239fb0487b85953dfbf8d277b7e291529b2"
+    },
+    {
+      "path": "comparison/max-batch/16384x4/launch.log",
+      "member": "failed-full04/comparison/max-batch/16384x4/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 614012,
+      "sha256": "df03734ce5f0ac397cea4acc2667ba7ec360effa5a4027ed84f5482749e15219"
+    },
+    {
+      "path": "comparison/max-batch/16384x4/recording.json",
+      "member": "failed-full04/comparison/max-batch/16384x4/recording.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 19942,
+      "sha256": "99bafefc3ddb77f1963fb44eab8a7853f4dc9d66bca2c95408b4b0a2565b49e6"
+    },
+    {
+      "path": "comparison/max-batch/16384x5/config.yaml",
+      "member": "failed-full04/comparison/max-batch/16384x5/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1862,
+      "sha256": "26fab14d8e568388543e8156c1f92e84be89a9f205e49f707af7a05666070dd5"
+    },
+    {
+      "path": "comparison/max-batch/16384x5/launch.json",
+      "member": "failed-full04/comparison/max-batch/16384x5/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 124,
+      "sha256": "68550b9074f72da251b2915157c26121064d2636457700ef8e38ab7917bf6535"
+    },
+    {
+      "path": "comparison/max-batch/16384x5/launch.log",
+      "member": "failed-full04/comparison/max-batch/16384x5/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 643131,
+      "sha256": "eefbdd512ab8419b5422082a2c38d1c670d7739e4f0132131540b0392d9f4e94"
+    },
+    {
+      "path": "comparison/max-batch/16384x6/config.yaml",
+      "member": "failed-full04/comparison/max-batch/16384x6/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1862,
+      "sha256": "e0c496cedd46d138c546e52248dc5ea859274cc3508f490020fdc611c0088b59"
+    },
+    {
+      "path": "comparison/max-batch/16384x6/launch.json",
+      "member": "failed-full04/comparison/max-batch/16384x6/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 124,
+      "sha256": "422a26a9c0aa53625f44d7695c26f7c89d68382b3f011abeb2b5f45fa513c45d"
+    },
+    {
+      "path": "comparison/max-batch/16384x6/launch.log",
+      "member": "failed-full04/comparison/max-batch/16384x6/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 646376,
+      "sha256": "5affb6ee4951d4de95a9ff7485be54acd2c96eedb2a7d30f688df862342d6344"
+    },
+    {
+      "path": "comparison/max-batch/16384x8/config.yaml",
+      "member": "failed-full04/comparison/max-batch/16384x8/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1862,
+      "sha256": "ea4467bdffbdca2b59504809f09c455d2174724538fb606805c19819c37dd869"
+    },
+    {
+      "path": "comparison/max-batch/16384x8/launch.json",
+      "member": "failed-full04/comparison/max-batch/16384x8/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 124,
+      "sha256": "01b0f6ad8bbc0603f16168bf86fdd8fbdae85153015a9f2a0a911954b7d8e84f"
+    },
+    {
+      "path": "comparison/max-batch/16384x8/launch.log",
+      "member": "failed-full04/comparison/max-batch/16384x8/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 650743,
+      "sha256": "9a24a779e8015943d80d43ecda497f4bd6b4e7da077eda2b9778f12a4f2f7078"
+    },
+    {
+      "path": "comparison/max-batch/2048x1/config.yaml",
+      "member": "failed-full04/comparison/max-batch/2048x1/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1859,
+      "sha256": "7466fedaa7405e1fee26c27661497229f5240c83481810eefeb88aa759fa4f1a"
+    },
+    {
+      "path": "comparison/max-batch/2048x1/launch.json",
+      "member": "failed-full04/comparison/max-batch/2048x1/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 116,
+      "sha256": "92320b93cf7c564a74fefc6a50850e198baf230036654ac5041e8fb691ab87a9"
+    },
+    {
+      "path": "comparison/max-batch/2048x1/launch.log",
+      "member": "failed-full04/comparison/max-batch/2048x1/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 192048,
+      "sha256": "706a6542b807caf229f298a682dab458c63a2a7b6acb5ea389d98254482eb5f2"
+    },
+    {
+      "path": "comparison/max-batch/2048x1/recording.json",
+      "member": "failed-full04/comparison/max-batch/2048x1/recording.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 14504,
+      "sha256": "2dc27588f1bf736cb88cd47330d19aee19862bb1de4d9b065a43fc307b2c1633"
+    },
+    {
+      "path": "comparison/max-batch/2048x16/config.yaml",
+      "member": "failed-full04/comparison/max-batch/2048x16/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1861,
+      "sha256": "68f2e9c3a1cf8e293a8fcf5bb9e455b37494d383bdb0e5e7816c9bc1035834b0"
+    },
+    {
+      "path": "comparison/max-batch/2048x16/launch.json",
+      "member": "failed-full04/comparison/max-batch/2048x16/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 117,
+      "sha256": "fd13e6e20abcde12f6b542db9f04cb92f6d2160e9ae0f3ff8dd3b9af88833908"
+    },
+    {
+      "path": "comparison/max-batch/2048x16/launch.log",
+      "member": "failed-full04/comparison/max-batch/2048x16/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 192436,
+      "sha256": "ab4580574247055be18f609a0a9d8edb9b0568ff0ebf5410a523b1d9ba5f0e0f"
+    },
+    {
+      "path": "comparison/max-batch/2048x16/recording.json",
+      "member": "failed-full04/comparison/max-batch/2048x16/recording.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 43770,
+      "sha256": "133a015606be3109cdc45cc38ca7cacb9ef5e10dfee1d26786c6cd4347297ed7"
+    },
+    {
+      "path": "comparison/max-batch/2048x2/config.yaml",
+      "member": "failed-full04/comparison/max-batch/2048x2/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1859,
+      "sha256": "de26b12689a1bc752ded9ac27223e4e40b697a66e5428ee6e587678696448196"
+    },
+    {
+      "path": "comparison/max-batch/2048x2/launch.json",
+      "member": "failed-full04/comparison/max-batch/2048x2/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 116,
+      "sha256": "5a99c5befb48ec25c249cb4b6f6748efbb782ff3f9efa16bfbe7bae311e583b3"
+    },
+    {
+      "path": "comparison/max-batch/2048x2/launch.log",
+      "member": "failed-full04/comparison/max-batch/2048x2/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 192426,
+      "sha256": "2c4c1841c234e71fc30d4b42bce018f5c5d242b00e33318f56b073630c6b86af"
+    },
+    {
+      "path": "comparison/max-batch/2048x2/recording.json",
+      "member": "failed-full04/comparison/max-batch/2048x2/recording.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 16326,
+      "sha256": "b59cc38f397fdc4c8b89fb2ef18061411c6bbfc7fa43252b72521f08f5bc1055"
+    },
+    {
+      "path": "comparison/max-batch/2048x32/config.yaml",
+      "member": "failed-full04/comparison/max-batch/2048x32/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1861,
+      "sha256": "61da15303251b34908fae56f9eb7e68af58a7bef60d9c16e13a028ca72642a90"
+    },
+    {
+      "path": "comparison/max-batch/2048x32/launch.json",
+      "member": "failed-full04/comparison/max-batch/2048x32/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 117,
+      "sha256": "4380ae69b40d1e309c723eea033d665d6eeb04a226f2dec6ee99070856efc82e"
+    },
+    {
+      "path": "comparison/max-batch/2048x32/launch.log",
+      "member": "failed-full04/comparison/max-batch/2048x32/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 194471,
+      "sha256": "2e6716838903fa8299a8c74be8efc537a863535d8782ce1590694ad043b8c202"
+    },
+    {
+      "path": "comparison/max-batch/2048x32/recording.json",
+      "member": "failed-full04/comparison/max-batch/2048x32/recording.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 75774,
+      "sha256": "f4c7f73f8c0d21f078fb6ca5a506df47aec772ad26e41ac77cfb964510b9f68d"
+    },
+    {
+      "path": "comparison/max-batch/2048x4/config.yaml",
+      "member": "failed-full04/comparison/max-batch/2048x4/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1859,
+      "sha256": "e6e2ae93f9793670a1a40fb2dd398f90b54b7d48af6ff811df69e0fb425ca53a"
+    },
+    {
+      "path": "comparison/max-batch/2048x4/launch.json",
+      "member": "failed-full04/comparison/max-batch/2048x4/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 116,
+      "sha256": "2ed3c0f963c29a414a7350b4f8af76a44ceedd7513db0955ba07f9a454ca3e9f"
+    },
+    {
+      "path": "comparison/max-batch/2048x4/launch.log",
+      "member": "failed-full04/comparison/max-batch/2048x4/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 193236,
+      "sha256": "14b5c78c716144d9ee5e9d48f2ab754ee7d3f97077e114c83b0a0bbcdfc2dea7"
+    },
+    {
+      "path": "comparison/max-batch/2048x4/recording.json",
+      "member": "failed-full04/comparison/max-batch/2048x4/recording.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 19929,
+      "sha256": "c666045cc26cb10f4cf5a43e5aecc785605f9420377823a5e67590da9bca9c88"
+    },
+    {
+      "path": "comparison/max-batch/2048x8/config.yaml",
+      "member": "failed-full04/comparison/max-batch/2048x8/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1859,
+      "sha256": "24ff0cc8904daa491765169908c43348d1f0262b88a7915821fcdcf92639eb38"
+    },
+    {
+      "path": "comparison/max-batch/2048x8/launch.json",
+      "member": "failed-full04/comparison/max-batch/2048x8/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 117,
+      "sha256": "82602cab1545e9ceb776cb8ace65c4245dc6a5ad40094f7cfe01da796edfd763"
+    },
+    {
+      "path": "comparison/max-batch/2048x8/launch.log",
+      "member": "failed-full04/comparison/max-batch/2048x8/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 191927,
+      "sha256": "d0952f9a0bba943bb73241861ad2e9a79f2ac7289f693b8a1469454464ab7b48"
+    },
+    {
+      "path": "comparison/max-batch/2048x8/recording.json",
+      "member": "failed-full04/comparison/max-batch/2048x8/recording.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 27741,
+      "sha256": "6a8ce07f9ded0599a91bb3e07d10d14b791c3e73046712557a6ac9705cd7b36d"
+    },
+    {
+      "path": "comparison/max-batch/32768x1/config.yaml",
+      "member": "failed-full04/comparison/max-batch/32768x1/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1862,
+      "sha256": "6519767d53893b186841034f249c01715cbce571b90fb7d802a799036deaad89"
+    },
+    {
+      "path": "comparison/max-batch/32768x1/launch.json",
+      "member": "failed-full04/comparison/max-batch/32768x1/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 117,
+      "sha256": "b30dee36791bc305c93a47bc424fe44c0e223456ae0d9284a5b48c5ce34ac7dc"
+    },
+    {
+      "path": "comparison/max-batch/32768x1/launch.log",
+      "member": "failed-full04/comparison/max-batch/32768x1/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1095714,
+      "sha256": "875fdb5ab6710564f846c5dfab213efb726d372c0451484cdbc7aba28d1665b3"
+    },
+    {
+      "path": "comparison/max-batch/32768x1/recording.json",
+      "member": "failed-full04/comparison/max-batch/32768x1/recording.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 14522,
+      "sha256": "81741f8e76860b7f5ff0da35d47369c8636f3f7cad616cf8d0315278c43adb68"
+    },
+    {
+      "path": "comparison/max-batch/32768x2/config.yaml",
+      "member": "failed-full04/comparison/max-batch/32768x2/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1862,
+      "sha256": "c83df7c11566cae72faf118acad04811ea943ba201ba34d608aeed1eb80b25ad"
+    },
+    {
+      "path": "comparison/max-batch/32768x2/launch.json",
+      "member": "failed-full04/comparison/max-batch/32768x2/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 117,
+      "sha256": "eae5219547aa0fd8c360bf542f8156bd1d810ce85f833ed0cc5790f1e3b1ab07"
+    },
+    {
+      "path": "comparison/max-batch/32768x2/launch.log",
+      "member": "failed-full04/comparison/max-batch/32768x2/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1096716,
+      "sha256": "f707a0e1bdc918e4d1576c454beefcdf5965f498f823ee2e9f67c92be57019b0"
+    },
+    {
+      "path": "comparison/max-batch/32768x2/recording.json",
+      "member": "failed-full04/comparison/max-batch/32768x2/recording.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 16348,
+      "sha256": "d163b2f68036362e3abc6ff5a170ecc9cd9caa736c0218b92712a48c2d600cb5"
+    },
+    {
+      "path": "comparison/max-batch/32768x3/config.yaml",
+      "member": "failed-full04/comparison/max-batch/32768x3/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1862,
+      "sha256": "be92f988b2e7f7940c9c554f158498252a93c1f5eb06ae698d0e02ea8fb1c9f7"
+    },
+    {
+      "path": "comparison/max-batch/32768x3/launch.json",
+      "member": "failed-full04/comparison/max-batch/32768x3/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 124,
+      "sha256": "b6b3b0385d92e648bcb547a68a3bad50edae4f74618dd2d01f2b173d1b4c3df4"
+    },
+    {
+      "path": "comparison/max-batch/32768x3/launch.log",
+      "member": "failed-full04/comparison/max-batch/32768x3/launch.log",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1127238,
+      "sha256": "aff31b9e7d4b70ee823613512b0bfb38e433601c7cd5ab9dabebc8966c4b515a"
+    },
+    {
+      "path": "comparison/max-batch/32768x4/config.yaml",
+      "member": "failed-full04/comparison/max-batch/32768x4/config.yaml",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 1862,
+      "sha256": "b39decf1c249aa54797f4f90c0c52b23f5462480ade7a0b37194a77cf2787d13"
+    },
+    {
+      "path": "comparison/max-batch/32768x4/launch.json",
+      "member": "failed-full04/comparison/max-batch/32768x4/launch.json",
+      "archive": "failed-full04-02.tar.gz",
+      "bytes": 124,
+      "sha256": "7178482e2ea9e36a5567824b56e108627cc821355426643d26e8f48186578008"
+    },
+    {
+      "path": "comparison/max-batch/32768x4/launch.log",
+      "member": "failed-full04/comparison/max-batch/32768x4/launch.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1129792,
+      "sha256": "d42ed777167d0ba2396f5837431eafd6c221e4c495a2e03eed7182c53822e1e2"
+    },
+    {
+      "path": "comparison/max-batch/4096x1/config.yaml",
+      "member": "failed-full04/comparison/max-batch/4096x1/config.yaml",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1859,
+      "sha256": "23b4b1d66861b572650e64667911fc0f14a90309cbdf9525fb4603debbf96a07"
+    },
+    {
+      "path": "comparison/max-batch/4096x1/launch.json",
+      "member": "failed-full04/comparison/max-batch/4096x1/launch.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 117,
+      "sha256": "3d26f8501e8e3d889287d859444952e2d62aeeae5efa3c21d0f179a35450cbc8"
+    },
+    {
+      "path": "comparison/max-batch/4096x1/launch.log",
+      "member": "failed-full04/comparison/max-batch/4096x1/launch.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 254035,
+      "sha256": "67fa93b030977904ae441c4ec7dfac6d03b8f07cae5e876feb8649a80dace925"
+    },
+    {
+      "path": "comparison/max-batch/4096x1/recording.json",
+      "member": "failed-full04/comparison/max-batch/4096x1/recording.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 14507,
+      "sha256": "89029762113a62338078dea381f338882a8ad52cb3e1ee7025b9ee322007da6c"
+    },
+    {
+      "path": "comparison/max-batch/4096x16/config.yaml",
+      "member": "failed-full04/comparison/max-batch/4096x16/config.yaml",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1861,
+      "sha256": "a77586ca5b85d91170e4f2d53e6ecd7f8081c75645ed45387ba789cff58beea2"
+    },
+    {
+      "path": "comparison/max-batch/4096x16/launch.json",
+      "member": "failed-full04/comparison/max-batch/4096x16/launch.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 117,
+      "sha256": "c088d12e883699472638376e936c3156b5eece23da40c87ddd7d8f058fce9f8d"
+    },
+    {
+      "path": "comparison/max-batch/4096x16/launch.log",
+      "member": "failed-full04/comparison/max-batch/4096x16/launch.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 255290,
+      "sha256": "5c5142e9606f062da3cbf9ee608e709b7fd84993f281ef6ba43b0303f38ff934"
+    },
+    {
+      "path": "comparison/max-batch/4096x16/recording.json",
+      "member": "failed-full04/comparison/max-batch/4096x16/recording.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 43762,
+      "sha256": "eb04273c9ad431873597f3e321e872cb1d2557c74b895111839f62a666155cd4"
+    },
+    {
+      "path": "comparison/max-batch/4096x2/config.yaml",
+      "member": "failed-full04/comparison/max-batch/4096x2/config.yaml",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1859,
+      "sha256": "cb92bde10d0e09f863362288ee622846e94fc4495105b70e4a11ca521dfb6e56"
+    },
+    {
+      "path": "comparison/max-batch/4096x2/launch.json",
+      "member": "failed-full04/comparison/max-batch/4096x2/launch.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 117,
+      "sha256": "fcc5f1450e3e14315740c7feb1a33435c22d0d2ce7231d7432bb80a39ce84581"
+    },
+    {
+      "path": "comparison/max-batch/4096x2/launch.log",
+      "member": "failed-full04/comparison/max-batch/4096x2/launch.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 252639,
+      "sha256": "f0e42b11a8010e6cc252b81f9cc68c6c5954b31db7481a0ca14e50ee89b40900"
+    },
+    {
+      "path": "comparison/max-batch/4096x2/recording.json",
+      "member": "failed-full04/comparison/max-batch/4096x2/recording.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 16341,
+      "sha256": "f4219d6cbb14b0d8182af8e556f10cfabdc66dca5d53d09e9c9dda847282e30b"
+    },
+    {
+      "path": "comparison/max-batch/4096x32/config.yaml",
+      "member": "failed-full04/comparison/max-batch/4096x32/config.yaml",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1861,
+      "sha256": "fe9b06cef387a4f4622d54eb134ea1ef13ef9a53e148f6aff19e7764c4c1cdee"
+    },
+    {
+      "path": "comparison/max-batch/4096x32/launch.json",
+      "member": "failed-full04/comparison/max-batch/4096x32/launch.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 124,
+      "sha256": "46914eca5cce7c8cf546afb192feeeb3df8a53a5065f769a50cf7eebb71570bf"
+    },
+    {
+      "path": "comparison/max-batch/4096x32/launch.log",
+      "member": "failed-full04/comparison/max-batch/4096x32/launch.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 287088,
+      "sha256": "7b91527f68adfd349b17532fcab7b543b2adeeedaae6c30ac0d419e65348d822"
+    },
+    {
+      "path": "comparison/max-batch/4096x4/config.yaml",
+      "member": "failed-full04/comparison/max-batch/4096x4/config.yaml",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1859,
+      "sha256": "c75be2a1a654b6768c8b6f21dd18945e629402cf64c669bf33362df598660113"
+    },
+    {
+      "path": "comparison/max-batch/4096x4/launch.json",
+      "member": "failed-full04/comparison/max-batch/4096x4/launch.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 117,
+      "sha256": "ef232edf808cd89a1a237be0fbf9ff787656feb726a7ad3fa76dda9a10972673"
+    },
+    {
+      "path": "comparison/max-batch/4096x4/launch.log",
+      "member": "failed-full04/comparison/max-batch/4096x4/launch.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 254638,
+      "sha256": "a1fa42ac2f22ab6b54b1a6a0130c8b1e1b229816b4abcec1cedd9df2e2fba386"
+    },
+    {
+      "path": "comparison/max-batch/4096x4/recording.json",
+      "member": "failed-full04/comparison/max-batch/4096x4/recording.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 19942,
+      "sha256": "392f81c19de34a32108cceec807e722088e19ad30ce5213f4c847f86b5c46790"
+    },
+    {
+      "path": "comparison/max-batch/4096x8/config.yaml",
+      "member": "failed-full04/comparison/max-batch/4096x8/config.yaml",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1859,
+      "sha256": "7358c61f261ee1a13fd5a6ab540c19dcd324770c501983c3f27ce79bf051f451"
+    },
+    {
+      "path": "comparison/max-batch/4096x8/launch.json",
+      "member": "failed-full04/comparison/max-batch/4096x8/launch.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 117,
+      "sha256": "cb752f349ed32df009d7e14e6058791e71b98b2393e864c957f8832679af946d"
+    },
+    {
+      "path": "comparison/max-batch/4096x8/launch.log",
+      "member": "failed-full04/comparison/max-batch/4096x8/launch.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 253223,
+      "sha256": "e6be69fa51b71da8fa7e1a958df404fb2b659bae734589a7244400fbeb195ea1"
+    },
+    {
+      "path": "comparison/max-batch/4096x8/recording.json",
+      "member": "failed-full04/comparison/max-batch/4096x8/recording.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 27741,
+      "sha256": "d72bba8b11d97bc8790c5c2e046dd15a9d00d3b03fa95049974f3551e42012e4"
+    },
+    {
+      "path": "comparison/max-batch/8192x1/config.yaml",
+      "member": "failed-full04/comparison/max-batch/8192x1/config.yaml",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1859,
+      "sha256": "f1aa511b8a3478a552cdb227c3f37b89f952679c7d0c2c0740a0976a1774ee8c"
+    },
+    {
+      "path": "comparison/max-batch/8192x1/launch.json",
+      "member": "failed-full04/comparison/max-batch/8192x1/launch.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 117,
+      "sha256": "62b48cbfee9d5ea54842c143c0daff66363ee5aab2b95d3da4e9bc4e6b052d56"
+    },
+    {
+      "path": "comparison/max-batch/8192x1/launch.log",
+      "member": "failed-full04/comparison/max-batch/8192x1/launch.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 373307,
+      "sha256": "b829344c8e6596edf4922d4754ab7e332c9aebe8f0fcc798c930256e82ed29fa"
+    },
+    {
+      "path": "comparison/max-batch/8192x1/recording.json",
+      "member": "failed-full04/comparison/max-batch/8192x1/recording.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 14504,
+      "sha256": "3c0f99434d193784f27a8a74baa58c9ed67b844a2edcec4dd929040ff0fbdb16"
+    },
+    {
+      "path": "comparison/max-batch/8192x12/config.yaml",
+      "member": "failed-full04/comparison/max-batch/8192x12/config.yaml",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1861,
+      "sha256": "32f2a1e566f7ce5a640e358c1b25f215c7dec6cf0afdf1b8e3d9fb129c98732c"
+    },
+    {
+      "path": "comparison/max-batch/8192x12/launch.json",
+      "member": "failed-full04/comparison/max-batch/8192x12/launch.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 124,
+      "sha256": "e38297567a2d2aab4aed18954aa3d8c0e8de59b5ea9147204dd3836ead673d29"
+    },
+    {
+      "path": "comparison/max-batch/8192x12/launch.log",
+      "member": "failed-full04/comparison/max-batch/8192x12/launch.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 405864,
+      "sha256": "03a6fe60e3ba736219b4daaafe0d31deafd6c2920d9a5156b00044c364d6aa5b"
+    },
+    {
+      "path": "comparison/max-batch/8192x16/config.yaml",
+      "member": "failed-full04/comparison/max-batch/8192x16/config.yaml",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1861,
+      "sha256": "30fd6ff2b809daafa12faeb79973df760081c31f56e2d33ed18930a40482c8e4"
+    },
+    {
+      "path": "comparison/max-batch/8192x16/launch.json",
+      "member": "failed-full04/comparison/max-batch/8192x16/launch.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 124,
+      "sha256": "481dc1fcf678e813a62aecd89669dc6322eda92d2b1f092382004760947e2a30"
+    },
+    {
+      "path": "comparison/max-batch/8192x16/launch.log",
+      "member": "failed-full04/comparison/max-batch/8192x16/launch.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 407500,
+      "sha256": "2471addab9e3669bec06ce77cac32430ad38981379d3026583392d80c00bfa15"
+    },
+    {
+      "path": "comparison/max-batch/8192x2/config.yaml",
+      "member": "failed-full04/comparison/max-batch/8192x2/config.yaml",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1859,
+      "sha256": "d624a0d100d35952b6b99c6f4f395d7115b96a91e3101917a08f158959b1c96c"
+    },
+    {
+      "path": "comparison/max-batch/8192x2/launch.json",
+      "member": "failed-full04/comparison/max-batch/8192x2/launch.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 117,
+      "sha256": "ade85ff0bce66dc65defd5de9e3903875518d77f0055127a0deb40c05ad4b7e7"
+    },
+    {
+      "path": "comparison/max-batch/8192x2/launch.log",
+      "member": "failed-full04/comparison/max-batch/8192x2/launch.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 375167,
+      "sha256": "7a343c938e0bcad8887acbca56349bfd2aa65bb3fd9e2c2fe798e88f772d3111"
+    },
+    {
+      "path": "comparison/max-batch/8192x2/recording.json",
+      "member": "failed-full04/comparison/max-batch/8192x2/recording.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 16343,
+      "sha256": "e6b5f5948ca8985e17d3618d128640eabb39dcc96ee94b6fde347d97c33f61db"
+    },
+    {
+      "path": "comparison/max-batch/8192x4/config.yaml",
+      "member": "failed-full04/comparison/max-batch/8192x4/config.yaml",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1859,
+      "sha256": "5f31c2a18c54b429a70f9fcaafb12f16b5e48702744e2b5b07ee620543ef966e"
+    },
+    {
+      "path": "comparison/max-batch/8192x4/launch.json",
+      "member": "failed-full04/comparison/max-batch/8192x4/launch.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 117,
+      "sha256": "e8fa22e964b7a77067f1c91fe267900745900ea7201350ed7cd615163823f615"
+    },
+    {
+      "path": "comparison/max-batch/8192x4/launch.log",
+      "member": "failed-full04/comparison/max-batch/8192x4/launch.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 373439,
+      "sha256": "57cf29176b857f1f08ac9a620cc395ab0d25342d84dc6f1b9d9362c5373b942c"
+    },
+    {
+      "path": "comparison/max-batch/8192x4/recording.json",
+      "member": "failed-full04/comparison/max-batch/8192x4/recording.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 19946,
+      "sha256": "025193062c7a527107e1a9c4a3df9cb55969b9a411cefc2ce4b370a6be7d6cd8"
+    },
+    {
+      "path": "comparison/max-batch/8192x8/config.yaml",
+      "member": "failed-full04/comparison/max-batch/8192x8/config.yaml",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1859,
+      "sha256": "3af92c5ab8fe5c07239f1c41feac72ef3c1c8a22be78c4b396f47e5ffbf5053d"
+    },
+    {
+      "path": "comparison/max-batch/8192x8/launch.json",
+      "member": "failed-full04/comparison/max-batch/8192x8/launch.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 117,
+      "sha256": "e5975b66c6dac405ba636bb6c6735f1681b4fbf92ddd7ee5bc3d19fc37ddc640"
+    },
+    {
+      "path": "comparison/max-batch/8192x8/launch.log",
+      "member": "failed-full04/comparison/max-batch/8192x8/launch.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 375863,
+      "sha256": "21fe2f926c467a2c6bec5bb18ce012145af2cd71628d743866955496a73ea0d8"
+    },
+    {
+      "path": "comparison/max-batch/8192x8/recording.json",
+      "member": "failed-full04/comparison/max-batch/8192x8/recording.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 27735,
+      "sha256": "a380e54aded14eeb518d7c8dc38a3f53381b6606b362ca15db4656264fdfc25c"
+    },
+    {
+      "path": "failure.json",
+      "member": "failed-full04/failure.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 85,
+      "sha256": "6be71e9d01b057b4bcead1fe098c9c1a27144ecd1d74af51693a4f18019bb68c"
+    },
+    {
+      "path": "full-matrix-command.json",
+      "member": "failed-full04/full-matrix-command.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 367,
+      "sha256": "24e4fc3ed1cd1d3bb6f9dc1ae2a139a88ce48e066d5a1a73d6f3b9e77ced3c35"
+    },
+    {
+      "path": "full-matrix-supervisor.json",
+      "member": "failed-full04/full-matrix-supervisor.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1558,
+      "sha256": "4a6be6aac2b30d69fed46a22367e09b8c632c3d6b17f1ef7332cc791bc4908bd"
+    },
+    {
+      "path": "full-matrix.log",
+      "member": "failed-full04/full-matrix.log",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 9030,
+      "sha256": "f49051f44928491d57b5b46cfbe93bd8c67579d665ea66a890537948a89a1869"
+    },
+    {
+      "path": "hardware.json",
+      "member": "failed-full04/hardware.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 1160,
+      "sha256": "ec87c3f7345f2ab4f9b5ae2561d83729b9ddd78d5033848c8480f0d7f8eb5caa"
+    },
+    {
+      "path": "initial-data.json",
+      "member": "failed-full04/initial-data.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 473,
+      "sha256": "4bef90ac55d8a8e575365d0575d91422eee0604d34c3050df5540ef721e615ca"
+    },
+    {
+      "path": "network-preflight.json",
+      "member": "failed-full04/network-preflight.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 219,
+      "sha256": "1f5968074969be6fa0038144602e7ae0c1303fa41d08857ee026254cc948dad9"
+    },
+    {
+      "path": "source.json",
+      "member": "failed-full04/source.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 850,
+      "sha256": "43f82e0f69ee8cd0634920b236ed1db8fad6746f02107f08ca3b7aa07bb800e5"
+    },
+    {
+      "path": "stock-port-preflight.json",
+      "member": "failed-full04/stock-port-preflight.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 30,
+      "sha256": "cb34c1cccefc1e6f63b1624729a4e94d127c3fb32d2351aa9bfd7692997face5"
+    },
+    {
+      "path": "topology-status.json",
+      "member": "failed-full04/topology-status.json",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 151,
+      "sha256": "4b8706a994dfe2cc0e9bb6cfe6b5867dd89bbedc8a19afbf8ab17a03e1189cf2"
+    },
+    {
+      "path": "topology.txt",
+      "member": "failed-full04/topology.txt",
+      "archive": "failed-full04-03.tar.gz",
+      "bytes": 134,
+      "sha256": "8ab3e33551d823a8fc2113b414e9b761cb9726f1172993f15e686750de0672a3"
+    }
+  ]
+}
