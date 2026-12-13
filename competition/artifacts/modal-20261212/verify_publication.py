@@ -7,6 +7,7 @@ credential helpers, uploads, retries or repository changes are performed.
 import argparse
 from datetime import datetime, timezone
 import hashlib
+import html
 import json
 from pathlib import Path
 import re
@@ -21,6 +22,39 @@ def sha(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def verify_hosted_html(published, deployed, space):
+    """Allow only the observed HF static-host metadata insertions in the head."""
+    if deployed == published:
+        return True, {"mode": "byte-identical"}
+    if not isinstance(deployed, bytes) or not isinstance(published, bytes):
+        return False, {"mode": "missing-content"}
+    script = re.search(
+        rb'<head>(<script>window\.huggingface=\{variables:\{"SPACE_CREATOR_USER_ID":"[0-9a-f]{24}"\}\};</script>)',
+        deployed,
+    )
+    title = re.search(rb'<title>([^<]+)</title>', published)
+    if script is None or title is None or published.count(b'<head>') != 1 or published.count(b'</head>') != 1:
+        return False, {"mode": "unrecognized-host-transformation"}
+    title_attribute = html.escape(html.unescape(title.group(1).decode()), quote=True)
+    thumbnail = f"https://cdn-thumbnails.huggingface.co/social-thumbnails/spaces/{space}.png"
+    metadata = (
+        f'<meta property="og:title" content="{title_attribute}">'
+        f'<meta property="og:image" content="{thumbnail}">'
+        '<meta name="twitter:card" content="summary_large_image">'
+        f'<meta name="twitter:image" content="{thumbnail}">'
+    ).encode()
+    expected = published.replace(b'<head>', b'<head>' + script.group(1), 1)
+    expected = expected.replace(b'</head>', metadata + b'</head>', 1)
+    return deployed == expected, {
+        "mode": "exact-content-plus-HF-static-head-metadata",
+        "published_sha256": sha(published),
+        "deployed_sha256": sha(deployed),
+        "inserted_script_sha256": sha(script.group(1)),
+        "inserted_social_metadata_sha256": sha(metadata),
+        "scope": "Only the fixed creator-ID assignment and four exact social metadata tags; all other bytes must match.",
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--commit", required=True)
@@ -30,7 +64,7 @@ def main():
     parser.add_argument("--writeup", type=Path, required=True)
     parser.add_argument("--validation", type=Path, required=True, help="Passing validate_final.py JSON for this commit")
     parser.add_argument("--space", required=True, help="HF owner/Space or https://huggingface.co/spaces/owner/Space")
-    parser.add_argument("--hosted-url", help="Explicit https://...hf.space origin; default is derived from Space ID")
+    parser.add_argument("--hosted-url", help="Explicit https://...hf.space origin; default follows public Space metadata")
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     if not re.fullmatch(r"[0-9a-f]{40}", args.commit):
@@ -113,6 +147,13 @@ def main():
             branch = decode_json("github_branch", fetch("github_branch", f"https://api.github.com/repos/{args.repository}/commits/{encoded_branch}"))
             check("github_branch_commit", branch.get("sha") == args.commit)
         metadata = decode_json("space_metadata", fetch("space_metadata", f"https://huggingface.co/api/spaces/{space}"))
+        if not args.hosted_url and isinstance(metadata.get("host"), str):
+            published_host = metadata["host"].rstrip("/")
+            host_parts = urllib.parse.urlsplit(published_host)
+            if host_parts.scheme == "https" and host_parts.hostname and host_parts.hostname.endswith(".hf.space") and not any((host_parts.username, host_parts.password, host_parts.path, host_parts.query, host_parts.fragment)):
+                hosted = published_host
+                detail["expected"]["hosted_url"] = hosted
+        check("space_host_binding", metadata.get("host", "").rstrip("/") == hosted)
         check("space_public", metadata.get("private") is False)
         check("space_id", metadata.get("id") == space)
         check("space_static", metadata.get("sdk") == "static")
@@ -153,7 +194,8 @@ def main():
         hosted_index = fetch("hosted_index", hosted + "/")
         hosted_writeup = fetch("hosted_writeup", hosted + "/writeup.md")
         hosted_provenance = fetch("hosted_provenance", hosted + "/build-provenance.json")
-        check("hosted_index_exact", hosted_index is not None and hosted_index == files.get("index.html"))
+        content_matches, host_transform = verify_hosted_html(files.get("index.html"), hosted_index, space)
+        check("hosted_index_content", hosted_index is not None and content_matches, host_transform)
         check("hosted_writeup_exact", hosted_writeup is not None and hosted_writeup == rendered_markdown)
         check("hosted_provenance_exact", hosted_provenance is not None and hosted_provenance == files.get("build-provenance.json"))
         # Detect publication changing while the immutable/version checks ran.
