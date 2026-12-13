@@ -1,0 +1,15 @@
+{
+  "metered_usd": 174.34801801,
+  "billing_lag_allowance_usd": 2,
+  "running_apps": 0,
+  "new_runtime_s": 19200,
+  "startup_s": 300,
+  "scaledown_s": 2,
+  "resource_rate_usd_per_hour": 67.5776,
+  "reservation_usd": 366.0828764444445,
+  "conservative_rate_usd_per_hour": 68,
+  "conservative_reservation_usd": 368.37111111111113,
+  "held_margin_usd": 50,
+  "conservative_total_usd": 594.7191291211111,
+  "hard_cap_usd": 600
+}

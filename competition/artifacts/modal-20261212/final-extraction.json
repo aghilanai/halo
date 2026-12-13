@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "archives": 7,
+  "files": 426,
+  "bytes": 50760703,
+  "index_sha256": "07ee22eb8cfc140ab2cb7116964fb60f69f94783d688545047161a76fb5f9343",
+  "scope": "Exact indexed archive hashes, regular member set, sizes, hashes and safe destination paths."
+}

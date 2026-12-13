@@ -1,0 +1,132 @@
+[compare] scratch root /submission/official-reference (from --root)
+[compare] gpt-oss-20b-sft-par-ep1: 72 measured launches, up to 36 largest-batch probes and 2 discarded warm-up launches, each a model load and 25 steps. A launch an earlier run of the same base, head and kit finished is read back.
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/1024x1
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 2 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/1024x2
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 4 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/1024x4
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 8 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/1024x8
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 16 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/1024x16
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 32 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/1024x32
+[compare] seq 1k, batch max: the base fits batch 32
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/2048x1
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 2 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/2048x2
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 4 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/2048x4
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 8 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/2048x8
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 16 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/2048x16
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 32 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/2048x32
+[compare] seq 2k, batch max: the base fits batch 32
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/4096x1
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 2 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/4096x2
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 4 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/4096x4
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 8 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/4096x8
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 16 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/4096x16
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 32 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/4096x32
+[compare] seq 4k, batch max: the base fits batch 16
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/8192x1
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 2 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/8192x2
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 4 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/8192x4
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 8 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/8192x8
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 16 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/8192x16
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 12 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/8192x12
+[compare] seq 8k, batch max: the base fits batch 8
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/16384x1
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 2 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/16384x2
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 4 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/16384x4
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 8 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/16384x8
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 6 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/16384x6
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 5 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/16384x5
+[compare] seq 16k, batch max: the base fits batch 5
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/32768x1
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 2 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/32768x2
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 4 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/32768x4
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 3 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/max-batch/32768x3
+[compare] seq 32k, batch max: the base fits batch 2
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x1/warm-up-head
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x1/warm-up-base
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x1/base-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x1/head-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x1/head-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x1/base-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x1/base-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x1/head-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 32 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x32/head-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 32 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x32/base-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 32 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x32/base-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 32 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x32/head-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 32 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x32/head-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 1k, batch 32 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/1024x32/base-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/2048x1/base-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/2048x1/head-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/2048x1/head-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/2048x1/base-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/2048x1/base-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/2048x1/head-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 32 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/2048x32/head-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 32 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/2048x32/base-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 32 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/2048x32/base-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 32 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/2048x32/head-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 32 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/2048x32/head-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 2k, batch 32 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/2048x32/base-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/4096x1/base-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/4096x1/head-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/4096x1/head-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/4096x1/base-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/4096x1/base-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/4096x1/head-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 16 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/4096x16/head-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 16 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/4096x16/base-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 16 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/4096x16/base-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 16 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/4096x16/head-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 16 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/4096x16/head-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 4k, batch 16 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/4096x16/base-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/8192x1/base-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/8192x1/head-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/8192x1/head-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/8192x1/base-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/8192x1/base-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/8192x1/head-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 8 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/8192x8/head-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 8 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/8192x8/base-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 8 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/8192x8/base-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 8 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/8192x8/head-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 8 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/8192x8/head-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 8k, batch 8 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/8192x8/base-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/16384x1/base-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/16384x1/head-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/16384x1/head-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/16384x1/base-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/16384x1/base-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/16384x1/head-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 5 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/16384x5/head-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 5 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/16384x5/base-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 5 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/16384x5/base-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 5 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/16384x5/head-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 5 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/16384x5/head-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 16k, batch 5 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/16384x5/base-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/32768x1/base-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/32768x1/head-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/32768x1/head-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/32768x1/base-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 1 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/32768x1/base-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 1 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/32768x1/head-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 2 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/32768x2/head-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 2 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/32768x2/base-1
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 2 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/32768x2/base-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 2 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/32768x2/head-2
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 2 head in /submission/final-20261212/ep1-validation-allocator-05/comparison/32768x2/head-3
+[compare] gpt-oss-20b-sft-par-ep1 seq 32k, batch 2 base in /submission/final-20261212/ep1-validation-allocator-05/comparison/32768x2/base-3
+gpt-oss-20b-sft-par-ep1: base 37fee13fca39, head d1099a05fbbd
+point                    base tokens/s/GPU   head tokens/s/GPU  speedup  base GiB  head GiB  checks
+seq 1k, batch 1                    4,296.2             4,048.5    0.942      59.8      59.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 1k, batch 32                  25,757.1            26,622.8    1.034      98.1      98.1  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 2k, batch 1                    8,185.5             8,009.8    0.979      60.0      60.0  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 2k, batch 32                  25,951.0            26,789.7    1.032     139.6     139.6  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 4k, batch 1                   12,897.8            13,013.1    1.000      61.8      61.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok (within noise)
+seq 4k, batch 16                  25,355.7            26,124.5    1.030     139.6     139.6  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 8k, batch 1                   17,290.3            17,668.3    1.022      67.0      67.0  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 8k, batch 8                   23,976.1            24,685.5    1.030     139.6     139.6  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 16k, batch 1                  19,577.1            20,180.3    1.031      77.4      77.4  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 16k, batch 5                  21,447.4            22,020.9    1.027     160.4     160.4  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 32k, batch 1                  18,116.7            18,575.9    1.025      98.1      98.1  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 32k, batch 2                  18,112.5            18,468.3    1.020     139.6     139.6  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+gain (geometric mean over 12 of 12 points): 1.014 (+1.4%, 11 points outside noise)
+[compare] wrote /submission/final-20261212/ep1-validation-allocator-05/comparison/result.json

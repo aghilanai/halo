@@ -1,0 +1,5 @@
+{
+  "returncode": 0,
+  "wall_s": 202.70489692687988,
+  "cold_or_warm_cache": "Uncontrolled prior JIT/page-cache state; reproduction validation only, not comparison timing."
+}

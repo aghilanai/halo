@@ -1,0 +1,7 @@
+[
+  "/usr/bin/python",
+  "-B",
+  "scripts/benchmarks/reference/compare.py",
+  "report",
+  "/submission/final-20261212/ep1-validation-allocator-05/comparison"
+]

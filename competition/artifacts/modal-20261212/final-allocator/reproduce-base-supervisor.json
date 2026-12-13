@@ -1,0 +1,27 @@
+{
+  "state": "complete",
+  "reason": "exited",
+  "exit_code": 0,
+  "child_returncode": 0,
+  "command": [
+    "python",
+    "scripts/benchmarks/reference/compare.py",
+    "measure",
+    "gpt-oss-20b-sft-par-ep1",
+    "--point",
+    "2048x32"
+  ],
+  "cwd": "/tmp/halo-final-validation/base",
+  "started_epoch": 1797124903.1224763,
+  "elapsed_s": 233.70177432099996,
+  "timeout_s": 900.0,
+  "cleanup_timeout_s": 15.0,
+  "signals": [],
+  "error": null,
+  "cleanup": {
+    "complete": true,
+    "killed_pids": [],
+    "remaining_pids": []
+  },
+  "supervisor_sha256": "d7471f7dbaebf69c38e8901f21cda26673352aa6f4ecde883249a00c89e63dac"
+}

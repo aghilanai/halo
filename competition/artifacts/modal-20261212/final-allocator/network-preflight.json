@@ -1,0 +1,7 @@
+{
+  "before": "16000 65535",
+  "after": "32768 60999",
+  "returncode": 0,
+  "output": "net.ipv4.ip_local_port_range = 32768 60999\n",
+  "reason": "Unmodified stock free_port requires pool20000 below ephemeral floor."
+}

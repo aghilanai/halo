@@ -1,0 +1,5 @@
+{
+  "returncode": 255,
+  "required_for_validation": false,
+  "note": "Modal may restrict NVML topology. Stock CUDA/NCCL training remains mandatory."
+}

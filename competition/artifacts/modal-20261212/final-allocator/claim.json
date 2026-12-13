@@ -1,0 +1,10 @@
+{
+  "started": 1797124872.2388964,
+  "deadline": 1797143872.2388964,
+  "max_runtime_s": 19200,
+  "startup_bound_s": 300,
+  "gpu_count": 8,
+  "retries": 0,
+  "budget_reservation_usd": 366.0828764444445,
+  "scope": "Single whole-matrix stock reference EP1, full GC both sides; canonical rows do not exercise padding removal. Fresh common expandable-segments allocator; exact2048x32 both-source preflights followed by fresh whole matrix. Previous failed full04 and negative smoke retained."
+}

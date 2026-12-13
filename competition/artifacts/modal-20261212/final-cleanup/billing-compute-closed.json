@@ -1,0 +1,14 @@
+{
+  "queried_utc": "2026-12-13T06:36:26.727758+00:00",
+  "billing": {
+    "start_timestamp": "2026-12-01T00:00:00Z",
+    "end_timestamp": "2027-01-01T00:00:00Z",
+    "metered_cost": "527.28535667",
+    "metered_cost_breakdown": {
+      "Ephemeral Apps": "526.39097446",
+      "LLM Tokens": "0.00000000",
+      "Network Egress": "0.03022237",
+      "Volumes": "0.86415984"
+    }
+  }
+}

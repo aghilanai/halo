@@ -1,0 +1,19 @@
+[
+  "/usr/bin/python",
+  "-B",
+  "scripts/benchmarks/reference/compare.py",
+  "run",
+  "gpt-oss-20b-sft-par-ep1",
+  "--base",
+  "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+  "--root",
+  "/submission/official-reference",
+  "--out",
+  "/submission/final-20261212/ep1-validation-allocator-05/comparison",
+  "--repeats",
+  "3",
+  "--timeout",
+  "600",
+  "--points",
+  "all"
+]

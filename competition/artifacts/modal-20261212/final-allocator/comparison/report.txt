@@ -1,0 +1,74 @@
+gpt-oss-20b-sft-par-ep1: base 37fee13fca39, head d1099a05fbbd
+point                    base tokens/s/GPU   head tokens/s/GPU  speedup  base GiB  head GiB  checks
+seq 1k, batch 1                    4,296.2             4,048.5    0.942      59.8      59.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 1k, batch 32                  25,757.1            26,622.8    1.034      98.1      98.1  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 2k, batch 1                    8,185.5             8,009.8    0.979      60.0      60.0  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 2k, batch 32                  25,951.0            26,789.7    1.032     139.6     139.6  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 4k, batch 1                   12,897.8            13,013.1    1.000      61.8      61.8  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok (within noise)
+seq 4k, batch 16                  25,355.7            26,124.5    1.030     139.6     139.6  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 8k, batch 1                   17,290.3            17,668.3    1.022      67.0      67.0  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 8k, batch 8                   23,976.1            24,685.5    1.030     139.6     139.6  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 16k, batch 1                  19,577.1            20,180.3    1.031      77.4      77.4  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 16k, batch 5                  21,447.4            22,020.9    1.027     160.4     160.4  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 32k, batch 1                  18,116.7            18,575.9    1.025      98.1      98.1  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+seq 32k, batch 2                  18,112.5            18,468.3    1.020     139.6     139.6  finite_loss ok, batch_digests ok, order ok, data ok, step1_loss ok, loss_band ok, loss_mean ok
+gain (geometric mean over 12 of 12 points): 1.014 (+1.4%, 11 points outside noise)
+
+result:
+  metric: tokens per second per GPU, geometric mean over the reference row's points
+  unit: tokens/s/GPU
+  repeats: 3
+  seed: 42
+  baseline: 16603.9
+  value: 16834.7
+  conditions: 'reference row gpt-oss-20b-sft-par-ep1 (scripts/benchmarks/reference/rows.yaml), 25 steps, one discarded warm-up
+    launch per side, 3 interleaved repeats per side, base 37fee13fca39a47b7ee4d3b357ec468f66b514ff, gain 1.0139 (+1.39%):
+    the geometric mean of the speedups of the 12 points both sides fit, a point within noise counted as 1.0 (seq 4k, batch
+    1). Not measured: none. Checks passed on every repeat: finite_loss, batch_digests, order, data, step1_loss, loss_band,
+    loss_mean. Peak allocated GiB, base/head: seq 1k, batch 1 59.8/59.8; seq 1k, largest batch that fits (32) 98.1/98.1; seq
+    2k, batch 1 60.0/60.0; seq 2k, largest batch that fits (32) 139.6/139.6; seq 4k, batch 1 61.8/61.8; seq 4k, largest batch
+    that fits (16) 139.6/139.6; seq 8k, batch 1 67.0/67.0; seq 8k, largest batch that fits (8) 139.6/139.6; seq 16k, batch
+    1 77.4/77.4; seq 16k, largest batch that fits (5) 160.4/160.4; seq 32k, batch 1 98.1/98.1; seq 32k, largest batch that
+    fits (2) 139.6/139.6. Median seconds from launch to the end of step 1, base/head: seq 1k, batch 1 110.7/102.1; seq 1k,
+    largest batch that fits (32) 109.6/109.1; seq 2k, batch 1 102.0/107.0; seq 2k, largest batch that fits (32) 114.6/113.2;
+    seq 4k, batch 1 106.4/99.8; seq 4k, largest batch that fits (16) 110.6/115.5; seq 8k, batch 1 106.9/101.9; seq 8k, largest
+    batch that fits (8) 113.7/109.2; seq 16k, batch 1 108.3/108.5; seq 16k, largest batch that fits (5) 114.0/111.3; seq 32k,
+    batch 1 108.1/114.1; seq 32k, largest batch that fits (2) 111.2/109.8.'
+  points:
+  - label: seq 1k, batch 1
+    baseline: 4296.2
+    value: 4048.5
+  - label: seq 1k, largest batch that fits (32)
+    baseline: 25757.1
+    value: 26622.8
+  - label: seq 2k, batch 1
+    baseline: 8185.5
+    value: 8009.8
+  - label: seq 2k, largest batch that fits (32)
+    baseline: 25951.0
+    value: 26789.7
+  - label: seq 4k, batch 1
+    baseline: 12897.8
+    value: 13013.1
+  - label: seq 4k, largest batch that fits (16)
+    baseline: 25355.7
+    value: 26124.5
+  - label: seq 8k, batch 1
+    baseline: 17290.3
+    value: 17668.3
+  - label: seq 8k, largest batch that fits (8)
+    baseline: 23976.1
+    value: 24685.5
+  - label: seq 16k, batch 1
+    baseline: 19577.1
+    value: 20180.3
+  - label: seq 16k, largest batch that fits (5)
+    baseline: 21447.4
+    value: 22020.9
+  - label: seq 32k, batch 1
+    baseline: 18116.7
+    value: 18575.9
+  - label: seq 32k, largest batch that fits (2)
+    baseline: 18112.5
+    value: 18468.3
+

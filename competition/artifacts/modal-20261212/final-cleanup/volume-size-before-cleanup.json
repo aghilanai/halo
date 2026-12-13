@@ -1,0 +1,94 @@
+{
+  "queried_utc": "2026-12-13T06:36:54.950012+00:00",
+  "volume": "halo-submission-20261208",
+  "created_at": "2026-12-08T06:49:31+00:00",
+  "entries": 21058,
+  "listed_logical_bytes": 83397337168,
+  "top_level": {
+    "code": {
+      "entries": 7255,
+      "bytes": 106352268
+    },
+    "custom_runner.py": {
+      "entries": 1,
+      "bytes": 34883
+    },
+    "data": {
+      "entries": 2,
+      "bytes": 1122
+    },
+    "final-20261212": {
+      "entries": 1745,
+      "bytes": 1147386749
+    },
+    "hf": {
+      "entries": 762,
+      "bytes": 74064950502
+    },
+    "inputs": {
+      "entries": 6,
+      "bytes": 126383191
+    },
+    "model-preparation.json": {
+      "entries": 1,
+      "bytes": 280
+    },
+    "official-base": {
+      "entries": 3512,
+      "bytes": 48833842
+    },
+    "official-head": {
+      "entries": 3785,
+      "bytes": 132654659
+    },
+    "official-models.json": {
+      "entries": 1,
+      "bytes": 508
+    },
+    "official-plan.json": {
+      "entries": 1,
+      "bytes": 553
+    },
+    "official-prepare.log": {
+      "entries": 1,
+      "bytes": 642
+    },
+    "official-reference": {
+      "entries": 3966,
+      "bytes": 7770474317
+    },
+    "official_prepare.py": {
+      "entries": 1,
+      "bytes": 11855
+    },
+    "owned_process.py": {
+      "entries": 1,
+      "bytes": 6786
+    },
+    "preflight.json": {
+      "entries": 1,
+      "bytes": 412
+    },
+    "preparation-attempts": {
+      "entries": 8,
+      "bytes": 180343
+    },
+    "prepare-data.log": {
+      "entries": 1,
+      "bytes": 58001
+    },
+    "resume_cpu_worker.py": {
+      "entries": 1,
+      "bytes": 4228
+    },
+    "template.json": {
+      "entries": 1,
+      "bytes": 2027
+    },
+    "tmp": {
+      "entries": 6,
+      "bytes": 0
+    }
+  },
+  "scope": "Metadata inventory; maycountlogicalsymlinknames separately; notprovider billedphysicalstorage."
+}

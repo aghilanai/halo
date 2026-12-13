@@ -1,0 +1,9 @@
+{
+  "returncode": 0,
+  "stdout": "{\"backend\": \"native\", \"active_expandable_segments\": 1, \"torch\": \"2.11.0+cu130\"}\n",
+  "stderr": "",
+  "script": "import json, torch\nassert torch.cuda.memory.get_allocator_backend() == 'native'\nx = torch.empty(8 * 1024 * 1024, device='cuda', dtype=torch.uint8)\ntorch.cuda.synchronize()\nsegments = torch.cuda.memory_snapshot()\nassert any(s.get('is_expandable') is True and s['allocated_size'] >= x.numel() for s in segments), 'No active expandable CUDA segment'\nprint(json.dumps({'backend':torch.cuda.memory.get_allocator_backend(),'active_expandable_segments':sum(s.get('is_expandable') is True for s in segments),'torch':torch.__version__}))\n",
+  "environment": {
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+  }
+}

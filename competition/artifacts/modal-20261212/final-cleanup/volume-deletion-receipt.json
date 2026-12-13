@@ -1,0 +1,19 @@
+{
+  "volume": "halo-submission-20261208",
+  "environment": "halo-submission-20261208",
+  "authorization": "Parent verified all55packagefiles and426archive members +secret scan; authorized dedicatedcontestVolume deletion",
+  "command": [
+    "/root/.local/bin/modal",
+    "volume",
+    "delete",
+    "halo-submission-20261208",
+    "--env",
+    "halo-submission-20261208",
+    "--yes"
+  ],
+  "started_utc": "2026-12-13T06:37:18.045732+00:00",
+  "completed_utc": "2026-12-13T06:37:18.943640+00:00",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": ""
+}

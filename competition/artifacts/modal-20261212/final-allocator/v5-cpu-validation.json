@@ -1,0 +1,16 @@
+{
+  "source_sha256": "aebf3d4be9b37ff26d455896915e44978a55a8d989a04a8675fb1d78c9c1dc97",
+  "checks": {
+    "syntax": true,
+    "fixed_all_points": true,
+    "19200_bound": true,
+    "new_output": true,
+    "alias_rejection": true,
+    "effective_allocator_support": true,
+    "separate_cuda_subprocess": true,
+    "exact2048checks": true,
+    "no_retries": true,
+    "both_source_checks": true
+  },
+  "scope": "CPU AST/source checks only; effectiveallocator/CUDA checks are gated remote preflight."
+}

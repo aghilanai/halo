@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "recorded_usage_usd": 527.28535667,
+  "recorded_at_utc": "2026-12-13T06:37:21.909109+00:00",
+  "scope": "Dedicated halo-submission-20261208 environment, Dec1 onward. Timestamped Modal metered usage; not a final invoice. Includes prior failures, CPU preparation, GPU validation, audit, reported Volume and egress.",
+  "recorded_breakdown_usd": {
+    "Network Egress": "0.03022237",
+    "Volumes": "0.86415984",
+    "LLM Tokens": "0.00000000",
+    "Ephemeral Apps": "526.39097446"
+  },
+  "meter_revision": {
+    "earlier_high_water_usd": 531.52878344,
+    "earlier_at_utc": "2026-12-13T06:33:09.658727+00:00",
+    "note": "Provider revised meter downward; both original receipts preserved."
+  },
+  "all_owned_apps_stopped": true,
+  "all_owned_tasks": 0,
+  "dedicated_volume_deleted": true,
+  "volume_storage_cutoff_utc": "2026-12-13T06:37:18.943640+00:00",
+  "volume_list_after_deletion": [],
+  "volume_listed_logical_bytes_before_deletion": 83397337168,
+  "storage_estimate": {
+    "rate_usd_per_gib_month": 0.09,
+    "duration_s": 431267.94364,
+    "assumed_upper_gib": 100,
+    "whole_lifetime_estimate_usd": 1.497458137638889,
+    "note": "Conservative100GiB scenario across entire lifetime, versus finalmetadata77.67GiB. Estimate, not providerphysicalbyte-hourinvoice; explicit2USDstorageallowancebelow also retains reportedstorage without subtracting/doublecountcredit."
+  },
+  "conservative_final_accounting": {
+    "starting_high_water_usd": 531.52878344,
+    "unmetered_tail_and_revision_allowance_usd": 10,
+    "additional_storage_allowance_usd": 2,
+    "total_usd": 543.52878344,
+    "hard_user_cap_usd": 600,
+    "unused_headroom_usd": 56.47121656,
+    "note": "Conservative accounting allowance, not asserted settledcharge. Allcomputeandstorage stopped, so noongoingownedresourcecost."
+  },
+  "authorized_worst_case_reservation_including50margin_andCPUaudit_usd": 594.9191291211112,
+  "final_result": {
+    "passed": true,
+    "gain": 1.0139003962568711,
+    "points": 12,
+    "base": "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+    "head": "d1099a05fbbdb2fff704645a3eeed76978b12589"
+  }
+}

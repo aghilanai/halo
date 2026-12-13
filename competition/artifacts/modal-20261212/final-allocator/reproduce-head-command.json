@@ -1,0 +1,13 @@
+{
+  "command": [
+    "python",
+    "scripts/benchmarks/reference/compare.py",
+    "measure",
+    "gpt-oss-20b-sft-par-ep1",
+    "--point",
+    "2048x32"
+  ],
+  "cwd": "/tmp/halo-final-validation/head",
+  "commit": "d1099a05fbbdb2fff704645a3eeed76978b12589",
+  "REF_ROOT": "/submission/official-reference"
+}

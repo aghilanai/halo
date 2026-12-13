@@ -1,35 +1,47 @@
 # Submission
 
-Track: `opt-gpt-oss`. Model: `openai/gpt-oss-20b`. Category: `sft-step-time`.
-Team lead: @aghilanai. Private branch: `halo-perf/gpt-oss-attention-padding`.
-The intended public branch has the same name and is not yet finalized; `final_review: false`. The [technical write-up](WRITEUP.md) is prepared privately. This package is not a completed judged submission.
 
-## Changes
+**Track:** `opt-gpt-oss` · **Category:** `sft-step-time` · **Partner:** Modal
 
-Fuse expert gate/up bias gathers and BF16 additions into clamped GLU, preserving BF16 rounding. Skip right-padding expert rows while retaining full router computation, prompt tokens and the masked auxiliary-loss formula. Padding-only routing telemetry can differ. Scatter FA4 outputs into the padded layout with exact stored bits, zero fill and the original gather backward. Unsupported configurations keep the stock paths. These changes target native BF16 EP1/FSDP2 training; the current EP2 reference layout bypasses them.
+**Team lead:** [@aghilanai](https://github.com/aghilanai) · [Write-up](https://huggingface.co/spaces/Aghilan/halo-gpt-oss-optimization) · [Source](https://github.com/aghilanai/halo/tree/halo-perf/gpt-oss-attention-padding)
 
-## Local result
+## Canonical result
 
-The median paired code-only throughput gain is 11.822777203168911%, with full checkpointing on both sides. Disabling checkpointing increases the total gain to 31.036649529338757%, with a paired range of 30.488701903116144% to 31.89590047905235%. These are exploratory ARM64 measurements from manifest `extra`.
+**1.0139× stock judged throughput (+1.39%)**, on the unchanged `gpt-oss-20b-sft-par-ep1` reference row: eight B200 GPUs, BF16 EP1/FSDP2, full reentrant checkpointing on both sides, seed 42. Model: `unsloth/gpt-oss-20b-BF16@cc89b3e7fd423253264883a80a4fa5abc619649f`, the official row's BF16 mirror of OpenAI GPT-OSS.
 
-| Configuration | Mean seconds/step | Node non-padding tokens/s |
-|---|---:|---:|
-| Original, full checkpointing | 0.6408627255742128 | 71558.33671583475 |
-| Candidate, full checkpointing | 0.5731067107757554 | 80018.52457848335 |
-| Candidate, no checkpointing | 0.4886934693281849 | 93841.81920520718 |
+| Stock aggregate | Tokens/s/GPU |
+|---|---:|
+| Baseline geometric mean | 16603.9 |
+| Candidate, stock noise-adjusted aggregate | 16834.7 |
 
-Four GB200 GPUs; BF16 EP1/FSDP2; batch 16 per rank/global 64; accumulation one; maximum length 1024; seed 42; pinned ragged UltraChat; live frozen sinks. Three measured runs per arm cover steps 6–25, after a discarded warmup. Rows, labels and normalizers match. Peak allocated memory rises from about 92.014 to 142.811 GiB/GPU without checkpointing. The [artifact index](artifacts/arm64-20261204/INDEX.json) retains launch points and unsuccessful experiments.
+The candidate aggregate equals baseline × judged gain; it is not the raw geometric mean of candidate medians.
 
-## Reproduction and limits
+The [stock report](artifacts/modal-20261212/final-allocator/comparison/report.txt) contains the complete 1024–32768 matrix at per-rank batch one and baseline-max batch within the stock search limits, three repeats per side, checks, slowdowns, fit outcomes and memory/startup figures. The manifest preserves its result block and noise rule.
 
-The [report and launch records](artifacts/arm64-20261204/checkpoint-production/RESULT.json) preserve the local commands and source pins. The write-up gives the planned common base/candidate command. Clean base and d109 reproduction now pass on eight x86 B200s. A preliminary canonical 1024x1 comparison passed correctness but regressed to 0.9203596474101808× baseline throughput (manifest `extra.modal_preliminary_smoke`). The first full-matrix attempt then failed candidate capacity at 2048×32 and was stopped. A shared documented allocator setting is being validated before a fresh matrix; the official result fields remain empty. Fixed-length reference rows exercise bias fusion but offer no padding-removal opportunity.
+## Change and scope
 
-Full-model trajectories differ; short runs do not establish long-run convergence. MXFP8, CuTeMoK and newer Qwen prototypes are research artifacts and contribute no claimed GPT-OSS gain.
+Fuse expert gate/up bias into GLU while preserving BF16 rounding and backward. Guarded expert unpadding retains attended prompt tokens, full router computation and masked auxiliary loss; padding-only routing telemetry may differ. Exact-word FA4 repadding preserves zeros and gather backward. Unsupported configurations retain stock behavior.
 
-## Reuse and platforms
+Canonical rows join conversations into one causal sequence without right padding or document-isolated attention. This result includes bias fusion and enabled dispatch/validation overhead, not padding removal. Loss, optimizer, labels and checkpoint policy stay unchanged. Current EP2 bypasses these optimizations.
 
-Built on Halo and its existing PyTorch, Triton, Transformers, FlashAttention and Liger stack, with OpenAI weights and UltraChat data. The write-up and manifest credit exploratory dependencies separately. The participant confirmed no additional work to credit. Measurements used the local ARM64 GB200 node; Modal is used for submission preparation and planned x86 validation. Modal partner-track finalization is in progress. Sanitized public agent interaction excerpts are included.
+## Reproduce
+
+Base: `37fee13f`; measured candidate: `d1099a05`. Use the pinned public Halo 1.3.0 Blackwell image recorded in the manifest and write-up.
+
+```bash
+env PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True \
+HALO_GPTOSS_EXPERT_UNPADDING=1 HALO_FA4_PADDING_SCATTER=1 HALO_FUSED_GLU=1 \
+python scripts/benchmarks/reference/compare.py measure gpt-oss-20b-sft-par-ep1 --point 2048x32
+```
+
+Run unchanged on clean base and candidate; no installs, private tokens or external logging. Reproduction: both clean revisions completed 25 steps at 2048×32; baseline 243.18996334075928s and candidate 202.70489692687988s; run.minutes=5 per invocation, from the slower wall time. This is reproduction validation, not a speed comparison. Public model/data were pre-staged; prior JIT/page-cache state was uncontrolled. This is not a cold-start benchmark.
+
+## Limits, reuse and platforms
+
+The earlier default-allocator 2048×32 candidate OOM and B200 regression remain documented. The final allocator flag applies to both sides. Numerical-band checks do not establish bitwise trajectories or convergence. Local ARM64 gains, Qwen graphs, MXFP8 and deferred clipping are separate research, not extra entries.
+
+Built on Halo, PyTorch, Triton, Transformers, FA4 and Liger; credit OpenAI, Unsloth and UltraChat. Licenses and Halo supplemental terms remain intact. Modal preparation/comparison usage and Codex/GPT-6 assistance are disclosed in the write-up, with sanitized public-interaction excerpts.
 
 ## Acknowledgment
 
-Rules and Terms read and accepted by @aghilanai on 2026-12-01; App access on both repositories confirmed. Final submission and public publication were authorized on 2026-12-12. The current cutoff is December 14 at 07:59 UTC.
+Rules/Terms and App access confirmed 2026-12-01; final publication authorized 2026-12-12. Final public branch: `aghilanai/halo:halo-perf/gpt-oss-attention-padding`. This is the final entry (`final_review: true`). Publication verification: the [public submission receipt](https://huggingface.co/spaces/Aghilan/halo-gpt-oss-optimization/resolve/main/submission-receipt.json).

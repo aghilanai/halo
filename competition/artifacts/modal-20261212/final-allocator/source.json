@@ -1,0 +1,21 @@
+{
+  "head": "d1099a05fbbdb2fff704645a3eeed76978b12589",
+  "head_tree": "3e32423ade350cc85512098b23d8f3dde1f90707",
+  "base": "37fee13fca39a47b7ee4d3b357ec468f66b514ff",
+  "base_tree": "30998a9fbc83e650d57cc439b1cf35906b46f5b1",
+  "clean": true,
+  "bundle_sha256": "6df6fc42fc55f8816a74e38346a88de587bf78f741b6a679ecaecef4c8daca0f",
+  "model_id": "unsloth/gpt-oss-20b-BF16",
+  "model_revision": "cc89b3e7fd423253264883a80a4fa5abc619649f",
+  "cached_model_bytes": 41829561328,
+  "cache_condition": "Existing immutable Modal Volume snapshot; no downloads or installs. Linux page cache may warm across launches.",
+  "environment": {
+    "HF_HOME": "/submission/hf",
+    "CUDA_VISIBLE_DEVICES": "0,1,2,3,4,5,6,7",
+    "NVLINK_DOMAIN_SIZE": "8",
+    "HALO_GPTOSS_EXPERT_UNPADDING": "1",
+    "HALO_FA4_PADDING_SCATTER": "1",
+    "HALO_FUSED_GLU": "1",
+    "PYTORCH_CUDA_ALLOC_CONF": "expandable_segments:True"
+  }
+}

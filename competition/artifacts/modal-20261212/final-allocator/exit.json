@@ -1,0 +1,11 @@
+{
+  "phases": [
+    {
+      "phase": "full-matrix",
+      "returncode": 0,
+      "elapsed_s": 18651.07834291458
+    }
+  ],
+  "elapsed_s": 18651.95625925064,
+  "full_matrix_completed": true
+}
